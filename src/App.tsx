@@ -32,15 +32,18 @@ import {
 } from "@/components/ui/dropdown-menu"
 
 import {ModeToggle} from '@/components/mode-toggle'
+import { Link } from "react-router-dom"
 
 function App() {
 
   return (
-    <div className="antialiased text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900">
+    <div className="antialiased">
       <h1 className="text-3xl font-bold underline">
         Hello world!
       </h1>
+      <Link to='dashboard'>
       <Button variant={"destructive"}>Click Nigga</Button>
+      </Link>
 
 
 

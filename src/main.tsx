@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.tsx'
+
 import { ThemeProvider } from "@/components/theme-provider"
 
 import {
@@ -9,11 +10,24 @@ import {
 } from "react-router-dom";
 
 import './index.css'
+import Orders from './routes/Orders.tsx'
+import Dashboard from './routes/Dashboard.tsx';
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
+  },
+  {
+    path: "/Dashboard",
+    element: <Dashboard />,
+    children: [
+      {
+        path: "orders",
+        element: <Orders />,
+        
+      },
+    ],
   },
 ]);
 
