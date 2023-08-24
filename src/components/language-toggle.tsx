@@ -1,10 +1,11 @@
 /* eslint-disable no-alert, no-console */
+import i18n from "i18next";
+import { Globe2 } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
-import i18n from "i18next";
-import { Airplay, Globe2, Languages, Moon, Sun } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
+import { cn } from "@/lib/utils";
 
 const lngs = {
   en: { label: "English", dir: "ltr", active: true },
@@ -13,7 +14,7 @@ const lngs = {
 };
 
 
-function LanguageToggle() {
+function LanguageToggle({className}) {
   const storedLanguage = localStorage.getItem("i18nextLng") || "en";
   const selected = Object.keys(lngs).find((lng) => storedLanguage.startsWith(lng)) || "en";
   const { t } = useTranslation();
@@ -24,7 +25,7 @@ function LanguageToggle() {
   }, [menuAnchor, selected]);
 
   return (
-    <div>
+    <div className={cn(className)} >
 
       <DropdownMenu >
         <DropdownMenuTrigger asChild className="cursor-pointer"  >

@@ -1,5 +1,6 @@
-import { Moon, Sun } from "lucide-react"
+import { Moon, Sun, Laptop} from "lucide-react"
 
+import { useTheme } from "@/components/theme-provider"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -7,11 +8,28 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { useTheme } from "@/components/theme-provider"
+import { useTranslation, } from 'react-i18next';
 
 export function ModeToggle() {
-  const { setTheme } = useTheme()
 
+  const { t } = useTranslation();
+  const { setTheme } = useTheme()
+  const themes = [
+    {
+      theme: "light",
+      icon: <Sun size={20} />
+    },
+    {
+      theme: 'dark',
+      icon: <Moon size={20}/>
+      
+    },
+    {
+      theme: "system",
+      icon: <Laptop size={20}/>
+      
+    }
+  ]
   return (
     <DropdownMenu >
       <DropdownMenuTrigger asChild>
@@ -22,15 +40,22 @@ export function ModeToggle() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setTheme("light")}>
-          Light
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("dark")}>
-          Dark
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("system")}>
-          System
-        </DropdownMenuItem>
+        {
+          themes.map((themeObj) => {
+            const { theme, icon } = themeObj;
+            const translationKey = `mode.${theme}`; // Construct the translation key
+            return (
+              <DropdownMenuItem className="" onClick={() => setTheme(theme)}>
+                <span className="capitalize flex gap-2" >
+                {t(translationKey)}
+                {icon}
+                </span>
+              </DropdownMenuItem>
+
+            )
+          })
+        }
+
       </DropdownMenuContent>
     </DropdownMenu>
   )
