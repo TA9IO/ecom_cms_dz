@@ -1,5 +1,12 @@
 {
     "counter_one": "La langue n'a été modifiée que {{count}} fois",
-    "language": "FR"
+    "language": "FR",
+  "dashboard": "tableau de bord",
+  "mode": {
+    "light": "clair",
+    "dark": "sombre",
+    "system": "système"
+  }
+    
     
 }

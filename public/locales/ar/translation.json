@@ -1,5 +1,10 @@
 {
-    "counter_one": "  {{count}}  تغيرت اللغة مرة واحدة",
-    "language": "AR"
+  "counter_one": "  {{count}}  تغيرت اللغة مرة واحدة",
+  "language": "AR",
+  "dashboard": "لوحة التحكم",
+  "mode": {
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "النظام"
   }
-  
+}

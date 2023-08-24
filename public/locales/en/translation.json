@@ -1,5 +1,12 @@
 {
   "counter_one": "Changed language just {{count}} once"
   ,
-  "language": "EN"
+  "language": "EN",
+  "dashboard": "Dashboard",
+  "mode": {
+    "light": "light",
+    "dark": "dark",
+    "system": "system"
+  }
+  
 }
