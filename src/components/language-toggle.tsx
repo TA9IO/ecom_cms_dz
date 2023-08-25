@@ -29,7 +29,7 @@ function LanguageToggle({className}) {
 
       <DropdownMenu >
         <DropdownMenuTrigger asChild className="cursor-pointer"  >
-          <Button className="cursor-pointer" variant="outline" size="sm">
+          <Button style={{paddingBlock: "19px"}} className="" variant="outline" size="sm">
             <span className="me-2" >{t('language')} </span><Globe2 />
           </Button>
         </DropdownMenuTrigger>
