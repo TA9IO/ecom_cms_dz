@@ -6,7 +6,15 @@
     "light": "clair",
     "dark": "sombre",
     "system": "système"
-  }
+  },
+  "profile": {
+    "profile": "profil",
+    "updates": "mises à jour",
+    "suggestions": "propositions",
+    "logout": "Déconnexion"
+
+}
+
     
     
 }

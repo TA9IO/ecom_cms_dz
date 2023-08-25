@@ -7,6 +7,13 @@
     "light": "light",
     "dark": "dark",
     "system": "system"
+  },
+  "profile": {
+    "profile": "profile",
+    "updates": "updates",
+    "suggestions": "suggestions",
+    "logout": "تسجيل الخروج"
+
+    
   }
-  
 }
