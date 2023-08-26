@@ -14,18 +14,19 @@ function Navigation() {
                 {/* Current: "bg-gray-900 text-white", Default: "text-gray-300 hover:bg-gray-700 hover:text-white" */}
                 <NavLink
                     to="/"
-                    className="group flex items-center rounded-md px-2 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white"
+                    className="hover:bg-orange-50 dark:hover:bg-slate-900  bg-background text-foreground group flex items-center px-2 py-2 text-base font-medium rounded-md"
                 >
-                    <Home className="me-3 h-6 w-6 flex-shrink-0 text-gray-400 group-hover:text-gray-300" />
+                    <Home className="text-gray-500 me-4 flex-shrink-0 h-6 w-6" />
                     Dashboard
                 </NavLink>
                 <NavLink
-                    to="orders"
-                    className="text-gray-300 hover:bg-gray-700 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-md"
+                    to="/"
+                    className="hover:bg-orange-50 bg-backgro dark:hover:bg-slate-900  text-foreground group flex items-center px-2 py-2 text-base font-medium rounded-md "
                 >
-                    <User className="me-3 h-6 w-6 flex-shrink-0 text-gray-400 group-hover:text-gray-300" />
-                    Team
+                    <User className="text-gray-500 me-4 flex-shrink-0 h-6 w-6" />
+                    User
                 </NavLink>
+                
             </nav>
         </div>
     )

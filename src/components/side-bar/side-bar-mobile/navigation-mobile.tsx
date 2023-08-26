@@ -9,8 +9,7 @@ function NavigationMobile() {
             <nav className="px-2 space-y-1">
                 <NavLink
                     to="/"
-                    //className="bg-gray-900 text-white group flex items-center px-2 py-2 text-base font-medium rounded-md"
-                    className="bg-gray-100 text-gray-900 group flex items-center px-2 py-2 text-base font-medium rounded-md"
+                    className="bg-background text-foreground group flex items-center px-2 py-2 text-base font-medium rounded-md"
                 >
                     <Home
                     

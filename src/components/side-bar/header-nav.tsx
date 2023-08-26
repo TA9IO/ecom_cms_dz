@@ -1,13 +1,15 @@
-import { Menu, Search } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import LanguageToggle from '../language-toggle'
 import { ModeToggle } from '../mode-toggle'
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { UserNav } from './user-nav'
 
 function HeaderNav() {
     return (
-        <div className="sticky top-0 z-10 flex-shrink-0 flex h-16 bg-white shadow">
+        <div className="sticky top-0 z-10 flex-shrink-0 flex h-16 border-b-[1px]">
             <button
                 type="button"
-                className="cursor-pointer px-4 border-r border-gray-200 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 md:hidden"
+                className="cursor-pointer px-4 border-e border-gray-200 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 md:hidden"
             >
                 <span className="sr-only">Open sidebar</span>
                 {/* Heroicon name: outline/menu-alt-2 */}
@@ -38,36 +40,10 @@ function HeaderNav() {
                 <div className="ms-4 flex items-center md:ms-6">
                     <LanguageToggle className={"ms-2 me-3"} />
                     <ModeToggle />
+                    <UserNav/>
+
                     {/* Profile dropdown */}
-                    <div className="ms-3 relative">
-                        <div>
-                            <button
-                                type="button"
-                                className="max-w-xs bg-white flex items-center text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-                                id="user-menu-button"
-                                aria-expanded="false"
-                                aria-haspopup="true"
-                            >
-                                <span className="sr-only">Open user menu</span>
-                                <img
-                                    className="h-8 w-8 rounded-full"
-                                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-                                    alt=""
-                                />
-                            </button>
-                        </div>
-                        {/*
-        Dropdown menu, show/hide based on menu state.
 
-        Entering: "transition ease-out duration-100"
-          From: "transform opacity-0 scale-95"
-          To: "transform opacity-100 scale-100"
-        Leaving: "transition ease-in duration-75"
-          From: "transform opacity-100 scale-100"
-          To: "transform opacity-0 scale-95"
-      */}
-
-                    </div>
                 </div>
             </div>
         </div>
