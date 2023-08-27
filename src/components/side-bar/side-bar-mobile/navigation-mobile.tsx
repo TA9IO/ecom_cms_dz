@@ -9,20 +9,20 @@ function NavigationMobile() {
             <nav className="px-2 space-y-1">
                 <NavLink
                     to="/"
-                    className="bg-background text-foreground group flex items-center px-2 py-2 text-base font-medium rounded-md"
+                    className="hover:bg-orange-50 dark:hover:bg-slate-900  bg-background text-foreground group flex items-center px-2 py-2 text-base font-medium rounded-md"
                 >
                     <Home
-                    
-                    //className="me-3 h-6 w-6 flex-shrink-0 text-gray-400 group-hover:text-gray-300" 
-                    className="text-gray-500 mr-4 flex-shrink-0 h-6 w-6" 
+
+                        className="text-gray-500 mr-4 flex-shrink-0 h-6 w-6"
                     />
 
                     Dashboard
                 </NavLink>
                 <NavLink
                     to="orders"
-                    className="text-gray-300 hover:bg-gray-700 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-md"                                >
-                    <User className="me-3 h-6 w-6 flex-shrink-0 text-gray-400 group-hover:text-gray-300" />
+                    className="hover:bg-orange-50 dark:hover:bg-slate-900  bg-background text-foreground group flex items-center px-2 py-2 text-base font-medium rounded-md"
+                >
+                    <User className="me-3 h-6 w-6 flex-shrink-0 text-gray-500" />
                     Team
                 </NavLink>
 
