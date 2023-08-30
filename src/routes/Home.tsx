@@ -11,8 +11,8 @@ const {t} = useTranslation()
         <LanguageToggle/>
         <ModeToggle/>
         <div>{t('counter_one')}</div>
-        <Button>
-            <Link to={"dashboard"} >go now</Link>
+        <Button >
+            <Link to={"dashboard"} >Start</Link>
         </Button>
     </div>
   )
