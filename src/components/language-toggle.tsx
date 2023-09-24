@@ -7,10 +7,16 @@ import { Button } from "./ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 
-const lngs = {
+interface Language {
+  label: string;
+  dir: "ltr" | "rtl";
+  active: boolean;
+}
+
+const lngs: Record<string, Language> = {
   en: { label: "English", dir: "ltr", active: true },
   ar: { label: "العربية", dir: "rtl", active: false },
-  fr: { label: "Français", dir: "ltr", active: false }
+  fr: { label: "Français", dir: "ltr", active: false },
 };
 
 
@@ -19,7 +25,7 @@ function LanguageToggle({className}) {
   const selected = Object.keys(lngs).find((lng) => storedLanguage.startsWith(lng)) || "en";
   const { t } = useTranslation();
 
-  const [menuAnchor, setMenuAnchor] = React.useState(null);
+  const [menuAnchor,] = React.useState(null);
   React.useEffect(() => {
     document.body.dir = lngs[selected].dir;
   }, [menuAnchor, selected]);
@@ -29,14 +35,16 @@ function LanguageToggle({className}) {
 
       <DropdownMenu >
         <DropdownMenuTrigger asChild className="cursor-pointer"  >
-          <Button style={{paddingBlock: "19px"}} className="" variant="outline" size="sm">
+          <Button style={{ paddingBlock: "19px" }} className="" variant="outline" size="sm">
             <span className="me-2" >{t('language')} </span><Globe2 />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
 
           {Object.keys(lngs).map((lng) => (
-            <DropdownMenuItem className="cursor-pointer" key={lng} onClick={() => i18n.changeLanguage(lng)}>
+            <DropdownMenuItem className="cursor-pointer" key={lng} onClick={() => {
+              i18n.changeLanguage(lng)
+            }}>
               {lngs[lng].label}
             </DropdownMenuItem>
           ))}

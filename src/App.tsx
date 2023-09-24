@@ -1,20 +1,16 @@
-import { Button } from "./components/ui/button"
-
-
-import LanguageToggle from "./components/language-toggle"
-
-import { ModeToggle } from '@/components/mode-toggle'
-import { Link, RouterProvider } from "react-router-dom"
-import { useTranslation, } from 'react-i18next';
+import { RouterProvider } from "react-router-dom";
 
 import {
   createBrowserRouter,
-  
 } from "react-router-dom";
 
-import Orders from './routes/Orders.tsx'
 import Dashboard from './routes/Dashboard.tsx';
-import Home from "./routes/Home.tsx"
+import Home from "./routes/Home.tsx";
+import Orders from './routes/Orders.tsx';
+import Login from "./routes/Login.tsx";
+import Register from "./routes/Register.tsx";
+import i18n from "./i18n.ts";
+// import { useEffect } from "react";
 
 const router = createBrowserRouter([
   {
@@ -28,15 +24,31 @@ const router = createBrowserRouter([
       {
         path: "orders",
         element: <Orders />,
-        
+
       },
     ],
   },
+  {
+    path: "/auth",
+    children: [
+      {
+        path: "login",
+        element: <Login />,
+      }
+      ,
+      {
+        path: "register",
+        element: <Register />
+      }
+    ]
+  }
 ]);
 
 
-
 export default function App() {
+  
+    document.body.dir = i18n.dir()
+  
   return <RouterProvider router={router} fallbackElement={<p>Loading...</p>} />;
 }
 

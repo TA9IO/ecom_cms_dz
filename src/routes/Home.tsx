@@ -5,15 +5,21 @@ import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
 
 function Home() {
-const {t} = useTranslation()
+  const { t } = useTranslation()
   return (
     <div>
-        <LanguageToggle/>
-        <ModeToggle/>
-        <div>{t('counter_one')}</div>
-        <Button>
-            <Link to={"dashboard"} >go now</Link>
-        </Button>
+      <LanguageToggle className={""} />
+      <ModeToggle />
+      <div>{t('counter_one')}</div>
+      <Button>
+        <Link to={"dashboard"} >go now</Link>
+      </Button>
+      <Button className="mx-5">
+        <Link to={"auth/login"} >Login</Link>
+      </Button>
+      <Button>
+        <Link to={"auth/Register"} >Register</Link>
+      </Button>
     </div>
   )
 }

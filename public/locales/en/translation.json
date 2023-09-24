@@ -1,6 +1,5 @@
 {
-  "counter_one": "Changed language just {{count}} once"
-  ,
+  "counter_one": "Changed language just {{count}} once",
   "language": "EN",
   "dashboard": "Dashboard",
   "mode": {
@@ -12,8 +11,23 @@
     "profile": "profile",
     "updates": "updates",
     "suggestions": "suggestions",
-    "logout": "تسجيل الخروج"
-
-    
+    "logout": "Logout"
+  },
+  "login": {
+    "title": "Sign in to your account",
+    "login": "Login",
+    "forgotPassword": "Forgot your password?",
+    "formField": {
+      "email": {
+        "label": "Email",
+        "placeHolder": "Enter Email",
+        "password": "Enter Password"
+      },
+      "password": {
+        "label": "Password",
+        "placeHolder": "Enter Password",
+        "password": "Enter Password"
+      }
+    }
   }
 }

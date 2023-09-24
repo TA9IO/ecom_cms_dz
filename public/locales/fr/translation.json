@@ -1,6 +1,6 @@
 {
-    "counter_one": "La langue n'a été modifiée que {{count}} fois",
-    "language": "FR",
+  "counter_one": "La langue n'a été modifiée que {{count}} fois",
+  "language": "FR",
   "dashboard": "tableau de bord",
   "mode": {
     "light": "clair",
@@ -12,9 +12,22 @@
     "updates": "mises à jour",
     "suggestions": "propositions",
     "logout": "Déconnexion"
-
-}
-
-    
-    
+  },
+  "login": {
+    "title": "Connectez-vous à votre compte.",
+    "login": "Connexion",
+    "forgotPassword": "Mot de passe oublié ?",
+    "formField": {
+      "email": {
+        "label": "E-mail",
+        "placeHolder": "Entrez votre e-mail",
+        "password": "Entrez votre mot de passe"
+      },
+      "password": {
+        "label": "Mot de passe",
+        "placeHolder": "Entrez votre mot de passe",
+        "password": "Entrez votre mot de passe"
+      }
+    }
+  }
 }
