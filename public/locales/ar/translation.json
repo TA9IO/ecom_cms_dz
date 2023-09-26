@@ -27,6 +27,16 @@
         "label": "كلمة المرور",
         "placeHolder": "أدخل كلمة المرور",
         "password": "أدخل كلمة المرور"
+      },
+      "username": {
+        "label": "اسم المستخدم",
+        "placeHolder": "أدخل اسم المستخدم",
+        "password": "أدخل كلمة المرور"
+      },
+      "confirmPassword": {
+        "label": "تأكيد كلمة المرور",
+        "placeHolder": "أدخل تأكيد كلمة المرور",
+        "password": "أدخل كلمة المرور"
       }
     }
   }

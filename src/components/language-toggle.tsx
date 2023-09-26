@@ -20,7 +20,7 @@ const lngs: Record<string, Language> = {
 };
 
 
-function LanguageToggle({className}) {
+function LanguageToggle({ className }: { className: string }) {
   const storedLanguage = localStorage.getItem("i18nextLng") || "en";
   const selected = Object.keys(lngs).find((lng) => storedLanguage.startsWith(lng)) || "en";
   const { t } = useTranslation();

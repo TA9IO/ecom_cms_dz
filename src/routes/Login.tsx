@@ -1,20 +1,19 @@
-import { Button } from "@/components/ui/button"
-import { useForm } from "react-hook-form";
-import { useTranslation, } from 'react-i18next';
-import { Link } from 'react-router-dom'
-import * as z from "zod"
-import { zodResolver } from "@hookform/resolvers/zod"
+import LanguageToggle from "@/components/language-toggle";
+import { Button } from "@/components/ui/button";
 import {
     Form,
     FormControl,
-    FormDescription,
     FormField,
     FormItem,
     FormLabel,
-    FormMessage,
-} from "@/components/ui/form"
+    FormMessage
+} from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import LanguageToggle from "@/components/language-toggle";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { useTranslation, } from 'react-i18next';
+import { Link } from 'react-router-dom';
+import * as z from "zod";
 
 
 
@@ -23,31 +22,36 @@ function Login() {
     const formSchema = z.object({
         // username: z.string().min(2).max(50),
         email: z.string().email(), // Email validation
-        password: z.string().min(6), // Password validation (min length)
+        password: z.string().min(8).max(50), // Password validation (min length)
     });
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
-            //   username: '',
             email: '',
             password: '',
         },
     });
-    const initialValues = [
-        {   
-            fieldName: "email",
-            label: t("login.formField.email.label"),                       
-            plcaholder: t("login.formField.email.placeHolder"),                       
-        },
-        {
-            fieldName: "password",
-            label: t("login.formField.password.label"),
-            plcaholder: t("login.formField.password.placeHolder"),                       
-            
 
-        }
-    ]
+    const initialValues: {
+        fieldName: "email" | "password";
+        type: string;
+        label: string;
+        plcaholder: string;
+    }[] = [
+            {
+                fieldName: "email",
+                type: "email",
+                label: t("login.formField.email.label"),
+                plcaholder: t("login.formField.email.placeHolder"),
+            },
+            {
+                fieldName: "password",
+                type: "password",
+                label: t("login.formField.password.label"),
+                plcaholder: t("login.formField.password.placeHolder"),
+            }
+        ]
 
     // Define a submit handler.
     function onSubmit(values: z.infer<typeof formSchema>) {
@@ -58,10 +62,10 @@ function Login() {
 
     return (
         <>
-        <div className="fixed" >
-        <LanguageToggle/>
+            <div className="fixed" >
+                <LanguageToggle className={''} />
 
-        </div>
+            </div>
             <div className="min-h-full flex flex-col justify-center py-12 sm:px-6 lg:px-8">
                 <div className="sm:mx-auto sm:w-full sm:max-w-md">
                     <img
@@ -80,26 +84,27 @@ function Login() {
                         <Form {...form}>
                             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                                 {initialValues.map((ele) => {
-                                const {fieldName,label,plcaholder} = ele
-                                return (
-                                    
-                                    <FormField
-                                        key={fieldName}
-                                        control={form.control}
-                                        name={fieldName}
-                                        render={({ field }) => (
-                                            <FormItem>
-                                                <FormLabel className="capitalize">{label}</FormLabel>
-                                                <FormControl>
-                                                    <Input placeholder={plcaholder} />
-                                                </FormControl>
-                                                {/* You can add additional elements like FormDescription and FormMessage here */}
+                                    const { fieldName, label, plcaholder, type } = ele
+                                    return (
 
-                                                <FormMessage />
-                                            </FormItem>
-                                        )}
-                                    />
-                                )})}
+                                        <FormField
+                                            key={fieldName}
+                                            control={form.control}
+                                            name={fieldName}
+                                            render={({ field }) => (
+                                                <FormItem>
+                                                    <FormLabel className="capitalize">{label}</FormLabel>
+                                                    <FormControl>
+                                                        <Input placeholder={plcaholder} {...field} type={type} />
+                                                    </FormControl>
+                                                    {/* You can add additional elements like FormDescription and FormMessage here */}
+
+                                                    <FormMessage />
+                                                </FormItem>
+                                            )}
+                                        />
+                                    )
+                                })}
 
 
                                 <div className="text-sm opacity-90 dirr">

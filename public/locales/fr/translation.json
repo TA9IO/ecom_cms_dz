@@ -27,7 +27,18 @@
         "label": "Mot de passe",
         "placeHolder": "Entrez votre mot de passe",
         "password": "Entrez votre mot de passe"
+      },
+      "username": {
+        "label": "Nom d'utilisateur",
+        "placeHolder": "Entrez votre nom d'utilisateur",
+        "password": "Entrez votre mot de passe"
+      },
+      "confirmPassword": {
+        "label": "Confirmation du mot de passe",
+        "placeHolder": "Entrez la confirmation du mot de passe",
+        "password": "Entrez votre mot de passe"
       }
+      
     }
   }
 }

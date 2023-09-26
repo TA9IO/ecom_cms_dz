@@ -27,6 +27,16 @@
         "label": "Password",
         "placeHolder": "Enter Password",
         "password": "Enter Password"
+      },
+      "username": {
+        "label": "Username",
+        "placeHolder": "Enter your username",
+        "password": "Enter your password"
+      },
+      "confirmPassword": {
+        "label": "Confirm Password",
+        "placeHolder": "Enter password confirmation",
+        "password": "Enter your password"
       }
     }
   }
