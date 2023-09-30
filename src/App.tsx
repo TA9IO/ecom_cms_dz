@@ -4,11 +4,7 @@ import {
   createBrowserRouter,
 } from "react-router-dom";
 
-import {
-  QueryClient,
-  QueryClientProvider,
-} from 'react-query';
-import {ReactQueryDevtools} from 'react-query/devtools'
+
 import Dashboard from './routes/Dashboard.tsx';
 import Home from "./routes/Home.tsx";
 import Orders from './routes/Orders.tsx';
@@ -49,17 +45,13 @@ const router = createBrowserRouter([
   }
 ]);
 
-const queryClient = new QueryClient()
 
 export default function App() {
 
   document.body.dir = i18n.dir()
 
   return (
-    <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} fallbackElement={<p>Loading...</p>} />
-      <ReactQueryDevtools></ReactQueryDevtools>
-    </QueryClientProvider>
   )
 }
 

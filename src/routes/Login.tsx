@@ -16,9 +16,16 @@ import { Link } from 'react-router-dom';
 import * as z from "zod";
 
 
+import { useDispatch } from "react-redux";
+import { setCredentials } from "@/app/features/auth/authSlice";
+import { useLoginMutation } from "@/app/features/auth/authApiSlice";
 
 function Login() {
     const { t } = useTranslation();
+
+    const dispatch = useDispatch()
+    const [login, { isLoading }] = useLoginMutation()
+
     const formSchema = z.object({
         // username: z.string().min(2).max(50),
         email: z.string().email(), // Email validation
@@ -54,10 +61,14 @@ function Login() {
         ]
 
     // Define a submit handler.
-    function onSubmit(values: z.infer<typeof formSchema>) {
-        // Do something with the form values.
-        // ✅ This will be type-safe and validated.
-        console.log(values);
+    async function onSubmit(values: z.infer<typeof formSchema>) {
+        try {
+            const userData = await login({...values}).unwrap()
+            console.log(userData)
+            dispatch(setCredentials({...userData}))
+        } catch (error) {
+            console.log(error)
+        }
     }
 
     return (

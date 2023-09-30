@@ -1,13 +1,26 @@
 import { configureStore } from '@reduxjs/toolkit'
-import counterReducer from '../features/counter/counterSlice'
+import authReducer from './features/auth/authSlice'
+// Or from '@reduxjs/toolkit/query/react'
+import { setupListeners } from '@reduxjs/toolkit/query'
+// import { apiSlice } from './api/apiSlice'
+import { authApiSlice } from './features/auth/authApiSlice'
 
 export const store = configureStore({
   reducer: {
-    counter: counterReducer,
+    auth: authReducer,
+    [authApiSlice.reducerPath]: authApiSlice.reducer,
 
-    
+
   },
+  // Adding the api middleware enables caching, invalidation, polling,
+  // and other useful features of `rtk-query`.
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(authApiSlice.middleware),
+  devTools: true,
 })
+setupListeners(store.dispatch)
+
+
 
 // Infer the `RootState` and `AppDispatch` types from the store itself
 export type RootState = ReturnType<typeof store.getState>
