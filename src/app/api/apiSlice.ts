@@ -5,7 +5,7 @@ const baseQuery = fetchBaseQuery({
     baseUrl: "http://localhost:3000",
     credentials: "include",
     prepareHeaders: (headers, { getState }) => {
-        const token = getState().auth.token
+        const token = getState().auth.access_token
         if (token) {
             headers.set("Authorization", `Bearer ${token}`)
         }

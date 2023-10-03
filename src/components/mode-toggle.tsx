@@ -45,7 +45,7 @@ export function ModeToggle() {
             const { theme, icon } = themeObj;
             const translationKey = `mode.${theme}`; // Construct the translation key
             return (
-              <DropdownMenuItem className="" onClick={() => setTheme(theme)}>
+              <DropdownMenuItem key= {translationKey} className="" onClick={() => setTheme(theme)}>
                 <span className="capitalize flex gap-2" >
                 {t(translationKey)}
                 {icon}

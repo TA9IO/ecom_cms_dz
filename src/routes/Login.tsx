@@ -12,19 +12,24 @@ import { Input } from "@/components/ui/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useTranslation, } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import * as z from "zod";
 
-
 import { useDispatch } from "react-redux";
-import { setCredentials } from "@/app/features/auth/authSlice";
+import { setCredentials, setUser } from "@/app/features/auth/authSlice";
 import { useLoginMutation } from "@/app/features/auth/authApiSlice";
+
+import { useToast } from "@/components/ui/use-toast"
+import { ToastAction } from "@/components/ui/toast"
+import { Loader2 } from "lucide-react";
+
 
 function Login() {
     const { t } = useTranslation();
 
     const dispatch = useDispatch()
     const [login, { isLoading }] = useLoginMutation()
+    const { toast } = useToast()
 
     const formSchema = z.object({
         // username: z.string().min(2).max(50),
@@ -63,11 +68,20 @@ function Login() {
     // Define a submit handler.
     async function onSubmit(values: z.infer<typeof formSchema>) {
         try {
-            const userData = await login({...values}).unwrap()
+            const userData = await login({ ...values }).unwrap()
             console.log(userData)
-            dispatch(setCredentials({...userData}))
+            dispatch(setCredentials(userData))
         } catch (error) {
             console.log(error)
+
+            toast({
+                variant: "destructive",
+                duration: 2000,
+                title: `${t("login.failedToast.title")} 🔒🚫`, // Translate the title
+                description: t("login.failedToast.description"), // Translate the description
+                // action: <ToastAction altText="Try again">{t("login.failedToast.actionText")}</ToastAction>, // Translate the action text
+            });
+
         }
     }
 
@@ -130,10 +144,22 @@ function Login() {
 
                                 <div>
                                     <Button
+                                        disabled={isLoading}
                                         type="submit"
                                         className="w-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
                                     >
-                                        {t("login.login")}
+                                        {
+                                            isLoading ? (
+                                            <>
+                                                <Loader2 className="me-2 h-4 w-4 animate-spin" />
+                                                {t("login.loginLoading")}
+                                            </>
+                                        )
+                                        : t("login.login")
+
+                                        }
+
+
 
                                     </Button>
                                 </div>
@@ -142,6 +168,7 @@ function Login() {
                     </div>
                 </div>
             </div>
+            <NavLink to='/'>home</NavLink>
         </>
 
     )
