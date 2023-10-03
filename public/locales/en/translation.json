@@ -16,6 +16,8 @@
   "login": {
     "title": "Sign in to your account",
     "login": "Login",
+    "loginLoading": "Please wait",
+    
     "forgotPassword": "Forgot your password?",
     "formField": {
       "email": {
@@ -38,6 +40,11 @@
         "placeHolder": "Enter password confirmation",
         "password": "Enter your password"
       }
+    },
+    "failedToast": {
+      "title": "Login Failed",
+      "description": "Incorrect email or password. Please double-check your credentials and try again.",
+      "actionText": "Try Again"
     }
   }
 }

@@ -16,6 +16,7 @@
   "login": {
     "title": "Connectez-vous à votre compte.",
     "login": "Connexion",
+    "loginLoading": "Veuillez patienter",
     "forgotPassword": "Mot de passe oublié ?",
     "formField": {
       "email": {
@@ -38,7 +39,11 @@
         "placeHolder": "Entrez la confirmation du mot de passe",
         "password": "Entrez votre mot de passe"
       }
-      
+    },
+    "failedToast": {
+      "title": "Échec de la connexion",
+      "description": "Email ou mot de passe incorrect. Veuillez vérifier vos informations d'identification et réessayer.",
+      "actionText": "Réessayer"
     }
   }
 }
