@@ -4,58 +4,79 @@ import {
   createBrowserRouter,
 } from "react-router-dom";
 
-
-import Dashboard from './routes/Dashboard.tsx';
-import Home from "./routes/Home.tsx";
-import Orders from './routes/Orders.tsx';
-import Login from "./routes/Login.tsx";
-import Register from "./routes/Register.tsx";
-import i18n from "./i18n.ts";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from 'react';
 import { authIsReady } from "./app/features/auth/authSlice.ts";
+import i18n from "./i18n.ts";
+const Dashboard = lazy(() => import('./routes/Dashboard.tsx'));
+const Home = lazy(() => import('./routes/Home.tsx'));
+const Login = lazy(() => import('./routes/Login.tsx'));
+const Orders = lazy(() => import('./routes/Orders.tsx'));
+const Register = lazy(() => import('./routes/Register.tsx'));
 
-import { useAppSelector, useAppDispatch } from '@/app/hooks.ts'
+import { useAppDispatch, useAppSelector } from '@/app/hooks.ts';
+import Loader from "./components/loader.tsx";
 
 
 // import { useEffect } from "react";
 
 const router = createBrowserRouter([
   {
-    path: "/",
-    element: <Home />,
+    path: '/',
+    element: (
+      <Suspense fallback={<Loader/>}>
+        <Home />
+      </Suspense>
+    ),
   },
   {
-    path: "/Dashboard",
-    element: <Dashboard />,
+    path: '/Dashboard',
+    element: (
+      <Suspense fallback={<Loader/>}>
+        <Dashboard />
+      </Suspense>
+    ),
     children: [
       {
-        path: "orders",
-        element: <Orders />,
-
+        path: 'orders',
+        element: (
+          <Suspense fallback={<Loader/>}>
+            <Orders />
+          </Suspense>
+        ),
       },
     ],
   },
   {
-    path: "/auth",
+    path: '/auth',
     children: [
       {
-        path: "login",
-        element: <Login />,
-      }
-      ,
+        path: 'login',
+        element: (
+          <Suspense fallback={<Loader/>}>
+            <Login />
+          </Suspense>
+        ),
+      },
       {
-        path: "register",
-        element: <Register />
-      }
-    ]
-  }
+        path: 'register',
+        element: (
+          <Suspense fallback={<Loader/>}>
+            <Register />
+          </Suspense>
+        ),
+      },
+    ],
+  },
 ]);
+
+// Rest of your code...
+
 
 
 export default function App() {
 
   document.body.dir = i18n.dir()
-  const authState = useAppSelector(state =>  state.auth.authState)
+  const authState = useAppSelector(state => state.auth.authState)
   const dispatch = useAppDispatch()
 
   useEffect(() => {
@@ -66,14 +87,15 @@ export default function App() {
 
     // Dispatch the authIsReady action with the retrieved values
 
-      dispatch(authIsReady({ user, access_token, refresh_token }));
+    dispatch(authIsReady({ user, access_token, refresh_token }));
 
   }, [dispatch]);
 
 
   return !authState ? (
-    <h1 className="text-9xl" >Loading...</h1>
+    <Loader/>
   ) : (
+
     <RouterProvider router={router} fallbackElement={<p>Loading...</p>} />
   )
 }
