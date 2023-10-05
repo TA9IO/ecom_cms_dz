@@ -18,70 +18,74 @@ import Loader from "./components/loader.tsx";
 import ProtectedRoute from "./utils/ProtectedRoute.ts.tsx";
 
 
-// import { useEffect } from "react";
 
-const router = createBrowserRouter([
-  {
-    path: '/',
-    element: (
-      <Suspense fallback={<Loader />}>
-        <Home />
-      </Suspense>
-    ),
-  },
-  {
-
-
-  },
-  {
-    path: '/Dashboard',
-    element: (
-      <Suspense fallback={<Loader />}>
-        <ProtectedRoute redirectPath="/auth/login" >
-          <Dashboard />
-        </ProtectedRoute>
-      </Suspense>
-    ),
-    children: [
-      {
-        path: 'orders',
-        element: (
-          <Suspense fallback={<Loader />}>
-            <Orders />
-          </Suspense>
-        ),
-      },
-    ],
-  },
-  {
-    path: '/auth',
-    children: [
-      {
-        path: 'login',
-        element: (
-
-          <Suspense fallback={<Loader />}>
-              <Login />
-          </Suspense>
-        ),
-      },
-      {
-        path: 'register',
-        element: (
-          <Suspense fallback={<Loader />}>
-            <Register />
-          </Suspense>
-        ),
-      },
-    ],
-  },
-]);
-
-// Rest of your code...
 
 
 
 export default function App() {
+  const access_token = useAppSelector(state => state.auth.access_token)
+
+
+  const router = createBrowserRouter([
+    {
+      path: '/',
+      element: (
+        <Suspense fallback={<Loader />}>
+          <Home />
+        </Suspense>
+      ),
+    },
+    {
+
+
+    },
+    {
+      path: '/Dashboard',
+      element: (
+        <Suspense fallback={<Loader />}>
+          <ProtectedRoute access_token={access_token} redirectPath="/auth/login" >
+            <Dashboard />
+          </ProtectedRoute>
+        </Suspense>
+      ),
+      children: [
+        {
+          path: 'orders',
+          element: (
+            <Suspense fallback={<Loader />}>
+              <Orders />
+            </Suspense>
+          ),
+        },
+      ],
+    },
+    {
+      path: '/auth',
+      children: [
+        {
+          path: 'login',
+          element: (
+
+            <Suspense fallback={<Loader />}>
+              <ProtectedRoute access_token={!access_token} redirectPath="/dashboard" >
+                <Login />
+              </ProtectedRoute>
+            </Suspense>
+          ),
+        },
+        {
+          path: 'register',
+          element: (
+            <Suspense fallback={<Loader />}>
+              <ProtectedRoute access_token={!access_token} redirectPath="/dashboard" >
+                <Register />
+              </ProtectedRoute>
+            </Suspense>
+          ),
+        },
+      ],
+    },
+  ]);
 
   document.body.dir = i18n.dir()
   const authState = useAppSelector(state => state.auth.authState)

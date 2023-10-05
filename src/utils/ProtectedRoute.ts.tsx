@@ -1,7 +1,5 @@
-import { useAppSelector } from "@/app/hooks";
 import { Navigate, Outlet, useLocation, } from "react-router-dom";
-const ProtectedRoute = ({ children, redirectPath = "/" }) => {
-    const access_token = useAppSelector(state => state.auth.access_token)
+const ProtectedRoute = ({ access_token, children, redirectPath = "/" }) => {
     const location = useLocation();
 
 
@@ -10,6 +8,7 @@ const ProtectedRoute = ({ children, redirectPath = "/" }) => {
             redirectTo: location
         }} />;
     }
+
 
     return children ? children : <Outlet />;
 };
