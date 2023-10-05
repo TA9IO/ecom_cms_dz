@@ -1,3 +1,4 @@
+import { logOut } from "@/app/features/auth/authSlice";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
 import {
@@ -12,9 +13,10 @@ import {
 } from "../ui/dropdown-menu";
 
 import { useTranslation } from "react-i18next";
+import { useAppDispatch } from "@/app/store";
 
 export function UserNav() {
-
+    const dispatch = useAppDispatch()
     const { t } = useTranslation()
     return (
         <DropdownMenu>
@@ -48,7 +50,7 @@ export function UserNav() {
                     </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={() => dispatch(logOut())} >
                 {t('profile.logout')}
                 </DropdownMenuItem>
             </DropdownMenuContent>
