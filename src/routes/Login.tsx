@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useTranslation, } from 'react-i18next';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, redirect, useNavigate } from 'react-router-dom';
 import * as z from "zod";
 
 import { useDispatch } from "react-redux";
@@ -21,7 +21,7 @@ import { useLoginMutation } from "@/app/features/auth/authApiSlice";
 
 import { useToast } from "@/components/ui/use-toast"
 import { ToastAction } from "@/components/ui/toast"
-import { Loader2 } from "lucide-react";
+import { Loader2, Replace } from "lucide-react";
 
 
 function Login() {
@@ -29,7 +29,8 @@ function Login() {
 
     const dispatch = useDispatch()
     const [login, { isLoading }] = useLoginMutation()
-    const { toast } = useToast()
+    const { toast } = useToast();
+    const navigate = useNavigate()
 
     const formSchema = z.object({
         // username: z.string().min(2).max(50),
@@ -71,6 +72,7 @@ function Login() {
             const userData = await login({ ...values }).unwrap()
             console.log(userData)
             dispatch(setCredentials(userData))
+            navigate('/dashboard', {replace: true, state: {justAuthenticated: true} });
         } catch (error) {
             console.log(error)
 
@@ -88,6 +90,8 @@ function Login() {
     return (
         <>
             <div className="fixed" >
+            <NavLink to='/'>home</NavLink>
+            
                 <LanguageToggle className={''} />
 
             </div>
@@ -150,12 +154,12 @@ function Login() {
                                     >
                                         {
                                             isLoading ? (
-                                            <>
-                                                <Loader2 className="me-2 h-4 w-4 animate-spin" />
-                                                {t("login.loginLoading")}
-                                            </>
-                                        )
-                                        : t("login.login")
+                                                <>
+                                                    <Loader2 className="me-2 h-4 w-4 animate-spin" />
+                                                    {t("login.loginLoading")}
+                                                </>
+                                            )
+                                                : t("login.login")
 
                                         }
 
@@ -168,7 +172,6 @@ function Login() {
                     </div>
                 </div>
             </div>
-            <NavLink to='/'>home</NavLink>
         </>
 
     )

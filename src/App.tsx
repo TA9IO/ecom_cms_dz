@@ -15,6 +15,7 @@ const Register = lazy(() => import('./routes/Register.tsx'));
 
 import { useAppDispatch, useAppSelector } from '@/app/hooks.ts';
 import Loader from "./components/loader.tsx";
+import ProtectedRoute from "./utils/ProtectedRoute.ts.tsx";
 
 
 // import { useEffect } from "react";
@@ -23,23 +24,29 @@ const router = createBrowserRouter([
   {
     path: '/',
     element: (
-      <Suspense fallback={<Loader/>}>
+      <Suspense fallback={<Loader />}>
         <Home />
       </Suspense>
     ),
   },
   {
+
+
+  },
+  {
     path: '/Dashboard',
     element: (
-      <Suspense fallback={<Loader/>}>
-        <Dashboard />
+      <Suspense fallback={<Loader />}>
+        <ProtectedRoute redirectPath="/auth/login" >
+          <Dashboard />
+        </ProtectedRoute>
       </Suspense>
     ),
     children: [
       {
         path: 'orders',
         element: (
-          <Suspense fallback={<Loader/>}>
+          <Suspense fallback={<Loader />}>
             <Orders />
           </Suspense>
         ),
@@ -52,15 +59,16 @@ const router = createBrowserRouter([
       {
         path: 'login',
         element: (
-          <Suspense fallback={<Loader/>}>
-            <Login />
+
+          <Suspense fallback={<Loader />}>
+              <Login />
           </Suspense>
         ),
       },
       {
         path: 'register',
         element: (
-          <Suspense fallback={<Loader/>}>
+          <Suspense fallback={<Loader />}>
             <Register />
           </Suspense>
         ),
@@ -93,7 +101,7 @@ export default function App() {
 
 
   return !authState ? (
-    <Loader/>
+    <Loader />
   ) : (
 
     <RouterProvider router={router} fallbackElement={<p>Loading...</p>} />
