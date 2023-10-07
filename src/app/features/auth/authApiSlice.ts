@@ -6,14 +6,6 @@ export const authApiSlice = createApi({
     baseQuery: fetchBaseQuery({
         baseUrl: "http://localhost:3000/auth",
         credentials: "include",
-        // prepareHeaders: (headers, { getState }) => {
-        //     const token = getState().auth.token
-        //     if (token) {
-        //         headers.set("Authorization", `Bearer ${token}`)
-        //     }
-        //     return headers
-        // }
-
     }),
     endpoints: builder => ({
         login: builder.mutation({
@@ -23,9 +15,17 @@ export const authApiSlice = createApi({
                 body: { ...credentials },
             })
         }),
+        register: builder.mutation({
+            query: credentials => ({
+                url: '/register',
+                method: 'POST',
+                body: { ...credentials },
+            })
+        }),
+
     })
 })
 
 export const {
-    useLoginMutation
+    useLoginMutation,useRegisterMutation
 } = authApiSlice

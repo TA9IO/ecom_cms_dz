@@ -1,3 +1,5 @@
+import { useRegisterMutation } from "@/app/features/auth/authApiSlice";
+// import { useAppDispatch } from "@/app/store";
 import LanguageToggle from "@/components/language-toggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,16 +11,18 @@ import {
   FormMessage
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { toast } from "@/components/ui/use-toast";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { useTranslation, } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import * as z from "zod";
 
 
-function Login() {
+function Register() {
   const { t } = useTranslation();
-  
+
   const formSchema = z.object({
     username: z.string().min(5).max(50), // Username validation
     email: z.string().email(), // Email validation
@@ -27,15 +31,15 @@ function Login() {
   }).refine((data) => data.password === data.confirmPassword, {
     message: "Passwords don't match",
     path: ["confirmPassword"],
-});
+  });
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      username: '',
-      email: '',
-      password: '',
-      confirmPassword: ''
+      username: 'james',
+      email: 'admin@admin.com',
+      password: 'admin@admin.com',
+      confirmPassword: 'admin@admin.com'
     },
   });
 
@@ -72,12 +76,28 @@ function Login() {
     ]
 
   // Define a submit handler.
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // Do something with the form values.
-    // ✅ This will be type-safe and validated.
-    console.log(values);
-  }
+  const [register, { isLoading }] = useRegisterMutation()
 
+  const navigate = useNavigate()
+
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    try {
+      const userData = await register({ ...values }).unwrap()
+      console.log(userData)
+      navigate('/auth/login', { replace: true, state: { justCreated: true } });
+    } catch (error) {
+      console.log(error.data.message)
+
+      toast({
+        variant: "destructive",
+        duration: 2000,
+        title: `${t("login.failedToast.title")} 🔒🚫`, // Translate the title
+        description: t("login.failedToast.description"), // Translate the description
+        // action: <ToastAction altText="Try again">{t("login.failedToast.actionText")}</ToastAction>, // Translate the action text
+      });
+
+    }
+  }
   return (
     <>
       <div className="fixed" >
@@ -137,10 +157,20 @@ function Login() {
 
                 <div>
                   <Button
+                    disabled={isLoading}
                     type="submit"
                     className="w-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
                   >
-                    {t("login.login")}
+                    {
+                      isLoading ? (
+                        <>
+                          <Loader2 className="me-2 h-4 w-4 animate-spin" />
+                          {t("login.loginLoading")}
+                        </>
+                      )
+                        : t("login.login")
+
+                    }
 
                   </Button>
                 </div>
@@ -154,4 +184,4 @@ function Login() {
   )
 }
 
-export default Login
+export default Register
