@@ -108,7 +108,7 @@ export default function App() {
     <Loader />
   ) : (
 
-    <RouterProvider router={router} fallbackElement={<p>Loading...</p>} />
+    <RouterProvider router={router} fallbackElement={<Loader />} />
   )
 }
 
