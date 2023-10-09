@@ -40,10 +40,20 @@
         "password": "أدخل كلمة المرور"
       }
     },
-    "failedToast": {
+    "failedLoginToast": {
       "title": "فشل الدخول",
       "description": "البريد الإلكتروني أو كلمة المرور غير صحيحة. الرجاء التحقق من بياناتك والمحاولة مرة أخرى.",
       "actionText": "حاول مرة أخرى"
+    },
+    "existingEmailToast": {
+      "title": "فشل التسجيل 📧",
+      "description": "هذا البريد الإلكتروني مستخدم بالفعل.",
+      "actionText": "سجل الدخول !"
+    },
+    "registrationError": {
+      "title": "فشل التسجيل 🔴",
+      "description": "حدث خطأ أثناء التسجيل. يرجى المحاولة مرة أخرى لاحقًا.",
+      "actionText": "موافق"
     }
   }
 }

@@ -41,10 +41,20 @@
         "password": "Enter your password"
       }
     },
-    "failedToast": {
+    "failedLoginToast": {
       "title": "Login Failed",
       "description": "Incorrect email or password. Please double-check your credentials and try again.",
       "actionText": "Try Again"
+    },
+    "existingEmailToast": {
+      "title": "Registration Failed 📧",
+      "description": "This email is already in use.",
+      "actionText": "Try again"
+    },
+    "registrationError": {
+      "title": "Registration Failed 🔴",
+      "description": "An error occurred during registration. Please try again later.",
+      "actionText": "OK"
     }
   }
 }

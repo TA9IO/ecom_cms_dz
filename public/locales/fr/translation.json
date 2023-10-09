@@ -40,10 +40,20 @@
         "password": "Entrez votre mot de passe"
       }
     },
-    "failedToast": {
+    "failedLoginToast": {
       "title": "Échec de la connexion",
       "description": "Email ou mot de passe incorrect. Veuillez vérifier vos informations d'identification et réessayer.",
       "actionText": "Réessayer"
+    },
+    "existingEmailToast": {
+      "title": "Échec de l'inscription 📧",
+      "description": "Cet e-mail est déjà utilisé.",
+      "actionText": "Connexion !"
+    },
+    "registrationError": {
+      "title": "Échec de l'inscription 🔴",
+      "description": "Une erreur s'est produite lors de l'inscription. Veuillez réessayer plus tard.",
+      "actionText": "OK"
     }
   }
 }
