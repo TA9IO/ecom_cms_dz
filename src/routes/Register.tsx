@@ -11,6 +11,7 @@ import {
   FormMessage
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { ToastAction } from "@/components/ui/toast";
 import { toast } from "@/components/ui/use-toast";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
@@ -86,15 +87,30 @@ function Register() {
       console.log(userData)
       navigate('/auth/login', { replace: true, state: { justCreated: true } });
     } catch (error) {
-      console.log(error.data.message)
+      console.log(error.data.message[0])
+      if (error.data.message[0] === "emailAlreadyExists") {
+        toast({
+          variant: "destructive",
+          duration: 2000,
+          title: `${t("login.existingEmailToast.title")}`, // Translate the title
+          description: t("login.existingEmailToast.description"), // Translate the description
+          action:<ToastAction altText="Try again">{t("login.existingEmailToast.actionText")}</ToastAction>
 
-      toast({
-        variant: "destructive",
-        duration: 2000,
-        title: `${t("login.failedToast.title")} 🔒🚫`, // Translate the title
-        description: t("login.failedToast.description"), // Translate the description
-        // action: <ToastAction altText="Try again">{t("login.failedToast.actionText")}</ToastAction>, // Translate the action text
-      });
+          , // Translate the action text
+        });
+        form.setError("email", {
+          type: "manual",
+          message: t("login.existingEmailToast.description"), // Use the same message as the toast
+        });
+      } else {
+        toast({
+          variant: "destructive",
+          duration: 2000,
+          title: `${t("login.registrationError.title")}`, // Translate the title
+          description: t("login.registrationError.description"), // Translate the description
+          action: <ToastAction altText="Try again">{t("login.registrationError.actionText")}</ToastAction>, // Translate the action text
+        });
+      }
 
     }
   }
