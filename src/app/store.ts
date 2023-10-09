@@ -2,21 +2,21 @@ import { configureStore } from '@reduxjs/toolkit'
 import authReducer from './features/auth/authSlice'
 // Or from '@reduxjs/toolkit/query/react'
 import { setupListeners } from '@reduxjs/toolkit/query'
-// import { apiSlice } from './api/apiSlice'
-import { authApiSlice } from './features/auth/authApiSlice'
+import { apiSlice } from './api/apiSlice'
+// import { authApiSlice } from './features/auth/authApiSlice'
 import { useDispatch } from 'react-redux'
 
 export const store = configureStore({
   reducer: {
     auth: authReducer,
-    [authApiSlice.reducerPath]: authApiSlice.reducer,
+    [apiSlice.reducerPath]: apiSlice.reducer,
 
 
   },
   // Adding the api middleware enables caching, invalidation, polling,
   // and other useful features of `rtk-query`.
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(authApiSlice.middleware),
+    getDefaultMiddleware().concat(apiSlice.middleware),
   devTools: true,
 })
 setupListeners(store.dispatch)

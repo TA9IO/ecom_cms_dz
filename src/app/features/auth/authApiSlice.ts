@@ -1,23 +1,19 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/dist/query/react";
+import { apiSlice } from "@/app/api/apiSlice";
+// import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/dist/query/react";
 
 
-export const authApiSlice = createApi({
-    reducerPath: "auth-login",
-    baseQuery: fetchBaseQuery({
-        baseUrl: "http://localhost:3000/auth",
-        credentials: "include",
-    }),
+export const authApiSlice = apiSlice.injectEndpoints({
     endpoints: builder => ({
         login: builder.mutation({
             query: credentials => ({
-                url: '/login',
+                url: '/auth/login',
                 method: 'POST',
                 body: { ...credentials },
             })
         }),
         register: builder.mutation({
             query: credentials => ({
-                url: '/register',
+                url: '/auth/register',
                 method: 'POST',
                 body: { ...credentials },
             })
