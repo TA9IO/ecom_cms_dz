@@ -56,5 +56,24 @@
       "description": "An error occurred during registration. Please try again later.",
       "actionText": "OK"
     }
+  },
+  "createStore": {
+    "welcomeTitle": "Welcome to Your Store",
+    "welcomeDescription": "Start your online journey by setting up your store with ease. Fill out the details below to get started",
+    "form": {
+      "storeNameLabel": "Store Name",
+      "storeNamePlaceholder": "Enter your store name",
+      "storeNameDescription": "This is your store's public display name.",
+
+      "storeDescriptionLabel": "Store Description",
+      "storeDescriptionPlaceholder": "Enter your store description",
+      "storeDescriptionDescription": "Provide a brief description of your store.",
+
+      
+      "storeLogoLabel": "Store Logo",
+      "storeLogoPlaceholder": "Upload a store logo",
+      "storeLogoDescription": "Upload a logo for your store."
+
+    }
   }
 }

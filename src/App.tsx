@@ -16,6 +16,7 @@ const Register = lazy(() => import('./routes/Register.tsx'));
 import { useAppDispatch, useAppSelector } from '@/app/hooks.ts';
 import Loader from "./components/loader.tsx";
 import ProtectedRoute from "./utils/ProtectedRoute.ts.tsx";
+import CreateStore from "./routes/CreateStore.tsx";
 
 
 
@@ -36,7 +37,14 @@ export default function App() {
       ),
     },
     {
-
+      path: '/create-store',
+      element: (
+        <Suspense fallback={<Loader />}>
+          <ProtectedRoute access_token={access_token} redirectPath="/auth/login" >
+            <CreateStore />
+          </ProtectedRoute>
+        </Suspense>
+      ),
 
     },
     {

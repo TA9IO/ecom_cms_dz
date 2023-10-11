@@ -55,5 +55,22 @@
       "description": "حدث خطأ أثناء التسجيل. يرجى المحاولة مرة أخرى لاحقًا.",
       "actionText": "موافق"
     }
+  },
+  "createStore": {
+    "welcomeTitle": "مرحبًا بك في متجرك",
+    "welcomeDescription": "ابدأ رحلتك عبر الإنترنت من خلال إعداد متجرك بسهولة. قم بملء التفاصيل أدناه للبدء",
+    "form": {
+      "storeNameLabel": "اسم المتجر",
+      "storeNamePlaceholder": "أدخل اسم متجرك",
+      "storeNameDescription": "هذا هو اسم العرض العام لمتجرك.",
+      
+      "storeDescriptionLabel": "وصف المتجر",
+      "storeDescriptionPlaceholder": "أدخل وصف متجرك",
+      "storeDescriptionDescription": "قدم وصفًا موجزًا لمتجرك.",
+      
+      "storeLogoLabel": "شعار المتجر",
+      "storeLogoPlaceholder": "قم بتحميل شعار المتجر"
+    }
   }
 }
+

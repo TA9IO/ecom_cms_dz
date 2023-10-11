@@ -55,5 +55,23 @@
       "description": "Une erreur s'est produite lors de l'inscription. Veuillez réessayer plus tard.",
       "actionText": "OK"
     }
+  },
+  "createStore": {
+    "welcomeTitle": "Bienvenue dans Votre Magasin",
+    "welcomeDescription": "Commencez votre parcours en ligne en configurant votre magasin en toute simplicité. Remplissez les détails ci-dessous pour commencer",
+    "form": {
+      "storeNameLabel": "Nom du Magasin",
+      "storeNamePlaceholder": "Entrez le nom de votre magasin",
+      "storeNameDescription": "Ceci est le nom d'affichage public de votre magasin.",
+
+      
+      "storeDescriptionLabel": "Description du Magasin",
+      "storeDescriptionPlaceholder": "Entrez la description de votre magasin",
+      "storeDescriptionDescription": "Fournissez une brève description de votre magasin.",
+
+      
+      "storeLogoLabel": "Logo du Magasin",
+      "storeLogoPlaceholder": "Téléchargez un logo pour le magasin"
+    }
   }
 }
