@@ -8,16 +8,22 @@ import {
     DropdownMenuItem,
     DropdownMenuLabel,
     DropdownMenuSeparator,
-    DropdownMenuShortcut,
+    // DropdownMenuShortcut,
     DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
 
 import { useTranslation } from "react-i18next";
 import { useAppDispatch } from "@/app/store";
+import { apiSlice } from "@/app/api/apiSlice";
 
 export function UserNav() {
     const dispatch = useAppDispatch()
     const { t } = useTranslation()
+    const signOut = () => {
+        dispatch(logOut())
+        dispatch(apiSlice.util.resetApiState());
+    }
+    
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -50,7 +56,7 @@ export function UserNav() {
                     </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => dispatch(logOut())} >
+                <DropdownMenuItem onClick={() => signOut()} >
                 {t('profile.logout')}
                 </DropdownMenuItem>
             </DropdownMenuContent>
