@@ -1,15 +1,15 @@
 import { Menu } from 'lucide-react'
 import LanguageToggle from '../language-toggle'
 import { ModeToggle } from '../mode-toggle'
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { UserNav } from './user-nav'
-
+import { ComboboxDemo } from '../store-toggle'
 function HeaderNav() {
+    const theme = localStorage.getItem("vite-ui-theme")
     return (
         <div className="sticky top-0 z-10 flex-shrink-0 flex h-16 border-b-[1px]">
             <button
                 type="button"
-                className="cursor-pointer px-4 border-e border-gray-200 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 md:hidden"
+                className="cursor-pointer px-4 border-e border-gray-800 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 md:hidden"
             >
                 <span className="sr-only">Open sidebar</span>
                 {/* Heroicon name: outline/menu-alt-2 */}
@@ -37,10 +37,19 @@ function HeaderNav() {
                     </form>
                 </div>
 **/}
+                <div className="flex-1 flex items-center">
+                <div className="flex h-16 flex-shrink-0 items-center">
+                <img
+                    className="h-8 w-auto"
+                    src='https://www.freepnglogos.com/uploads/comcast-png-logo/red-xfinity-png-logo-9.png'
+                    alt="Workflow"
+                />
+            </div>
+                </div>
                 <div className="ms-4 flex items-center md:ms-6">
                     <LanguageToggle className={"ms-2 me-3"} />
                     <ModeToggle />
-                    <UserNav/>
+                    <UserNav />
 
                     {/* Profile dropdown */}
 

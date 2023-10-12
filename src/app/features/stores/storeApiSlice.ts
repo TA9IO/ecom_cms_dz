@@ -5,7 +5,7 @@ import { apiSlice } from "@/app/api/apiSlice";
 export const storeAPISlice = apiSlice.injectEndpoints({
     endpoints: builder => ({
         getStores: builder.query({
-            query :() => '/auth/profile'
+            query :() => '/stores'
 
         })
 

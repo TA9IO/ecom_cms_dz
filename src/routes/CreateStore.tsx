@@ -51,7 +51,7 @@ function CreateStore() {
                 <ModeToggle />
                 <LanguageToggle className='' />
             </div>
-            <div className="bg-gray-200  dark:bg-gray-900 h-screen">
+            <div className="bg-gray-200  dark:bg-gray-900 h-screen ">
 
                 <div className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
                     <div>
@@ -113,7 +113,7 @@ function CreateStore() {
                                                     name="storeLogo"
                                                     render={({ field }) => (
                                                         <FormItem>
-                                                            <FormLabel className='border w-full h-36 flex justify-center items-center gap-4 cursor-pointer rounded-lg border-dashed' >
+                                                            <FormLabel className='bg-background border w-full h-36 flex justify-center items-center gap-4 cursor-pointer rounded-lg border-dashed' >
 
                                                                 {
                                                                     form.getValues("storeLogo")?.name ? <img

@@ -22,6 +22,13 @@ function Navigation() {
                     <User className="text-gray-500 me-4 flex-shrink-0 h-6 w-6" />
                     User
                 </NavLink>
+                <NavLink
+                    to="/create-store"
+                    className="hover:bg-orange-50 bg-backgro dark:hover:bg-slate-900  text-foreground group flex items-center px-2 py-2 text-base font-medium rounded-md "
+                >
+                    <User className="text-gray-500 me-4 flex-shrink-0 h-6 w-6" />
+                    create store
+                </NavLink>
                 
             </nav>
         </div>

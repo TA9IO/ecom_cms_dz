@@ -12,16 +12,15 @@ import { Input } from "@/components/ui/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useTranslation, } from 'react-i18next';
-import { Link, NavLink, redirect, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import * as z from "zod";
 
-import { useDispatch } from "react-redux";
-import { setCredentials, setUser } from "@/app/features/auth/authSlice";
 import { useLoginMutation } from "@/app/features/auth/authApiSlice";
+import { setCredentials } from "@/app/features/auth/authSlice";
+import { useDispatch } from "react-redux";
 
-import { useToast } from "@/components/ui/use-toast"
-import { ToastAction } from "@/components/ui/toast"
-import { Loader2, Replace } from "lucide-react";
+import { useToast } from "@/components/ui/use-toast";
+import { Loader2 } from "lucide-react";
 
 
 function Login() {
@@ -41,8 +40,8 @@ function Login() {
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
-            email: '',
-            password: '',
+            email: 'admin@admin.com',
+            password: 'admin@admin.com',
         },
     });
 
@@ -79,9 +78,9 @@ function Login() {
             toast({
                 variant: "destructive",
                 duration: 2000,
-                title: `${t("login.failedToast.title")} 🔒🚫`, // Translate the title
-                description: t("login.failedToast.description"), // Translate the description
-                // action: <ToastAction altText="Try again">{t("login.failedToast.actionText")}</ToastAction>, // Translate the action text
+                title: `${t("login.failedLoginToast.title")} 🔒🚫`, // Translate the title
+                description: t("login.failedLoginToast.description"), // Translate the description
+                // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
             });
 
         }

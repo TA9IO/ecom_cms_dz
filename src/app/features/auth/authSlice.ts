@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 //  type for the state
-interface User {
+export interface User {
   username: string;
   id: number;
   email: string;
@@ -54,6 +54,7 @@ const authSlice = createSlice({
       state.user = null;
       state.access_token = null;
       state.refresh_token = null;
+      
     },
   },
 });

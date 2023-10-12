@@ -3,6 +3,7 @@ import { ModeToggle } from '@/components/mode-toggle'
 import { Button } from "@/components/ui/button"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
+
 // import axios from 'axios'
 function Home() {
   const { t } = useTranslation()
@@ -25,7 +26,7 @@ function Home() {
         <Link to={"auth/register"} >register</Link>
       </Button>
 
-      
+
     </div>
   )
 }
