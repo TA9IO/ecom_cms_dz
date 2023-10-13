@@ -12,7 +12,6 @@ function HeaderNav() {
                 className="cursor-pointer px-4 border-e border-gray-800 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 md:hidden"
             >
                 <span className="sr-only">Open sidebar</span>
-                {/* Heroicon name: outline/menu-alt-2 */}
                 <Menu className='cursor-pointer ' size={25} />
             </button>
             <div className="flex-1 px-4 flex justify-end">
