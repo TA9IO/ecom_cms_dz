@@ -69,7 +69,9 @@
       "storeDescriptionDescription": "قدم وصفًا موجزًا لمتجرك.",
       
       "storeLogoLabel": "شعار المتجر",
-      "storeLogoPlaceholder": "قم بتحميل شعار المتجر"
+      "storeLogoPlaceholder": "قم بتحميل شعار المتجر",
+      
+      "submitButtonLabel": "إنشاء متجر 🚀"
     }
   }
 }

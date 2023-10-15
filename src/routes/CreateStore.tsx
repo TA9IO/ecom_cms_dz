@@ -1,3 +1,4 @@
+import { useCreateStoreMutation } from '@/app/features/stores/storeApiSlice'
 import LanguageToggle from '@/components/language-toggle'
 import { ModeToggle } from '@/components/mode-toggle'
 import { Button } from '@/components/ui/button'
@@ -5,7 +6,7 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ImageIcon } from 'lucide-react'
+import { ImageIcon, Loader2 } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
@@ -14,11 +15,11 @@ import { z } from 'zod'
 function CreateStore() {
 
     const { t } = useTranslation()
-
+    const [creaetStore, { isLoading }] = useCreateStoreMutation()
     const formSchema = z.object({
-        storeName: z.string().min(2).max(100), // Store Name validation
-        storeDescription: z.string().min(10).max(500), // Store Description validation
-        storeLogo: z.instanceof(File, { message: "please provide a logo" }).
+        name: z.string().min(2).max(100), // Store Name validation
+        description: z.string().min(10).max(500), // Store Description validation
+        logo: z.instanceof(File, { message: "please provide a logo" }).
             refine((f) => f.name, { message: "please provide a logo" })  // Store Logo validation
             .refine((f) => f.size <= 5000000, { message: "logo must be less than 5MO" })  // Store Logo validation
             .refine((f) => f.type.startsWith('image/'), { message: "logo must be an image" })  // Store Logo validation
@@ -27,15 +28,15 @@ function CreateStore() {
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
-            storeName: '', // Default store name
-            storeDescription: '', // Default store description
-            storeLogo: new File([], ""), // Default store logo
+            name: '', // Default store name
+            description: '', // Default store description
+            logo: new File([], ""), // Default store logo
         },
     })
-    function onSubmit(values: z.infer<typeof formSchema>) {
-        // Do something with the form values.
-        // ✅ This will be type-safe and validated.
-        console.log(values)
+    async function onSubmit(values: z.infer<typeof formSchema>) {
+
+        const storeData = await creaetStore({ ...values, logo: JSON.stringify(values.logo) }).unwrap()
+        console.log(storeData)
     }
     //     console.log(event.target.files)
     //     if (event.target.files) {
@@ -75,7 +76,7 @@ function CreateStore() {
 
                                                 <FormField
                                                     control={form.control}
-                                                    name="storeName"
+                                                    name="name"
                                                     render={({ field }) => (
                                                         <FormItem>
                                                             <FormLabel>
@@ -94,7 +95,7 @@ function CreateStore() {
                                                 />
                                                 <FormField
                                                     control={form.control}
-                                                    name="storeDescription"
+                                                    name="description"
                                                     render={({ field }) => (
                                                         <FormItem>
                                                             <FormLabel>{t("createStore.form.storeDescriptionPlaceholder")}</FormLabel>
@@ -110,15 +111,15 @@ function CreateStore() {
                                                 />
                                                 <FormField
                                                     control={form.control}
-                                                    name="storeLogo"
+                                                    name="logo"
                                                     render={({ field }) => (
                                                         <FormItem>
                                                             <FormLabel className='bg-background border w-full h-36 flex justify-center items-center gap-4 cursor-pointer rounded-lg border-dashed' >
 
                                                                 {
-                                                                    form.getValues("storeLogo")?.name ? <img
+                                                                    form.getValues("logo")?.name ? <img
                                                                         width={"100px"}
-                                                                        src={URL.createObjectURL(form.getValues("storeLogo"))}
+                                                                        src={URL.createObjectURL(form.getValues("logo"))}
                                                                         alt={`Image`}
                                                                     /> :
                                                                         <>
@@ -146,7 +147,17 @@ function CreateStore() {
                                                     type="submit"
                                                     className='w-full'
                                                 >
-                                                    Save
+                                                    {
+                                                        isLoading ? (
+                                                            <>
+                                                                <Loader2 className="me-2 h-4 w-4 animate-spin" />
+                                                                {t("login.loginLoading")}
+                                                            </>
+                                                        )
+                                                            : t("createStore.form.submitButtonLabel").toUpperCase()
+
+
+                                                    }
                                                 </Button>
                                             </div>
                                         </div>

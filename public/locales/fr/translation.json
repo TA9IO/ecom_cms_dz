@@ -71,7 +71,9 @@
 
       
       "storeLogoLabel": "Logo du Magasin",
-      "storeLogoPlaceholder": "Téléchargez un logo pour le magasin"
+      "storeLogoPlaceholder": "Téléchargez un logo pour le magasin",
+      
+      "submitButtonLabel": "Créer un Magasin 🚀"
     }
   }
 }

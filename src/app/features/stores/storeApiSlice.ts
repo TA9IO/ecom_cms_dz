@@ -7,11 +7,18 @@ export const storeAPISlice = apiSlice.injectEndpoints({
         getStores: builder.query({
             query :() => '/stores'
 
-        })
+        }),
+        createStore: builder.mutation({
+            query: StoreCredentials => ({
+                url: '/stores',
+                method: 'POST',
+                body: { ...StoreCredentials },
+            })
+        }),
 
     })
 })
 
 export const {
-useGetStoresQuery
+useGetStoresQuery, useCreateStoreMutation
 } = storeAPISlice

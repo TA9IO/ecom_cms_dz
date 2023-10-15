@@ -72,8 +72,8 @@
       
       "storeLogoLabel": "Store Logo",
       "storeLogoPlaceholder": "Upload a store logo",
-      "storeLogoDescription": "Upload a logo for your store."
-
+      
+      "submitButtonLabel": "Create Store 🚀"
     }
   }
 }
