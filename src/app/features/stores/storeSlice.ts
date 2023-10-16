@@ -36,7 +36,7 @@ const storeSlice = createSlice({
       console.log(action.payload)
       state.storesData = action.payload;
       if (action.payload) {
-        state.selectedStore = action.payload[1]
+        state.selectedStore = action.payload[0]
 
       }
       // state.selectedStore = state.storesData[0];
