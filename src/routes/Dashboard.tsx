@@ -2,45 +2,52 @@
 import HeaderNav from '@/components/side-bar/header-nav';
 import Sidebar from '@/components/side-bar/side-bar';
 import { useTranslation, } from 'react-i18next';
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Link, Outlet, useNavigate } from 'react-router-dom';
 
-import { useToast } from "@/components/ui/use-toast"
-import { useEffect } from 'react';
 import { useGetStoresQuery } from '@/app/features/stores/storeApiSlice';
+import { setStoreData } from '@/app/features/stores/storeSlice';
+import { useAppDispatch } from '@/app/hooks';
 
 
 
 function Dashboard() {
   const { t } = useTranslation()
-  const { toast } = useToast();
-  const location = useLocation()
-  const { data, error, isLoading } = useGetStoresQuery("")
-  
-  useEffect(() => {
-    if (location.state && location.state.justAuthenticated) {
+  // const { toast } = useToast();
+  // const location = useLocation()
+  const { data : stores, isLoading  } = useGetStoresQuery("")
+  const dispatch = useAppDispatch()
+  // useEffect(() => {
+  //   if (location.state && location.state.justAuthenticated) {
 
-      toast({
-        variant: "default",
+  //     toast({
+  //       variant: "default",
 
-        duration: 4000,
-        title: `Welcome!`, // Replace 'user.name' with the user's name
-        description: "You are now logged in.", // You can customize this description
+  //       duration: 4000,
+  //       title: `Welcome!`, // Replace 'user.name' with the user's name
+  //       description: "You are now logged in.", // You can customize this description
 
-        style: { border: "1px solid #57b650" }
-      });
-      window.history.replaceState({}, document.title)
+  //       style: { border: "1px solid #57b650" }
+  //     });
+  //     window.history.replaceState({}, document.title)
 
 
-    }
+  //   }
 
-  }, [])
-
-  if (data && data.length === 0) {
+  // }, [])
+  const navigate = useNavigate()
+  if (stores && stores.length === 0) {
     // Array is empty
     console.log("No data in the array");
-  } else {
+    navigate('/create-store',  {state: {noStore: true}, replace: true})
+    return <h1>Redirecting...</h1>
+  } else { 
     // Array contains data
     console.log("Array has data");
+    dispatch(setStoreData(stores))
+  }
+  
+  if (isLoading) {
+    return <h1>getting Stores...</h1>
   }
 
   return (

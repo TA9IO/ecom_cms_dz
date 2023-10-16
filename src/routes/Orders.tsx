@@ -2,20 +2,25 @@
 import { Button } from "@/components/ui/button";
 // import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import { useGetStoresQuery } from '@/app/features/stores/storeApiSlice';
+import { useAppSelector } from "@/app/hooks";
+import { getSelectedStore, selectStoreData } from "@/app/features/stores/storeSlice";
 function Orders() {
   // const user = useSelector(selectCurrentUser)
   // const access_token = useSelector(selectCurrentToken).slice(0, 10)
-  const { data, error, isLoading } = useGetStoresQuery("")
+  const stores = useAppSelector(selectStoreData);
+  const selectedStore = useAppSelector(getSelectedStore);
+  
+  
   return (
     <div>
-      {
-        isLoading ? <h1>Loading...</h1> : JSON.stringify(data)
-
-      }
-      {
-        JSON.stringify(error)
-      }
+      {JSON.stringify(stores)}
+      <br />
+      ----------------
+      <br />
+      {JSON.stringify(selectedStore)}
+      <br />
+      ----------------
+      <br />
       <Link to='/' >
         <Button>Order now</Button>
       </Link>

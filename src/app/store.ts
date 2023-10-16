@@ -1,14 +1,14 @@
 import { configureStore } from '@reduxjs/toolkit'
 import authReducer from './features/auth/authSlice'
-// Or from '@reduxjs/toolkit/query/react'
 import { setupListeners } from '@reduxjs/toolkit/query'
 import { apiSlice } from './api/apiSlice'
-// import { authApiSlice } from './features/auth/authApiSlice'
 import { useDispatch } from 'react-redux'
+import  storeReducer from './features/stores/storeSlice'
 
 export const store = configureStore({
   reducer: {
     auth: authReducer,
+    store: storeReducer,
     [apiSlice.reducerPath]: apiSlice.reducer,
 
 

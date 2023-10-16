@@ -1,14 +1,19 @@
+import { apiSlice } from '@/app/api/apiSlice'
 import { useCreateStoreMutation } from '@/app/features/stores/storeApiSlice'
+import { useAppDispatch } from '@/app/hooks'
 import LanguageToggle from '@/components/language-toggle'
 import { ModeToggle } from '@/components/mode-toggle'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { toast } from '@/components/ui/use-toast'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { ImageIcon, Loader2 } from 'lucide-react'
+import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router-dom'
 import { z } from 'zod'
 // import React from 'react'
 
@@ -16,6 +21,8 @@ function CreateStore() {
 
     const { t } = useTranslation()
     const [creaetStore, { isLoading }] = useCreateStoreMutation()
+    const dispatch= useAppDispatch()
+    const location = useLocation()
     const formSchema = z.object({
         name: z.string().min(2).max(100), // Store Name validation
         description: z.string().min(10).max(500), // Store Description validation
@@ -36,6 +43,7 @@ function CreateStore() {
     async function onSubmit(values: z.infer<typeof formSchema>) {
 
         const storeData = await creaetStore({ ...values, logo: JSON.stringify(values.logo) }).unwrap()
+        dispatch(apiSlice.util.invalidateTags(['store']))
         console.log(storeData)
     }
     //     console.log(event.target.files)
@@ -45,6 +53,21 @@ function CreateStore() {
     //     }
     // };
 
+    useEffect(() => {
+        if (location.state && location.state.noStore) {
+
+            toast({
+                variant: "destructive",
+                duration: 4000,
+                title: "Welcome to Our E-commerce Platform!",
+                description: "You are now logged in. To get started, please create your first store.",
+            });
+            window.history.replaceState({}, document.title)
+
+
+        }
+
+    }, [])
     return (
         <>
             <div className="fixed bottom-0">

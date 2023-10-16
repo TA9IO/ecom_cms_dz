@@ -13,7 +13,7 @@ import {
 } from "../ui/dropdown-menu";
 
 import { useTranslation } from "react-i18next";
-import { useAppDispatch } from "@/app/store";
+import { useAppDispatch } from "@/app/hooks";
 import { apiSlice } from "@/app/api/apiSlice";
 
 export function UserNav() {

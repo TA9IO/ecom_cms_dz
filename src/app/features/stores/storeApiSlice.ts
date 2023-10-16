@@ -5,15 +5,17 @@ import { apiSlice } from "@/app/api/apiSlice";
 export const storeAPISlice = apiSlice.injectEndpoints({
     endpoints: builder => ({
         getStores: builder.query({
-            query :() => '/stores'
-
+            query :() => '/stores',
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            providesTags: (_) => ["store"],
         }),
         createStore: builder.mutation({
             query: StoreCredentials => ({
                 url: '/stores',
                 method: 'POST',
                 body: { ...StoreCredentials },
-            })
+            }),
+            
         }),
 
     })

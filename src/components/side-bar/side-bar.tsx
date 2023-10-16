@@ -1,9 +1,8 @@
-import React, { useState } from "react";
 import { XCircleIcon } from "lucide-react";
+import { useState } from "react";
 import Navigation from "./side-bar-desktop/navigation";
 import TopSecion from "./side-bar-desktop/top-section";
 import NavigationMobile from "./side-bar-mobile/navigation-mobile";
-import TopSectionMobile from "./side-bar-mobile/top-section-mobile";
 
 function Sidebar() {
     const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
@@ -47,7 +46,7 @@ function Sidebar() {
                                 <XCircleIcon className="text-white" size={30} />
                             </button>
                         </div>
-                        <TopSectionMobile />
+                        <TopSecion />
                         <NavigationMobile />
                     </div>
                     <div className="flex-shrink-0 w-14" aria-hidden="true">
