@@ -1,11 +1,12 @@
 import { useGetStoresQuery } from "@/app/features/stores/storeApiSlice"
-import { Store, getSelectedStore, selectStoreData } from "@/app/features/stores/storeSlice"
+import { Store, getSelectedStore, selectStoreData, setStoreData } from "@/app/features/stores/storeSlice"
 import { useAppDispatch, useAppSelector } from "@/app/hooks"
 import LanguageToggle from "@/components/language-toggle"
 import { ModeToggle } from "@/components/mode-toggle"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { ChevronRight, Search, StoreIcon } from "lucide-react"
+import { useEffect } from "react"
 import { Link } from "react-router-dom"
 
 function SelectStore() {
@@ -16,8 +17,11 @@ function SelectStore() {
   const storesData = useAppSelector(selectStoreData)
   const selectedStore = useAppSelector(getSelectedStore)
 
-
-  console.log(storesData, selectedStore)
+  if (stores && stores.length != 0) {
+    dispatch(setStoreData(stores))
+  }
+  
+  
   return (
     <>
       <div className="fixed bottom-0 z-50">
@@ -92,10 +96,10 @@ function SelectStore() {
                     >
 
                       {stores.map((store: Store) => {
-                        const { name, description } = store;
+                        const { name, description, id} = store;
                         return (
                           /* Active: "bg-gray-100 text-gray-900" */
-                          <li className="mb-2 w-[50%]  group cursor-pointer flex flex-wrap select-none items-center rounded-md p-2 hover:bg-gray-100 hover:text-gray-900 hover:shadow-[0_3px_10px_rgb(0,0,0,0.2)]">
+                          <Link to={id.toString()} className="mb-2 w-[50%]  group cursor-pointer flex flex-wrap select-none items-center rounded-md p-2 hover:bg-gray-100 hover:text-gray-900 hover:shadow-[0_3px_10px_rgb(0,0,0,0.2)]">
                             <img
                               src="https://i.redd.it/meula3lmfce81.jpg"
                               alt=""
@@ -111,7 +115,7 @@ function SelectStore() {
                                 ? description.slice(0, 35) + '...'
                                 : description}
                             </div>
-                          </li>
+                          </Link>
                         );
                       })}
                     </ul>
