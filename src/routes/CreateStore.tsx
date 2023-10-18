@@ -13,7 +13,7 @@ import { ImageIcon, Loader2 } from 'lucide-react'
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
 // import React from 'react'
 
@@ -23,6 +23,7 @@ function CreateStore() {
     const [creaetStore, { isLoading }] = useCreateStoreMutation()
     const dispatch= useAppDispatch()
     const location = useLocation()
+    const navigate = useNavigate()
     const formSchema = z.object({
         name: z.string().min(2).max(100), // Store Name validation
         description: z.string().min(10).max(500), // Store Description validation
@@ -35,8 +36,8 @@ function CreateStore() {
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
-            name: '', // Default store name
-            description: '', // Default store description
+            name: `random store ${Math.floor(Math.random() * 5)}`, // Default store name
+            description: 'random store Description', // Default store description
             logo: new File([], ""), // Default store logo
         },
     })
@@ -44,6 +45,7 @@ function CreateStore() {
 
         const storeData = await creaetStore({ ...values, logo: JSON.stringify(values.logo) }).unwrap()
         dispatch(apiSlice.util.invalidateTags(['store']))
+        navigate('/select-store')
         console.log(storeData)
     }
     //     console.log(event.target.files)

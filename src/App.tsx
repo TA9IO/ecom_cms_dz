@@ -17,6 +17,7 @@ import { useAppDispatch, useAppSelector } from '@/app/hooks.ts';
 import Loader from "./components/loader.tsx";
 import ProtectedRoute from "./utils/ProtectedRoute.ts.tsx";
 import CreateStore from "./routes/CreateStore.tsx";
+import SelectStore from "./routes/SelectStore.tsx";
 
 
 
@@ -42,6 +43,17 @@ export default function App() {
         <Suspense fallback={<Loader />}>
           <ProtectedRoute access_token={access_token} redirectPath="/auth/login" >
             <CreateStore />
+          </ProtectedRoute>
+        </Suspense>
+      ),
+
+    },
+    {
+      path: '/select-store',
+      element: (
+        <Suspense fallback={<Loader />}>
+          <ProtectedRoute access_token={access_token} redirectPath="/auth/login" >
+            <SelectStore />
           </ProtectedRoute>
         </Suspense>
       ),

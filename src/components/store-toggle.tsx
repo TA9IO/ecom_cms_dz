@@ -26,8 +26,7 @@ export function ComboboxDemo() {
 
   const stores = useAppSelector(selectStoreData)
   const selectedStore = useAppSelector(getSelectedStore)
-  console.log(stores)
-  console.log({ selectedStore })
+
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -54,9 +53,7 @@ export function ComboboxDemo() {
             {stores && stores.map((store) => (
               <CommandItem
                 key={store.id}
-                style={{color: `${store.id === selectedStore.id ? "red" : "white"}`}}
                 onSelect={(currentStore) => {
-                  console.log({ currentStore, store: store.id })
                   dispatch(setSelectedStoreData(stores.find(store => store.id.toString() == currentStore)))
 
                   setOpen(false)
