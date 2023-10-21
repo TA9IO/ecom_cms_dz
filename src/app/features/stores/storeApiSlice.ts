@@ -9,6 +9,11 @@ export const storeAPISlice = apiSlice.injectEndpoints({
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
             providesTags: (_) => ["store"],
         }),
+        getSingleStores: builder.query({
+            query :(storeid) => `/stores/${storeid}`,
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            providesTags: (_) => ["store"],
+        }),
         createStore: builder.mutation({
             query: StoreCredentials => ({
                 url: '/stores',
@@ -22,5 +27,5 @@ export const storeAPISlice = apiSlice.injectEndpoints({
 })
 
 export const {
-useGetStoresQuery, useCreateStoreMutation
+useGetStoresQuery, useCreateStoreMutation,useGetSingleStoresQuery
 } = storeAPISlice

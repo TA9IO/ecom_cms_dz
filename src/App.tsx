@@ -1,4 +1,4 @@
-import { RouterProvider } from "react-router-dom";
+import { Navigate, RouterProvider } from "react-router-dom";
 
 import {
   createBrowserRouter,
@@ -15,9 +15,9 @@ const Register = lazy(() => import('./routes/Register.tsx'));
 
 import { useAppDispatch, useAppSelector } from '@/app/hooks.ts';
 import Loader from "./components/loader.tsx";
-import ProtectedRoute from "./utils/ProtectedRoute.ts.tsx";
 import CreateStore from "./routes/CreateStore.tsx";
 import SelectStore from "./routes/SelectStore.tsx";
+import ProtectedRoute from "./utils/ProtectedRoute.ts.tsx";
 
 
 
@@ -39,6 +39,7 @@ export default function App() {
     },
     {
       path: '/create-store',
+
       element: (
         <Suspense fallback={<Loader />}>
           <ProtectedRoute access_token={access_token} redirectPath="/auth/login" >
@@ -60,25 +61,34 @@ export default function App() {
 
     },
     {
-      path: '/Dashboard',
-      element: (
-        <Suspense fallback={<Loader />}>
-          <ProtectedRoute access_token={access_token} redirectPath="/auth/login" >
-            <Dashboard />
-          </ProtectedRoute>
-        </Suspense>
-      ),
-      children: [
-        {
-          path: 'orders',
-          element: (
-            <Suspense fallback={<Loader />}>
-              <Orders />
-            </Suspense>
-          ),
-        },
-      ],
+      path: 'dashboard',
+      children:
+        [
+          {
+            path: ':storeid',
+            element: (
+              <Suspense fallback={<Loader />}>
+                <ProtectedRoute access_token={access_token} redirectPath="/auth/login" >
+                  <Dashboard />
+                </ProtectedRoute>
+              </Suspense>
+            ),
+            children: [
+              {
+                path: 'orders',
+                element: (
+                  <Suspense fallback={<Loader />}>
+                    <Orders />
+                  </Suspense>
+                ),
+              },
+            ],
+          }
+        ]
     },
+
+
+
     {
       path: '/auth',
       children: [

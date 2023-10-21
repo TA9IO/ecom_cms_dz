@@ -2,7 +2,7 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { User } from "../auth/authSlice";
 
 export interface Store {
-  id: number;
+  id: string;
   name: string;
   description: string;
   location: string;
