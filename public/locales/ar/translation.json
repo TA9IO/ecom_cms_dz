@@ -73,6 +73,9 @@
       
       "submitButtonLabel": "إنشاء متجر 🚀"
     }
+  },
+  "selectStore" : {
+    "search" : "بحث"
   }
 }
 

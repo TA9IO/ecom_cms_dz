@@ -97,7 +97,7 @@ export default function App() {
           element: (
 
             <Suspense fallback={<Loader />}>
-              <ProtectedRoute access_token={!access_token} redirectPath="/dashboard" >
+              <ProtectedRoute access_token={!access_token} redirectPath="/select-store" >
                 <Login />
               </ProtectedRoute>
             </Suspense>
@@ -107,7 +107,7 @@ export default function App() {
           path: 'register',
           element: (
             <Suspense fallback={<Loader />}>
-              <ProtectedRoute access_token={!access_token} redirectPath="/dashboard" >
+              <ProtectedRoute access_token={!access_token} redirectPath="/select-store" >
                 <Register />
               </ProtectedRoute>
             </Suspense>

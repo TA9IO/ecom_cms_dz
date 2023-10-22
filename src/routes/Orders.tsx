@@ -9,14 +9,25 @@ function Orders() {
   // const access_token = useSelector(selectCurrentToken).slice(0, 10)
   const stores = useAppSelector(selectStoreData);
   const selectedStore = useAppSelector(getSelectedStore);
-  
-  
+
+
   return (
     <div>
-      {JSON.stringify(stores)}
+      <h1 className="text-6xl" >stores</h1>
+      {
+        stores.map((_) => {
+          return (
+            <div>
+              <span>{_.name} : </span>
+              <span>{_.id}</span>
+            </div>
+          )
+        })
+      }
       <br />
       ----------------
       <br />
+      <h1 className="text-6xl mb-4" >Single Store</h1>
       {JSON.stringify(selectedStore)}
       <br />
       ----------------

@@ -71,7 +71,7 @@ function Login() {
             const userData = await login({ ...values }).unwrap()
             console.log(userData)
             dispatch(setCredentials(userData))
-            navigate('/dashboard', {replace: true, state: {justAuthenticated: true} });
+            navigate('/select-store', {replace: true, state: {justAuthenticated: true} });
         } catch (error) {
             console.log(error)
 

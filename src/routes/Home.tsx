@@ -17,7 +17,7 @@ function Home() {
       <ModeToggle />
       <div>{t('counter_one')}</div>
       <Button>
-        <Link to={"dashboard"} >go now</Link>
+        <Link to={"select-store"} >go now</Link>
       </Button>
       <Button className="mx-2 my-2" >
         <Link to={"auth/login"} >login</Link>

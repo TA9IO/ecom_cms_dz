@@ -75,5 +75,8 @@
       
       "submitButtonLabel": "Create Store 🚀"
     }
+  },
+  "selectStore" : {
+    "search" : "search"
   }
 }

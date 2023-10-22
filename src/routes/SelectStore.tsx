@@ -1,27 +1,23 @@
 import { useGetStoresQuery } from "@/app/features/stores/storeApiSlice"
-import { Store, getSelectedStore, selectStoreData, setStoreData } from "@/app/features/stores/storeSlice"
-import { useAppDispatch, useAppSelector } from "@/app/hooks"
+import { Store, setStoreData } from "@/app/features/stores/storeSlice"
+import { useAppDispatch } from "@/app/hooks"
 import LanguageToggle from "@/components/language-toggle"
 import { ModeToggle } from "@/components/mode-toggle"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { ChevronRight, Search, StoreIcon } from "lucide-react"
-import { useEffect } from "react"
+import { ChevronLeft, ChevronRight, Search, StoreIcon } from "lucide-react"
+import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
 
 function SelectStore() {
 
-  const { data: stores, isLoading, } = useGetStoresQuery('')
+  const { data: stores, isLoading, } = useGetStoresQuery('');
   const dispatch = useAppDispatch()
-
-  const storesData = useAppSelector(selectStoreData)
-  const selectedStore = useAppSelector(getSelectedStore)
-
+  const {t, i18n} = useTranslation()
   if (stores && stores.length != 0) {
     dispatch(setStoreData(stores))
   }
-  
-  
+
   return (
     <>
       <div className="fixed bottom-0 z-50">
@@ -43,7 +39,6 @@ function SelectStore() {
         <div className="mx-auto max-w-3xl transform divide-y divide-gray-100 overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-black ring-opacity-5 transition-all">
 
           <div className="flex divide-x divide-gray-100 min-h-[370px]">
-
             {
               isLoading ? <div className="flex flex-row gap-2 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 ">
                 <div className="w-4 h-4 rounded-full bg-blue-700 animate-bounce"></div>
@@ -56,9 +51,9 @@ function SelectStore() {
                     <Input
                       type="text"
                       className="h-12 w-full border-none bg-transparent mb-2 ps-11 pe-4 text-gray-800 placeholder-gray-400 focus:ring-0 sm:text-sm"
-                      placeholder="Search..."
+                      placeholder={`${t("selectStore.search")}...`}
 
-                    />
+                    /> 
                   </div>
 
 
@@ -84,7 +79,7 @@ function SelectStore() {
                         You currently have no stores. Create a store now!
                       </p>
                       <Button asChild className="mt-3 text-black border-black border-[1px] dark:hover:border-none" variant="ghost" >
-                      <Link to='/create-store'>Create Store</Link>
+                        <Link to='/create-store'>Create Store</Link>
                       </Button>
                     </div>
                   ) : (
@@ -96,7 +91,7 @@ function SelectStore() {
                     >
 
                       {stores.map((store: Store) => {
-                        const { name, description, id} = store;
+                        const { name, description, id } = store;
                         return (
                           /* Active: "bg-gray-100 text-gray-900" */
                           <Link to={`/dashboard/${id.toString()}`} className="mb-2 w-[50%]  group cursor-pointer flex flex-wrap select-none items-center rounded-md p-2 hover:bg-gray-100 hover:text-gray-900 hover:shadow-[0_3px_10px_rgb(0,0,0,0.2)]">
@@ -105,15 +100,20 @@ function SelectStore() {
                               alt=""
                               className="h-6 w-6 flex-none rounded-full"
                             />
-                            <span className="ml-3 flex-auto truncate">{name}</span>
+                            <span className="ms-3 flex-auto truncate">{name}</span>
                             {/* Not Active: "hidden" */}
                             {/* Heroicon name: solid/chevron-right */}
-                            <ChevronRight className="ml-3 hidden h-5 w-5 flex-none text-gray-400 group-hover:block group-hover:text-gray-900" />
+                            {
+                          
+                              i18n.dir() === "ltr" ? <ChevronRight className="ms-3 hidden h-5 w-5 flex-none text-gray-400 group-hover:block group-hover:text-gray-900" />
+                                : <ChevronLeft className="ms-3 hidden h-5 w-5 flex-none text-gray-400 group-hover:block group-hover:text-gray-900" />
 
+                            }
                             <div className="w-full ps-9 text-gray-500 text-xs">
                               {description.length > 35
                                 ? description.slice(0, 35) + '...'
-                                : description}
+                                : description
+                              }
                             </div>
                           </Link>
                         );

@@ -75,5 +75,8 @@
       
       "submitButtonLabel": "Créer un Magasin 🚀"
     }
+  }, 
+  "selectStore" : {
+    "search" : "recherche"
   }
 }
