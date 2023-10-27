@@ -41,7 +41,7 @@ function HeaderNav() {
                 <img
                     className="h-8 w-auto"
                     src='https://www.freepnglogos.com/uploads/comcast-png-logo/red-xfinity-png-logo-9.png'
-                    alt="Workflow"
+                    alt="LOGO"
                 />
             </div>
                 </div>
