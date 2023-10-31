@@ -31,6 +31,13 @@ function NavigationMobile() {
                     <Store className="me-3 h-6 w-6 flex-shrink-0 text-gray-500" />
                     create store
                 </NavLink>
+                <NavLink
+                    to="products"
+                    className="hover:bg-orange-50 dark:hover:bg-slate-900  bg-background text-foreground group flex items-center px-2 py-2 text-base font-medium rounded-md"
+                >
+                    <Store className="me-3 h-6 w-6 flex-shrink-0 text-gray-500" />
+                    Products
+                </NavLink>
 
             </nav>
         </div>
