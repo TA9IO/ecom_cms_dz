@@ -1,4 +1,4 @@
-import { Navigate, RouterProvider } from "react-router-dom";
+import { RouterProvider } from "react-router-dom";
 
 import {
   createBrowserRouter,
