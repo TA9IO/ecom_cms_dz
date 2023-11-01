@@ -12,12 +12,14 @@ const Home = lazy(() => import('./routes/Home.tsx'));
 const Login = lazy(() => import('./routes/Login.tsx'));
 const Orders = lazy(() => import('./routes/Orders.tsx'));
 const Register = lazy(() => import('./routes/Register.tsx'));
+const CreateStore = lazy(() => import("./routes/CreateStore.tsx"));
+const SelectStore = lazy(() => import("./routes/SelectStore.tsx"));
+const ProtectedRoute = lazy(() => import("./utils/ProtectedRoute.ts.tsx"));
+const Categories = lazy(() => import("./routes/Categories.tsx"));
 
 import { useAppDispatch, useAppSelector } from '@/app/hooks.ts';
 import Loader from "./components/loader.tsx";
-import CreateStore from "./routes/CreateStore.tsx";
-import SelectStore from "./routes/SelectStore.tsx";
-import ProtectedRoute from "./utils/ProtectedRoute.ts.tsx";
+
 
 
 
@@ -79,6 +81,14 @@ export default function App() {
                 element: (
                   <Suspense fallback={<Loader />}>
                     <Orders />
+                  </Suspense>
+                ),
+              },
+              {
+                path: 'categories',
+                element: (
+                  <Suspense fallback={<Categories />}>
+                    <Categories />
                   </Suspense>
                 ),
               },

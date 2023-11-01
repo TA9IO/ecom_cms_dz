@@ -2,7 +2,7 @@
 import HeaderNav from '@/components/side-bar/header-nav';
 import Sidebar from '@/components/side-bar/side-bar';
 import { useTranslation, } from 'react-i18next';
-import { Link, Outlet, useParams } from 'react-router-dom';
+import { Outlet, useParams } from 'react-router-dom';
 
 import { useGetSingleStoresQuery } from '@/app/features/stores/storeApiSlice';
 import { setSelectedStoreData } from '@/app/features/stores/storeSlice';
@@ -28,8 +28,8 @@ function Dashboard() {
     loader border-t-2 rounded-full border-yellow-500 bg-yellow-300 animate-ping aspect-square w-24 flex justify-center items-center text-yellow-700 absolute "><Store /></div>
     </div>
   }
-  
-  
+
+
   if (store && !isError) {
     console.log("Array has data");
     dispatch(setSelectedStoreData(store))
@@ -55,7 +55,6 @@ function Dashboard() {
             </div>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 overflow-auto">
               {/* Replace with your content */}
-              <Link to={'orders'} >orders</Link>
               <Outlet />
               {/* /End replace */}
             </div>

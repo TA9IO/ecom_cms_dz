@@ -9,7 +9,7 @@ function HeaderNav() {
         <div className="sticky top-0 z-10 flex-shrink-0 flex h-16 border-b-[1px]">
             <button
                 type="button"
-                className="cursor-pointer px-4 border-e border-gray-800 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 md:hidden"
+                className="cursor-pointer px-4 border-e text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 md:hidden"
             >
                 <span className="sr-only">Open sidebar</span>
                 <Menu className='cursor-pointer ' size={25} />

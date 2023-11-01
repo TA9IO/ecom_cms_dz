@@ -16,4 +16,9 @@ export const NAVIGATION_DATA = [
         icon: User,
         title: "Products"
     },
+    {
+        href: "categories",
+        icon: User,
+        title: "Categories"
+    },
 ]
