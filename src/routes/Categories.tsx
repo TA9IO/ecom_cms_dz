@@ -1,41 +1,45 @@
-import { Payment, columns } from "@/pages/categories/columns"
-import { DataTable } from "@/pages/categories/data-table"
-
-const payment: Payment[] = [
-        {
-            id: "728ed52f",
-            amount: 100,
-            status: "pending",
-            email: "m@example.com",
-        },
-        {
-            id: "fezf",
-            amount: 100,
-            status: "pending",
-            email: "m@example.com",
-        },
-        {
-            id: "728fezfed52f",
-            amount: 100,
-            status: "pending",
-            email: "m@example.com",
-        },
-        {
-            id: "72fez8ed52f",
-            amount: 100,
-            status: "pending",
-            email: "m@example.com",
-        },
-        // ...
-    ]
-
+import { useGetCategoriesQuery } from "@/app/features/categories/categoriesApiSlice"
+import { useAppSelector } from "@/app/hooks"
+import { columns } from "@/pages/categories/columns"
+import DataTable from "@/pages/categories/data-table"
+import { PaginationState } from "@tanstack/react-table"
+import { useMemo, useState } from "react"
 
 export default function Categories() {
-    const data = payment
 
+    const store = useAppSelector(state => state.store.selectedStore.id)
+    const [page, setPage] = useState<PaginationState>({
+        pageIndex: 0,
+        pageSize: 5
+    })
+
+    const pagination = useMemo(
+        () => ({
+            pageIndex: page.pageIndex,
+            pageSize: page.pageSize,
+        }),
+        [page.pageIndex, page.pageSize]
+    )
+
+    const { isLoading, data: categoreis, isFetching } = useGetCategoriesQuery(`${store}?page=${page.pageIndex + 1}`)
+    console.log(categoreis)
     return (
-        <div className="container mx-auto py-10">
-            <DataTable columns={columns} data={data} />
+        <div className="container mx-auto py-10" >
+            <div className="bo">{JSON.stringify(isFetching)}</div>
+            <div className="bo">{JSON.stringify(isLoading)}</div>
+            {/* {isError && JSON.stringify(error)} */}
+            {
+                isLoading ? "Loading..." : <DataTable
+                    columns={columns}
+                    data={categoreis.data}
+                    pageCount={categoreis.pageCount}
+                    setPagination={setPage}
+                    pagination={pagination}
+                />
+            }
+
+            {/* {isLoading ? <h2>Loading...</h2> : JSON.stringify(data)} */}
+            {/* <button onClick={() => setPage((prev) => prev + 1)} >next</button> */}
         </div>
     )
 }

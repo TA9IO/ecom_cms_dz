@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import HeaderNav from '@/components/side-bar/header-nav';
 import Sidebar from '@/components/side-bar/side-bar';
-import { useTranslation, } from 'react-i18next';
+// import { useTranslation, } from 'react-i18next';
 import { Outlet, useParams } from 'react-router-dom';
 
 import { useGetSingleStoresQuery } from '@/app/features/stores/storeApiSlice';
@@ -11,7 +11,7 @@ import ErrorPage from '@/pages/error-page';
 import { Store } from 'lucide-react';
 
 function Dashboard() {
-  const { t } = useTranslation()
+  // const { t } = useTranslation()
   const { storeid } = useParams()
   const { data: store, error, isError, isLoading } = useGetSingleStoresQuery(storeid)
   const dispatch = useAppDispatch()
@@ -51,7 +51,7 @@ function Dashboard() {
         <main className="flex-1">
           <div className="py-6">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
-              <h1 className="text-3xl font-bold">{t('dashboard')}</h1>
+              {/* <h1 className="text-3xl font-bold">{t('dashboard')}</h1> */}
             </div>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 overflow-auto">
               {/* Replace with your content */}
