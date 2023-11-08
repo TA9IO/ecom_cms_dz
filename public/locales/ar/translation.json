@@ -63,19 +63,38 @@
       "storeNameLabel": "اسم المتجر",
       "storeNamePlaceholder": "أدخل اسم متجرك",
       "storeNameDescription": "هذا هو اسم العرض العام لمتجرك.",
-      
+
       "storeDescriptionLabel": "وصف المتجر",
       "storeDescriptionPlaceholder": "أدخل وصف متجرك",
       "storeDescriptionDescription": "قدم وصفًا موجزًا لمتجرك.",
-      
+
       "storeLogoLabel": "شعار المتجر",
       "storeLogoPlaceholder": "قم بتحميل شعار المتجر",
-      
+
       "submitButtonLabel": "إنشاء متجر 🚀"
     }
   },
-  "selectStore" : {
-    "search" : "بحث"
+  "selectStore": {
+    "search": "بحث"
+  },
+  "categories": {
+    "header": {
+      "name": "الاسم",
+      "date": "التاريخ",
+      "products": "المنتجات"
+    },
+    "row": {
+      "viewProducts": "عرض المنتجات",
+      "actions": {
+        "actions": "إجراءات",
+        "copy": "نسخ معرف الفئة",
+        "delete": "حذف",
+        "edit": "تعديل"
+      }
+    },
+    "pagination": {
+      "next": "التالي",
+      "previous": "السابق"
+    }
   }
 }
-

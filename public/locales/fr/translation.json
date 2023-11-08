@@ -64,19 +64,37 @@
       "storeNamePlaceholder": "Entrez le nom de votre magasin",
       "storeNameDescription": "Ceci est le nom d'affichage public de votre magasin.",
 
-      
       "storeDescriptionLabel": "Description du Magasin",
       "storeDescriptionPlaceholder": "Entrez la description de votre magasin",
       "storeDescriptionDescription": "Fournissez une brève description de votre magasin.",
 
-      
       "storeLogoLabel": "Logo du Magasin",
       "storeLogoPlaceholder": "Téléchargez un logo pour le magasin",
-      
+
       "submitButtonLabel": "Créer un Magasin 🚀"
     }
-  }, 
-  "selectStore" : {
-    "search" : "recherche"
+  },
+  "selectStore": {
+    "search": "recherche"
+  },
+  "categories": {
+    "header": {
+      "name": "Nom",
+      "date": "Date",
+      "products": "Produits"
+    },
+    "row": {
+      "viewProducts": "Voir les produits",
+      "actions": {
+        "actions": "Actions",
+        "copy": "Copier l'identifiant de catégorie",
+        "delete": "Supprimer",
+        "edit": "Éditer"
+      }
+    },
+    "pagination": {
+      "next": "Suivant",
+      "previous": "Précédent"
+    }
   }
 }

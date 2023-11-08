@@ -25,8 +25,8 @@ export default function Categories() {
     console.log(categoreis)
     return (
         <div className="container mx-auto py-10" >
-            <div className="bo">{JSON.stringify(isFetching)}</div>
-            <div className="bo">{JSON.stringify(isLoading)}</div>
+            {/* <div className="bo">{JSON.stringify(isFetching)}</div>
+            <div className="bo">{JSON.stringify(isLoading)}</div> */}
             {/* {isError && JSON.stringify(error)} */}
             {
                 isLoading ? "Loading..." : <DataTable
@@ -35,6 +35,7 @@ export default function Categories() {
                     pageCount={categoreis.pageCount}
                     setPagination={setPage}
                     pagination={pagination}
+                    networkState={{isLoading, isFetching}}
                 />
             }
 

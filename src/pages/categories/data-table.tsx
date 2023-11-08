@@ -16,13 +16,15 @@ import {
     TableRow,
 } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
+import { useTranslation } from "react-i18next"
 
 interface DataTableProps<TData, TValue> {
     columns: ColumnDef<TData, TValue>[]
     data: TData[],
     pageCount: number,
     setPagination: OnChangeFn<PaginationState>,
-    pagination
+    pagination,
+    networkState: { isLoading: boolean, isFetching: boolean }
 }
 
 export function DataTable<TData, TValue>({
@@ -30,7 +32,8 @@ export function DataTable<TData, TValue>({
     data,
     pageCount,
     setPagination,
-    pagination
+    pagination,
+    networkState
 }: DataTableProps<TData, TValue>,) {
 
     const table = useReactTable({
@@ -40,16 +43,14 @@ export function DataTable<TData, TValue>({
         getCoreRowModel: getCoreRowModel(),
         onPaginationChange: setPagination,
         state: {
-            pagination: {...pagination}
+            pagination: { ...pagination }
         },
-        // getPaginationRowModel: getPaginationRowModel(),
         manualPagination: true,
-        // manualPagination: true,
-
-
 
     })
 
+    const { isFetching } = networkState
+    const { t } = useTranslation()
     return (
         <div className="rounded-md border">
             <Table>
@@ -75,30 +76,46 @@ export function DataTable<TData, TValue>({
                     })}
                 </TableHeader>
 
-                <TableBody>
-                    {
-                        table.getRowModel().rows.length ? (
-                            table.getRowModel().rows.map((row) => (
-                                <TableRow
-                                    key={row.id}
-                                // data-state={row.getIsSelected() && "selected"}
-                                >
-                                    {row.getVisibleCells().map((cell) => (
-                                        <TableCell key={cell.id}>
-                                            {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                {
+                    isFetching ? (
+                        <TableRow>
+                            <TableCell colSpan={columns.length} className="h-24 text-center">
+                                <div className="animate-pulse flex flex-col items-center gap-4 w-full text-center">
+                                    <div className="h-12 bg-slate-300 dark:bg-slate-800 w-full rounded-md"></div>
+                                    <div className="h-12 bg-slate-300 dark:bg-slate-800 w-full rounded-md"></div>
+                                    <div className="h-12 bg-slate-300 dark:bg-slate-800 w-full rounded-md"></div>
+                                    <div className="h-12 bg-slate-300 dark:bg-slate-800 w-full rounded-md"></div>
+                                    <div className="h-12 bg-slate-300 dark:bg-slate-800 w-full rounded-md"></div>
+                                </div>
+                            </TableCell>
+                        </TableRow>
+                    ) : (
+                        <TableBody>
+                            {
+                                table.getRowModel().rows.length ? (
+                                    table.getRowModel().rows.map((row) => (
+                                        <TableRow
+                                            key={row.id}
+                                        // data-state={row.getIsSelected() && "selected"}
+                                        >
+                                            {row.getVisibleCells().map((cell) => (
+                                                <TableCell key={cell.id}>
+                                                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                                                </TableCell>
+                                            ))}
+                                        </TableRow>
+                                    ))
+                                ) : (
+                                    <TableRow>
+                                        <TableCell colSpan={columns.length} className="h-24 text-center">
+                                            No results.
                                         </TableCell>
-                                    ))}
-                                </TableRow>
-                            ))
-                        ) : (
-                            <TableRow>
-                                <TableCell colSpan={columns.length} className="h-24 text-center">
-                                    No results.
-                                </TableCell>
-                            </TableRow>
-                        )
-                    }
-                </TableBody>
+                                    </TableRow>
+                                )
+                            }
+                        </TableBody>
+                    )
+                }
             </Table>
             <div className="flex items-center justify-between px-4 py-4">
                 <Button
@@ -107,7 +124,7 @@ export function DataTable<TData, TValue>({
                     onClick={() => table.previousPage()}
                     disabled={!table.getCanPreviousPage()}
                 >
-                    Previous
+                    {t("categories.pagination.previous")}
                 </Button>
                 <Button
                     variant="outline"
@@ -115,7 +132,8 @@ export function DataTable<TData, TValue>({
                     onClick={() => table.nextPage()}
                     disabled={!table.getCanNextPage()}
                 >
-                    Next
+                    {t("categories.pagination.next")}
+
                 </Button>
             </div>
         </div>

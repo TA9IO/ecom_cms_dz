@@ -17,7 +17,7 @@
     "title": "Sign in to your account",
     "login": "Login",
     "loginLoading": "Please wait",
-    
+
     "forgotPassword": "Forgot your password?",
     "formField": {
       "email": {
@@ -69,14 +69,33 @@
       "storeDescriptionPlaceholder": "Enter your store description",
       "storeDescriptionDescription": "Provide a brief description of your store.",
 
-      
       "storeLogoLabel": "Store Logo",
       "storeLogoPlaceholder": "Upload a store logo",
-      
+
       "submitButtonLabel": "Create Store 🚀"
     }
   },
-  "selectStore" : {
-    "search" : "search"
+  "selectStore": {
+    "search": "search"
+  },
+  "categories": {
+    "header": {
+      "name": "name",
+      "date": "Date",
+      "products": "products"
+    },
+    "row": {
+      "viewProducts": "View Products",
+      "actions": {
+        "actions": "Actions",
+        "copy": "Copy payment ID",
+        "delete": "Delete",
+        "edit": "Edit"
+      }
+    },
+    "pagination": {
+      "next": "Next",
+      "previous": "Previous"
+    }
   }
 }
