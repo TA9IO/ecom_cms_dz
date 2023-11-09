@@ -1,6 +1,7 @@
 import LanguageToggle from "@/components/language-toggle"
 import { ModeToggle } from '@/components/mode-toggle'
 import { Button } from "@/components/ui/button"
+import { ActionsCell } from "@/pages/categories/columuns/Actions"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
 
@@ -25,6 +26,7 @@ function Home() {
       <Button>
         <Link to={"auth/register"} >register</Link>
       </Button>
+      <ActionsCell/>
 
 
     </div>

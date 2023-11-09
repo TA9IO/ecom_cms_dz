@@ -1,44 +1,109 @@
-import { useTranslation } from "react-i18next"
-import { Button } from "@/components/ui/button";
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
+import { Button } from "@/components/ui/button"
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger
-} from "@/components/ui/dropdown-menu";
-import { Delete, Edit, MoreHorizontal, Trash } from "lucide-react";
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { FileEdit, Trash } from "lucide-react"
+import { toast } from '@/components/ui/use-toast'
+import { useTranslation } from "react-i18next"
+import { Row } from "@tanstack/react-table"
+import { Category } from "@/app/features/categories/categoriesSlice"
 
-export function ActionsHeader() {
+
+export function DeleteHeader() {
   const { t } = useTranslation()
 
-  return (
-    t("categories.header.action")
-  )
+  return t('categories.header.delete')
 }
-export function ActionsCell(row) {
+export function EditHeader() {
   const { t } = useTranslation()
 
-  const payment = row.original
+  return t('categories.header.edit')
+
+}
+
+
+export function EditActionsCell(row: Row<Category>) {
+  const { t } = useTranslation()
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="h-8 w-8 p-0">
-          <span className="sr-only">Open menu</span>
-          <MoreHorizontal className="h-4 w-4" />
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline">{t('categories.header.edit')}
+          <FileEdit size={15} className="ms-2" />
         </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        {/* <DropdownMenuLabel>
-          {
-            t("categories.header.products")
-          }
-        </DropdownMenuLabel> */}
-        <DropdownMenuItem className="justify-between" >{t("categories.row.actions.delete")} <Trash size={17} className="rtl:ms-4" /></DropdownMenuItem>
-        <DropdownMenuItem className="justify-between">{t("categories.row.actions.edit")} <Edit size={15} className="rtl:ms-4" /> </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </DialogTrigger>
+      
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle>{t("categories.row.actions.edit.title")}</DialogTitle>
+          <DialogDescription>
+            {t("categories.row.actions.edit.description")}
+          </DialogDescription>
+        </DialogHeader>
+        <div className="grid gap-4 py-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <Label htmlFor="name" className="text-right">
+            {t("categories.row.actions.edit.name")}
+            </Label>
+            <Input
+              id="name"
+              defaultValue="Pedro Duarte"
+              className="col-span-3"
+            />
+          </div>
+        </div>
+        <DialogFooter>
+          <Button type="submit">{t("categories.row.actions.edit.save")}</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   )
 }
+export function DeleteActionsCell({id}) {
+  const { t } = useTranslation()
+
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button variant="destructive">
+          <Trash size={15} className="ms-0" />
+
+        </Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>{t("categories.row.actions.delete.title")}</AlertDialogTitle>
+          <AlertDialogDescription>
+          {t("categories.row.actions.delete.description")}
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel className="rtl:me-2">Cancel</AlertDialogCancel>
+          <Button
+            variant="destructive"
+            // className="me-2"
+            onClick={() => {
+
+              toast({
+                description: t("categories.row.actions.delete.toast")
+              })
+            }}
+          >
+            Delete
+          </Button>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}
+
+

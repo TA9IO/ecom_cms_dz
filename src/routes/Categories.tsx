@@ -1,5 +1,6 @@
 import { useGetCategoriesQuery } from "@/app/features/categories/categoriesApiSlice"
 import { useAppSelector } from "@/app/hooks"
+import { ConfirmDialog } from "@/pages/categories/ConfirmDialog"
 import { columns } from "@/pages/categories/columns"
 import DataTable from "@/pages/categories/data-table"
 import { PaginationState } from "@tanstack/react-table"
@@ -25,6 +26,7 @@ export default function Categories() {
     console.log(categoreis)
     return (
         <div className="container mx-auto py-10" >
+            <ConfirmDialog/>
             {/* <div className="bo">{JSON.stringify(isFetching)}</div>
             <div className="bo">{JSON.stringify(isLoading)}</div> */}
             {/* {isError && JSON.stringify(error)} */}

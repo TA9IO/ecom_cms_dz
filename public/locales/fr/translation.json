@@ -81,15 +81,24 @@
     "header": {
       "name": "Nom",
       "date": "Date",
-      "products": "Produits"
+      "products": "Produits",
+      "delete" : "Supprimer",
+      "edit":"Éditer"
     },
     "row": {
       "viewProducts": "Voir les produits",
       "actions": {
-        "actions": "Actions",
-        "copy": "Copier l'identifiant de catégorie",
-        "delete": "Supprimer",
-        "edit": "Éditer"
+        "delete" : {
+          "title": "Confirmer la suppression",
+          "description": "Êtes-vous sûr de vouloir supprimer cette catégorie? Cette action ne peut pas être annulée.",
+          "toast": "Cette catégorie a été supprimée."
+        },
+        "edit": {
+          "title": "Éditer la catégorie",
+          "description": "Modifiez les détails de cette catégorie selon vos besoins. Cliquez sur Enregistrer lorsque vous avez terminé.",
+          "name": "Nom de catégorie",
+          "save": "Enregistrer les modifications"
+        }
       }
     },
     "pagination": {
