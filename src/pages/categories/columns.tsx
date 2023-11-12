@@ -1,10 +1,10 @@
 import { Category } from "@/app/features/categories/categoriesSlice";
 
-import { ColumnDef, Row } from "@tanstack/react-table";
-import { NameHeader } from "./columuns/Name";
-import { DateHeader } from "./columuns/Date";
-import { ProductsCell, ProductsHeader } from "./columuns/Products";
+import { ColumnDef } from "@tanstack/react-table";
 import { DeleteActionsCell, DeleteHeader, EditActionsCell, EditHeader } from "./columuns/Actions";
+import { DateHeader } from "./columuns/Date";
+import { NameHeader } from "./columuns/Name";
+import { ProductsCell, ProductsHeader } from "./columuns/Products";
 
 
 export const columns: ColumnDef<Category>[] = [
@@ -64,10 +64,12 @@ export const columns: ColumnDef<Category>[] = [
         header: () => (
             <EditHeader />
         ),
-        cell: ({ row } ) => {
-            
+        cell: ({ row }) => {
+            const id = row.original.id
+            const name = row.original.name
+
             return <div>
-                <EditActionsCell row={row} />
+                <EditActionsCell id={id} name={name}/>
             </div>
         }
     },
@@ -77,7 +79,7 @@ export const columns: ColumnDef<Category>[] = [
             <DeleteHeader />
         ),
         cell: ({ row }) => {
-const id = row.original.id
+            const id = row.original.id
             return <div>
                 <DeleteActionsCell id={id} />
             </div>

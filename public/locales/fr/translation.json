@@ -78,20 +78,30 @@
     "search": "recherche"
   },
   "categories": {
+    "createCategory": {
+      "title": "Create Category",
+      "description": "Enter the details for the new category below.",
+      "name": "Name",
+      "createButton": "Create Category",
+      "cancelButton": "Cancel",
+      "modalTriggerButton": "Create"
+    },
     "header": {
       "name": "Nom",
       "date": "Date",
       "products": "Produits",
-      "delete" : "Supprimer",
-      "edit":"Éditer"
+      "delete": "Supprimer",
+      "edit": "Éditer"
     },
     "row": {
       "viewProducts": "Voir les produits",
       "actions": {
-        "delete" : {
+        "delete": {
           "title": "Confirmer la suppression",
           "description": "Êtes-vous sûr de vouloir supprimer cette catégorie? Cette action ne peut pas être annulée.",
-          "toast": "Cette catégorie a été supprimée."
+          "toast": "Cette catégorie a été supprimée.",
+          "cancel": "Annuler",
+          "confirm": "Confirmer"
         },
         "edit": {
           "title": "Éditer la catégorie",

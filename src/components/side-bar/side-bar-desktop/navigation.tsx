@@ -16,6 +16,7 @@ function Navigation() {
                         return (
                             <NavLink
                                 to={href}
+                                key={title}
                                 className="hover:bg-orange-50 dark:hover:bg-slate-900  bg-background text-foreground group flex items-center px-2 py-2 text-base font-medium rounded-md"
                             >
                                 <Icon className="text-gray-500 me-4 flex-shrink-0 h-6 w-6" />

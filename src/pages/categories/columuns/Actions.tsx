@@ -1,3 +1,4 @@
+import { useDeleteCategoryMutation, useEditCategoryMutation } from "@/app/features/categories/categoriesApiSlice"
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import {
@@ -9,13 +10,15 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { FileEdit, Trash } from "lucide-react"
 import { toast } from '@/components/ui/use-toast'
+import { zodResolver } from "@hookform/resolvers/zod"
+import { FileEdit, Loader2, Trash } from "lucide-react"
+import { useState } from "react"
+import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
-import { Row } from "@tanstack/react-table"
-import { Category } from "@/app/features/categories/categoriesSlice"
+import { z } from "zod"
 
 
 export function DeleteHeader() {
@@ -31,17 +34,56 @@ export function EditHeader() {
 }
 
 
-export function EditActionsCell(row: Row<Category>) {
+export function EditActionsCell({ id, name }) {
   const { t } = useTranslation()
+  const [editCategory, { isLoading }] = useEditCategoryMutation()
 
+  const formSchema = z.object({
+    name: z.string().min(3).max(20),
+  });
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name,
+    },
+  });
+  const [modalOpen, setModalOpen] = useState(false)
+
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+
+    
+
+    try {
+      const edited = await editCategory({ id, ...values }).unwrap()
+      setModalOpen(false)
+      // console.log(userData)
+      // dispatch(setCredentials(userData))
+      // navigate('/select-store', {replace: true, state: {justAuthenticated: true} });
+      // console.log(edited)
+    } catch (error) {
+
+      toast({
+        variant: "destructive",
+        duration: 2000,
+        title: `${t("login.failedLoginToast.title")} 🔒🚫`, // Translate the title
+        description: t("login.failedLoginToast.description"), // Translate the description
+        // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
+      });
+
+    }
+
+  }
+  // console.log({ modalOpen })
   return (
-    <Dialog>
+    <Dialog open={Number(modalOpen) + Number(isLoading) == 2 || isLoading || modalOpen} onOpenChange={setModalOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline">{t('categories.header.edit')}
+        <Button onClick={() => setModalOpen(true)} variant="outline">
+          {t('categories.header.edit')}
           <FileEdit size={15} className="ms-2" />
         </Button>
       </DialogTrigger>
-      
+
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle>{t("categories.row.actions.edit.title")}</DialogTitle>
@@ -51,28 +93,61 @@ export function EditActionsCell(row: Row<Category>) {
         </DialogHeader>
         <div className="grid gap-4 py-4">
           <div className="flex flex-wrap items-center gap-4">
-            <Label htmlFor="name" className="text-right">
-            {t("categories.row.actions.edit.name")}
-            </Label>
-            <Input
-              id="name"
-              defaultValue="Pedro Duarte"
-              className="col-span-3"
-            />
+
+
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="w-full">
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>
+
+                        {t("categories.row.actions.edit.name")}
+                      </FormLabel>
+                      <FormControl>
+                        <Input placeholder={name} {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <DialogFooter className="mt-6">
+
+                  <Button
+
+                    type="submit"
+                    disabled={isLoading}
+                  >
+                    {
+                      isLoading ? (
+                        <>
+                          <Loader2 className="me-2 h-4 w-4 animate-spin" />
+                          {t("categories.row.actions.edit.save")}
+                        </>
+                      )
+                        : t("categories.row.actions.edit.save")
+
+
+                    }
+                  </Button>
+                </DialogFooter>
+              </form>
+            </Form>
           </div>
         </div>
-        <DialogFooter>
-          <Button type="submit">{t("categories.row.actions.edit.save")}</Button>
-        </DialogFooter>
+
       </DialogContent>
     </Dialog>
   )
 }
-export function DeleteActionsCell({id}) {
+export function DeleteActionsCell({ id }) {
   const { t } = useTranslation()
-
+  const [deleteCategory, {isLoading}] = useDeleteCategoryMutation()
+  const [modalOpen, setModalOpen] = useState(false)
   return (
-    <AlertDialog>
+    <AlertDialog open={modalOpen} onOpenChange={setModalOpen} >
       <AlertDialogTrigger asChild>
         <Button variant="destructive">
           <Trash size={15} className="ms-0" />
@@ -83,22 +158,48 @@ export function DeleteActionsCell({id}) {
         <AlertDialogHeader>
           <AlertDialogTitle>{t("categories.row.actions.delete.title")}</AlertDialogTitle>
           <AlertDialogDescription>
-          {t("categories.row.actions.delete.description")}
+            {t("categories.row.actions.delete.description")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel className="rtl:me-2">Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={isLoading} className="rtl:me-2">
+            {t("categories.row.actions.delete.cancel")}
+          </AlertDialogCancel>
           <Button
             variant="destructive"
-            // className="me-2"
-            onClick={() => {
+            disabled={isLoading}
+            className="me-2"
+            onClick={
+            async () => {
+
+              try {
+                const deleted = await deleteCategory(id).unwrap()
+
+                // console.log(deleted)
+                setModalOpen(false)
+              } catch (error) {
+                // console.log(error)
+                setModalOpen(false)
+                
+
+                toast({
+                  variant: "destructive",
+                  duration: 2000,
+                  title: `${t("login.failedLoginToast.title")} 🔒🚫`, // Translate the title
+                  description: t("login.failedLoginToast.description"), // Translate the description
+                  // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
+                });
+
+              }
 
               toast({
                 description: t("categories.row.actions.delete.toast")
               })
             }}
           >
-            Delete
+            {isLoading && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
+          
+            {t("categories.row.actions.delete.confirm")}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

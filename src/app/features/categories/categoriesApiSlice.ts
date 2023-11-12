@@ -7,25 +7,48 @@ export const categoriesApiSlice = apiSlice.injectEndpoints({
         getCategories: builder.query({
             query: (store) => `/categories/${store}`,
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
-            // providesTags: (_) => ["categories"],
+            providesTags: (_) => ["categories"],
         }),
         getCategoryProductsCount: builder.query({
             query: (category) => `/categories/category${category}`,
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
             // providesTags: (_) => ["categories"],
-        }),
-        createCategory: builder.mutation({
-            query: CategoriesCredentials => ({
-                url: '/categories',
-                method: 'POST',
-                body: { ...CategoriesCredentials },
-            }),
 
+
+        }),
+        createCtaegory: builder.mutation({
+            query: (data) => ({
+                url: `/categories`,
+                method: 'POST',
+                body: { ...data },
+            }),
+            invalidatesTags: ['categories'],
+        }),
+        deleteCategory: builder.mutation({
+            query: (id) => ({
+                url: `/categories/${id}`,
+                method: 'DELETE',
+                // body: { ...is },
+            }),
+            invalidatesTags: ['categories'],
+
+        }),
+        editCategory: builder.mutation({
+            query: ({ id, ...data }) => ({
+                url: `/categories/${id}`,
+                method: 'PATCH',
+                body: { ...data },
+            }),
+            invalidatesTags: ['categories'],
         }),
 
     })
 })
 
 export const {
-    useCreateCategoryMutation, useGetCategoryProductsCountQuery, useGetCategoriesQuery
+    useDeleteCategoryMutation,
+    useGetCategoryProductsCountQuery,
+    useGetCategoriesQuery,
+    useEditCategoryMutation,
+    useCreateCtaegoryMutation
 } = categoriesApiSlice

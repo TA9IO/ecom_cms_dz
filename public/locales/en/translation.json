@@ -79,6 +79,14 @@
     "search": "search"
   },
   "categories": {
+    "createCategory": {
+      "title": "Créer une catégorie",
+      "description": "Entrez les détails de la nouvelle catégorie ci-dessous.",
+      "name": "Nom",
+      "createButton": "Créer une catégorie",
+      "cancelButton": "Annuler",
+      "modalTriggerButton": "Créer"
+    },
     "header": {
       "name": "name",
       "date": "Date",
@@ -92,6 +100,8 @@
         "delete": {
           "title": "Confirm Deletion",
           "description": "Are you sure you want to delete this category? This action cannot be undone.",
+          "cancel": "Cancel",
+          "confirm": "Confirm",
           "toast": "This category has been deleted."
         },
         "edit": {

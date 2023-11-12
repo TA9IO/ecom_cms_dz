@@ -78,6 +78,14 @@
     "search": "بحث"
   },
   "categories": {
+    "createCategory": {
+      "title": "إنشاء فئة",
+      "description": "أدخل تفاصيل الفئة الجديدة أدناه.",
+      "name": "الاسم",
+      "createButton": "إنشاء فئة",
+      "cancelButton": "إلغاء",
+      "modalTriggerButton": "إنشاء"
+    },
     "header": {
       "name": "الاسم",
       "date": "التاريخ",
@@ -91,6 +99,8 @@
         "delete": {
           "title": "تأكيد الحذف",
           "description": "هل أنت متأكد أنك تريد حذف هذه الفئة؟ لا يمكن التراجع عن هذا الإجراء.",
+          "cancel": "إلغاء",
+          "confirm": "تأكيد",
           "toast": "تم حذف هذه الفئة."
         },
         "edit": {

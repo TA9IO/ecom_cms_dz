@@ -62,7 +62,7 @@ export function DataTable<TData, TValue>({
                             >
                                 {headerGroup.headers.map(header => {
                                     return (
-                                        <TableHead key={header.id} >
+                                        <TableHead key={header.index} >
                                             {flexRender(
                                                 header.column.columnDef.header,
                                                 header.getContext()
@@ -99,7 +99,7 @@ export function DataTable<TData, TValue>({
                                         // data-state={row.getIsSelected() && "selected"}
                                         >
                                             {row.getVisibleCells().map((cell) => (
-                                                <TableCell key={cell.id}>
+                                                <TableCell key={Math.random()}>
                                                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                                 </TableCell>
                                             ))}
