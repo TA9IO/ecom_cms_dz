@@ -102,13 +102,21 @@
           "description": "Are you sure you want to delete this category? This action cannot be undone.",
           "cancel": "Cancel",
           "confirm": "Confirm",
-          "toast": "This category has been deleted."
+          "deleteCategorySuccess": "The category {{id}} has been successfully deleted ",
+          "deleteCategoryError": "Failed to delete the category. Please try again later or contact support for assistance."
+
         },
         "edit": {
           "title": "Edit Category",
           "description": "Modify the details of this category as needed. Click save when you're done.",
           "name": "Category Name",
-          "save": "Save Changes"
+          "save": "Save Changes",
+          "editCategorySuccess": "The category has been successfully edited",
+          "editCategoryError": "An error occurred while editing the category. Please try again later or contact support for assistance.",
+          "updateCategorySameName": "The category name remains the same. No changes were made"
+
+
+
         }
       }
     },

@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
+import { ToastAction } from "@/components/ui/toast"
 import { toast } from '@/components/ui/use-toast'
 import { zodResolver } from "@hookform/resolvers/zod"
 import { FileEdit, Loader2, Trash } from "lucide-react"
@@ -39,7 +40,9 @@ export function EditActionsCell({ id, name }) {
   const [editCategory, { isLoading }] = useEditCategoryMutation()
 
   const formSchema = z.object({
-    name: z.string().min(3).max(20),
+    name: z.string().min(3).max(20).refine((_) => _ !== name, {
+      message: `${t("categories.row.actions.edit.updateCategorySameName")} 🤷`
+    }),
   });
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -57,17 +60,19 @@ export function EditActionsCell({ id, name }) {
     try {
       const edited = await editCategory({ id, ...values }).unwrap()
       setModalOpen(false)
-      // console.log(userData)
-      // dispatch(setCredentials(userData))
-      // navigate('/select-store', {replace: true, state: {justAuthenticated: true} });
-      // console.log(edited)
+      toast({
+        variant: "default",
+        duration: 2000,
+        title: `${t("categories.row.actions.edit.editCategorySuccess")} ✅`, // Translate the title
+        // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
+      });
     } catch (error) {
 
       toast({
         variant: "destructive",
         duration: 2000,
-        title: `${t("login.failedLoginToast.title")} 🔒🚫`, // Translate the title
-        description: t("login.failedLoginToast.description"), // Translate the description
+        title: `${t("categories.row.actions.edit.editCategoryError")} ⚠️`, // Translate the title
+
         // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
       });
 
@@ -175,26 +180,29 @@ export function DeleteActionsCell({ id }) {
               try {
                 const deleted = await deleteCategory(id).unwrap()
 
-                // console.log(deleted)
+                console.log(deleted)
                 setModalOpen(false)
+                toast({
+                  variant: "default",
+                  duration: 1000,
+                  title: `${t("categories.row.actions.delete.deleteCategorySuccess", {id: deleted.name})} ✅`, // Translate the title
+                  // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
+                });
               } catch (error) {
-                // console.log(error)
+                console.log(error)
                 setModalOpen(false)
                 
 
                 toast({
                   variant: "destructive",
-                  duration: 2000,
-                  title: `${t("login.failedLoginToast.title")} 🔒🚫`, // Translate the title
-                  description: t("login.failedLoginToast.description"), // Translate the description
+                  duration: 3000,
+                  // title: `${t("categories.row.actions.delete.deleteCategoryError")} 🚫`, // Translate the title
+                  title: JSON.stringify(error) // Translate the title
                   // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
                 });
 
               }
 
-              toast({
-                description: t("categories.row.actions.delete.toast")
-              })
             }}
           >
             {isLoading && <Loader2 className="me-2 h-4 w-4 animate-spin" />}

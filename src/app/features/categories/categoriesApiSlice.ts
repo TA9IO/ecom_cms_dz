@@ -28,7 +28,7 @@ export const categoriesApiSlice = apiSlice.injectEndpoints({
             query: (id) => ({
                 url: `/categories/${id}`,
                 method: 'DELETE',
-                // body: { ...is },
+                // body: {},
             }),
             invalidatesTags: ['categories'],
 

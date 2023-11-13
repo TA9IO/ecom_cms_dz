@@ -99,15 +99,20 @@
         "delete": {
           "title": "Confirmer la suppression",
           "description": "Êtes-vous sûr de vouloir supprimer cette catégorie? Cette action ne peut pas être annulée.",
-          "toast": "Cette catégorie a été supprimée.",
           "cancel": "Annuler",
-          "confirm": "Confirmer"
+          "confirm": "Confirmer",
+          "deleteCategorySuccess": "La catégorie {{id}} a été supprimée avec succès",
+          "deleteCategoryError": "Échec de la suppression de la catégorie. Veuillez réessayer ultérieurement ou contacter le support pour obtenir de l'aide."
         },
         "edit": {
           "title": "Éditer la catégorie",
           "description": "Modifiez les détails de cette catégorie selon vos besoins. Cliquez sur Enregistrer lorsque vous avez terminé.",
           "name": "Nom de catégorie",
-          "save": "Enregistrer les modifications"
+          "save": "Enregistrer les modifications",
+          "editCategorySuccess": "La catégorie a été éditée avec succès",
+          "editCategoryError": "Une erreur s'est produite lors de l'édition de la catégorie. Veuillez réessayer ultérieurement ou contacter le support pour obtenir de l'aide.",
+          "updateCategorySameName": "Le nom de la catégorie reste le même. Aucune modification n'a été apportée"
+
         }
       }
     },
