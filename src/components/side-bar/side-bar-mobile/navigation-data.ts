@@ -1,4 +1,4 @@
-import { Home, LayoutGrid, Shirt, Store, User } from 'lucide-react'
+import { Home, LayoutGrid, Shirt, Store } from 'lucide-react'
 
 export const NAVIGATION_DATA = [
     {
@@ -10,11 +10,6 @@ export const NAVIGATION_DATA = [
         href: "/create-store",
         icon: Store,
         title: "Home"
-    },
-    {
-        href: "products",
-        icon: User,
-        title: "Products"
     },
     {
         href: "categories",
