@@ -1,0 +1,50 @@
+import { apiSlice } from "@/app/api/apiSlice";
+// import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/dist/query/react";
+
+
+export const productsApiSlice = apiSlice.injectEndpoints({
+    endpoints: builder => ({
+        getProducts: builder.query({
+            query: (store) => `/products/${store}`,
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            providesTags: (_) => ["products"],
+        }),
+        // getCategoryProductsCount: builder.query({
+        //     query: (category) => `/categories/category${category}`,
+        //     // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        //     // providesTags: (_) => ["categories"],
+
+
+        // }),
+        // createCtaegory: builder.mutation({
+        //     query: (data) => ({
+        //         url: `/categories`,
+        //         method: 'POST',
+        //         body: { ...data },
+        //     }),
+        //     invalidatesTags: ['categories'],
+        // }),
+        // deleteCategory: builder.mutation({
+        //     query: (id) => ({
+        //         url: `/categories/${id}`,
+        //         method: 'DELETE',
+        //         // body: {},
+        //     }),
+        //     invalidatesTags: ['categories'],
+
+        // }),
+        // editCategory: builder.mutation({
+        //     query: ({ id, ...data }) => ({
+        //         url: `/categories/${id}`,
+        //         method: 'PATCH',
+        //         body: { ...data },
+        //     }),
+        //     invalidatesTags: ['categories'],
+        // }),
+
+    })
+})
+
+export const {
+    useGetProductsQuery
+} = productsApiSlice

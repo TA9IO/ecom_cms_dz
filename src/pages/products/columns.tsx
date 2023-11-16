@@ -33,7 +33,10 @@ export const columns: ColumnDef<Product>[] = [
         accessorKey: "imageUrl",
         header: "image",
         cell: ({ row }) => (
-            <img  src={row.getValue("imageUrl")} className="capitalize border-[1px] h-14 w-14 rounded-sm"></img>
+            <div className="w-14 h-14">
+                <img src={row.getValue("imageUrl")} className="capitalize border-[1px] h-14 w-14 rounded-sm"></img>
+
+            </div>
         ),
     },
     {
@@ -126,7 +129,7 @@ export const columns: ColumnDef<Product>[] = [
             console.log(row)
 
             return (
-                <DropdownMenu>
+                <DropdownMenu modal={false}>
                     <DropdownMenuTrigger asChild>
                         <Button variant="ghost" className="h-8 w-8 p-0">
                             <span className="sr-only">Open menu</span>
@@ -137,9 +140,9 @@ export const columns: ColumnDef<Product>[] = [
                         <DropdownMenuLabel>Actions</DropdownMenuLabel>
 
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem>Edit products</DropdownMenuItem>
-                        <DropdownMenuItem>View Product Orders</DropdownMenuItem>
+                        <DropdownMenuItem >View Product Orders</DropdownMenuItem>
                         <DropdownMenuItem>View Product Categories</DropdownMenuItem>
+                        <DropdownMenuItem className="text-red-700 dark:text-red-600 font-bold " >Delete</DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
             )
