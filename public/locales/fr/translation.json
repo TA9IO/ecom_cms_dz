@@ -78,13 +78,13 @@
     "search": "recherche"
   },
   "categories": {
-    "createCategory": {
-      "title": "Create Category",
-      "description": "Enter the details for the new category below.",
-      "name": "Name",
-      "createButton": "Create Category",
-      "cancelButton": "Cancel",
-      "modalTriggerButton": "Create"
+  "createCategory": {
+      "title": "Créer une catégorie",
+      "description": "Entrez les détails de la nouvelle catégorie ci-dessous.",
+      "name": "Nom",
+      "createButton": "Créer une catégorie",
+      "cancelButton": "Annuler",
+      "modalTriggerButton": "Créer"
     },
     "header": {
       "name": "Nom",

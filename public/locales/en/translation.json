@@ -80,12 +80,12 @@
   },
   "categories": {
     "createCategory": {
-      "title": "Créer une catégorie",
-      "description": "Entrez les détails de la nouvelle catégorie ci-dessous.",
-      "name": "Nom",
-      "createButton": "Créer une catégorie",
-      "cancelButton": "Annuler",
-      "modalTriggerButton": "Créer"
+      "title": "Create Category",
+      "description": "Enter the details for the new category below.",
+      "name": "Name",
+      "createButton": "Create Category",
+      "cancelButton": "Cancel",
+      "modalTriggerButton": "Create"
     },
     "header": {
       "name": "name",
@@ -104,7 +104,6 @@
           "confirm": "Confirm",
           "deleteCategorySuccess": "The category {{id}} has been successfully deleted ",
           "deleteCategoryError": "Failed to delete the category. Please try again later or contact support for assistance."
-
         },
         "edit": {
           "title": "Edit Category",
@@ -114,15 +113,40 @@
           "editCategorySuccess": "The category has been successfully edited",
           "editCategoryError": "An error occurred while editing the category. Please try again later or contact support for assistance.",
           "updateCategorySameName": "The category name remains the same. No changes were made"
-
-
-
         }
       }
     },
     "pagination": {
       "next": "Next",
       "previous": "Previous"
+    }
+  },
+  "products": {
+    "createButton": "Create a Product",
+    "header": {
+      "image": "image",
+      "name": "name",
+      "price": "price",
+      "orders": "orders",
+      "stock": "stock",
+      "date": "Date",
+      "edit": "edit"
+    },
+    "edit": "Edit",
+    "row": {
+      "actions": {
+        "label": "actions",
+        "ViewOrder": "View Product Order",
+        "ViewCategories": "View Product Categories",
+        
+        "delete": {
+          "button": "Delete",
+          "title": "Are you sure absolutely sure?",
+          "content": "Are you sure you want to delete this product? This will also remove it from associated orders. This preset will no longer be accessible by you or others you&apos;ve shared it with.",
+          "cancel": "Cancel",
+          "confirm": "Confirm"
+        }
+      }
     }
   }
 }
