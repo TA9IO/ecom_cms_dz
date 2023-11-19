@@ -8,8 +8,8 @@ const {t} = useTranslation()
 
   )
 }
-export function NameRow() {
-  return (
-    "Name"
-  )
-}
+// export function NameRow() {
+//   return (
+//     "Name"
+//   )
+// }

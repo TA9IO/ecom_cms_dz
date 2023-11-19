@@ -1,3 +1,4 @@
+import { useDeleteProductMutation } from "@/app/features/products/productsApiSlice"
 import {
     AlertDialog,
     AlertDialogCancel,
@@ -16,16 +17,20 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu"
-import { MoreHorizontal } from "lucide-react"
+import { toast } from "@/components/ui/use-toast"
+import { Loader2, MoreHorizontal } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-function ActionsRow() {
+function ActionsRow({ id }) {
 
     const { t } = useTranslation()
     const [showDeleteDialog, setShowDeleteDialog] = useState(false)
 
+    const [deleteProduct, { isLoading }] = useDeleteProductMutation(id)
+
     return (
         <>
+            {id}
             <DropdownMenu modal={false}>
                 <DropdownMenuTrigger asChild>
                     <Button variant="ghost" className="h-8 w-8 p-0">
@@ -39,27 +44,59 @@ function ActionsRow() {
                     <DropdownMenuSeparator />
                     <DropdownMenuItem  >{t("products.row.actions.ViewOrder")}</DropdownMenuItem>
                     <DropdownMenuItem>{t("products.row.actions.ViewCategories")}</DropdownMenuItem>
+                    <DropdownMenuItem>{t("products.row.actions.copyID")}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setShowDeleteDialog(true)} className="text-red-700 dark:text-red-600 font-bold " >
                         {t("products.row.actions.delete.button")}</DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
-            <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+            <AlertDialog open={Number(showDeleteDialog) + Number(isLoading) == 2 || isLoading || showDeleteDialog} onOpenChange={setShowDeleteDialog}>
                 <AlertDialogContent>
                     <AlertDialogHeader>
                         <AlertDialogTitle>{t("products.row.actions.delete.title")}</AlertDialogTitle>
                         <AlertDialogDescription>
-                        {t("products.row.actions.delete.content")} 
+                            {t("products.row.actions.delete.content")}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                         <AlertDialogCancel>Cancel</AlertDialogCancel>
                         <Button
                             variant="destructive"
-                            onClick={() => {
-                                setShowDeleteDialog(false)
-                            }}
+                            disabled={isLoading}
+                            className="me-2"
+                            onClick={
+                                async () => {
+
+                                    try {
+                                        const deleted = await deleteProduct(id).unwrap()
+
+                                        console.log(deleted)
+                                        setShowDeleteDialog(false)
+                                        toast({
+                                            variant: "default",
+                                            duration: 3000,
+                                            title: `${t("products.row.actions.delete.deleteProductSuccess", { id: deleted.name })} ✅`, // Translate the title
+                                            // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
+                                        });
+                                    } catch (error) {
+                                        console.log(error)
+                                        setShowDeleteDialog(false)
+
+
+                                        toast({
+                                            variant: "destructive",
+                                            duration: 6000,
+                                            // title: `${t("categories.row.actions.delete.deleteCategoryError")} 🚫`, // Translate the title
+                                            title: `${t("products.row.actions.delete.deleteProductError", { error: JSON.stringify(error) })} ⚠️` // Translate the title
+                                            // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
+                                        });
+
+                                    }
+
+                                }}
                         >
-                            Delete
+                            {isLoading && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
+
+                            {t("categories.row.actions.delete.confirm")}
                         </Button>
                     </AlertDialogFooter>
                 </AlertDialogContent>

@@ -34,7 +34,7 @@ function Sidebar() {
                     ></div>
 
                     {/* Mobile Sidebar Content */}
-                    <div className=" p-4 relative flex-1 flex flex-col max-w-xs w-full pt-5 pb-4 bg-background">
+                    <div className="p-4 relative flex-1 flex flex-col max-w-xs w-full pt-5 pb-4 bg-background">
                         <div className="absolute top-0 right-0 -me-12 pt-2">
                             <button
                                 type="button"

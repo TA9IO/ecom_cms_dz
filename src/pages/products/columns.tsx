@@ -5,9 +5,9 @@ import ActionsRow from "./columns/Actions";
 import { DateHeader } from "./columns/Date";
 import { EditCell, EditHeader } from "./columns/Edit";
 import { ImageHeader } from "./columns/Image";
-import { NameHeader } from "./columns/Name";
+import { NameHeader, NameRow } from "./columns/Name";
 import { OrdersHeader } from "./columns/Orders";
-import { PriceHeader } from "./columns/Price";
+import { PriceHeader, PriceRow } from "./columns/Price";
 import { StockHeader } from "./columns/Stock";
 
 
@@ -45,9 +45,15 @@ export const columns: ColumnDef<Product>[] = [
         header: () => (
             <NameHeader />
         ),
-        cell: ({ row }) => (
-            <div className="capitalize">{row.getValue("name")}</div>
-        ),
+        cell: ({ row }) => {
+            
+            const id = row.original.id
+            const name = row.original.name
+
+            return <div>
+                <NameRow id={id} name={name}/>
+            </div>
+        },
     },
     {
         accessorKey: "price",
@@ -62,12 +68,19 @@ export const columns: ColumnDef<Product>[] = [
                 </Button>
             )
         },
-        cell: ({ row }) => <div className="uppaercase">{row.getValue("price")} DZD</div>,
+        cell: ({ row }) => {
+            const id = row.original.id
+            const price = row.original.price
+
+            return <div>
+                <PriceRow id={id} price={price}/>
+            </div>
+        }
     },
     {
         accessorKey: "orders",
-        header: () =>(
-            <OrdersHeader/>
+        header: () => (
+            <OrdersHeader />
         ),
         cell: ({ row }) => (
             <div className="capitalize">{row.getValue("stock")}</div>
@@ -75,8 +88,8 @@ export const columns: ColumnDef<Product>[] = [
     },
     {
         accessorKey: "stock",
-        header: () =>(
-            <StockHeader/>
+        header: () => (
+            <StockHeader />
         ),
         cell: ({ row }) => (
             <div className="capitalize">{row.getValue("stock")}</div>
@@ -85,7 +98,7 @@ export const columns: ColumnDef<Product>[] = [
     {
         accessorKey: "createdAt",
         header: () => (
-            <DateHeader/>
+            <DateHeader />
         ),
         cell: ({ row }) => {
             const dateString: string = row.getValue('createdAt')
@@ -119,7 +132,7 @@ export const columns: ColumnDef<Product>[] = [
     {
         id: "actions",
         header: () => (
-            <EditHeader/>
+            <EditHeader />
         ),
         cell: ({ row }) => {
             const id = row.original.id
@@ -132,9 +145,10 @@ export const columns: ColumnDef<Product>[] = [
     {
         id: "actions",
         enableHiding: false,
-        cell: () => (
-            <ActionsRow/>
-        ) 
-        
+        cell: ({ row }) => {
+            const id = row.original.id
+            return <ActionsRow id={id} />
+        }
+
     },
 ]

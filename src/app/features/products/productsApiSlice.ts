@@ -24,27 +24,29 @@ export const productsApiSlice = apiSlice.injectEndpoints({
         //     }),
         //     invalidatesTags: ['categories'],
         // }),
-        // deleteCategory: builder.mutation({
-        //     query: (id) => ({
-        //         url: `/categories/${id}`,
-        //         method: 'DELETE',
-        //         // body: {},
-        //     }),
-        //     invalidatesTags: ['categories'],
+        deleteProduct: builder.mutation({
+            query: (id) => ({
+                url: `/products/${id}`,
+                method: 'DELETE',
+                // body: {},
+            }),
+            invalidatesTags: ['products'],
 
-        // }),
-        // editCategory: builder.mutation({
-        //     query: ({ id, ...data }) => ({
-        //         url: `/categories/${id}`,
-        //         method: 'PATCH',
-        //         body: { ...data },
-        //     }),
-        //     invalidatesTags: ['categories'],
-        // }),
+        }),
+        editProduct: builder.mutation({
+            query: ({ id, ...data }) => ({
+                url: `/products/${id}`,
+                method: 'PATCH',
+                body: { ...data },
+            }),
+            invalidatesTags: ['products'],
+        }),
 
     })
 })
 
 export const {
-    useGetProductsQuery
+    useGetProductsQuery,
+    useDeleteProductMutation,
+    useEditProductMutation
 } = productsApiSlice

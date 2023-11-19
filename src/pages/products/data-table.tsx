@@ -133,7 +133,7 @@ export function ProductsDataTable<TData, TValue>({
 
         </Table>
       </div>
-      <div className="flex items-center justify-between px-4 py-4">
+      <div className="flex items-center justify-between py-4">
         <Button
           variant="outline"
           size="sm"
