@@ -9,10 +9,12 @@ import { NameHeader, NameRow } from "./columns/Name";
 import { OrdersHeader } from "./columns/Orders";
 import { PriceHeader, PriceRow } from "./columns/Price";
 import { StockHeader } from "./columns/Stock";
+import { Category } from "@/app/features/categories/categoriesSlice";
 
 
 // TODO: edit to the real product this is a copy from category
 interface Product {
+    categories: Category[];
     id: string;
     name: string;
     price: number;
@@ -147,7 +149,9 @@ export const columns: ColumnDef<Product>[] = [
         enableHiding: false,
         cell: ({ row }) => {
             const id = row.original.id
-            return <ActionsRow id={id} />
+            const categories = row.original.categories
+            const name = row.original.name
+            return <ActionsRow id={id} categories={categories} name= {name}/>
         }
 
     },

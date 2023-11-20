@@ -10,6 +10,14 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle
+} from "@/components/ui/dialog"
+import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
@@ -21,16 +29,16 @@ import { toast } from "@/components/ui/use-toast"
 import { Loader2, MoreHorizontal } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-function ActionsRow({ id }) {
+function ActionsRow({ id, categories, name }) {
 
     const { t } = useTranslation()
     const [showDeleteDialog, setShowDeleteDialog] = useState(false)
+    const [showCategoriesDialog, setShowCategoriesDialog] = useState(false)
 
     const [deleteProduct, { isLoading }] = useDeleteProductMutation(id)
 
     return (
         <>
-            {id}
             <DropdownMenu modal={false}>
                 <DropdownMenuTrigger asChild>
                     <Button variant="ghost" className="h-8 w-8 p-0">
@@ -43,12 +51,57 @@ function ActionsRow({ id }) {
 
                     <DropdownMenuSeparator />
                     <DropdownMenuItem  >{t("products.row.actions.ViewOrder")}</DropdownMenuItem>
-                    <DropdownMenuItem>{t("products.row.actions.ViewCategories")}</DropdownMenuItem>
-                    <DropdownMenuItem>{t("products.row.actions.copyID")}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setShowCategoriesDialog(true)} >{t("products.row.actions.ViewCategories")}</DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => {
+                        navigator.clipboard.writeText(id)
+                        toast({
+                            variant: "default",
+                            duration: 3000,
+                            title: t("products.row.actions.copyIDToast"), // Translate the title
+                            // action: <ToastAction altText="ùTry again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
+                        });
+                    }} >
+                        {t("products.row.actions.copyID")}
+                    </DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setShowDeleteDialog(true)} className="text-red-700 dark:text-red-600 font-bold " >
                         {t("products.row.actions.delete.button")}</DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
+
+            <Dialog open={showCategoriesDialog} onOpenChange={setShowCategoriesDialog} >
+
+                <DialogContent className="sm:max-w-[425px]">
+                    <DialogHeader>
+                        <DialogTitle>{t("products.row.actions.ViewCategoriesModal.title")}</DialogTitle>
+                        <DialogDescription>
+                            {
+                                categories.length ? (
+                                    <>
+                                        {t("products.row.actions.ViewCategoriesModal.description", { name })}
+
+                                        <div className="mt-4 flex justify-start items-center gap-2 flex-wrap">
+                                            {
+                                                categories.map((category) => {
+                                                    return <Button variant="default" >{category.name}</Button>
+                                                })
+                                            }
+                                        </div>
+                                    </>
+                                ) : (
+                                    <div className="mt-4 flex justify-center items-center gap-2 flex-wrap">
+                                    no categories :/
+                                    </div>
+                                )
+                            }
+                        </DialogDescription>
+
+                    </DialogHeader>
+                    {/* <DialogFooter>
+                        <Button type="submit">Save changes</Button>
+                    </DialogFooter> */}
+                </DialogContent>
+            </Dialog >
+
             <AlertDialog open={Number(showDeleteDialog) + Number(isLoading) == 2 || isLoading || showDeleteDialog} onOpenChange={setShowDeleteDialog}>
                 <AlertDialogContent>
                     <AlertDialogHeader>
