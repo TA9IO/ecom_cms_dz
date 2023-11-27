@@ -1,45 +1,48 @@
-import { useGetCategoriesQuery } from "@/app/features/categories/categoriesApiSlice";
+import { useCreateProductMutation } from "@/app/features/products/productsApiSlice";
 import { useAppSelector } from "@/app/hooks";
 import { Button } from "@/components/ui/button";
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem } from "@/components/ui/command";
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Form } from "@/components/ui/form";
 import { Separator } from "@/components/ui/separator";
-import { Textarea } from "@/components/ui/textarea";
-import { cn } from "@/lib/utils";
+import FormCategories from "@/pages/CreateProduct/FormCategories";
+import FormImage from "@/pages/CreateProduct/FormImage";
+import FormPrice from "@/pages/CreateProduct/FormPrice";
+import FormStock from "@/pages/CreateProduct/FormStock";
+import FromStorageDetails from "@/pages/CreateProduct/FromStorageDetails";
+import ProductInfo from "@/pages/CreateProduct/ProductInfo";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, ArrowRight, ChevronsUpDown, ImageIcon, X } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
 import { z } from "zod";
 
 
 function CreateProduct() {
-    const { t } = useTranslation();
-    console.log(t)
 
     const formSchema = z.object({
-        name: z.string().min(2).max(50).optional(), // Adjust the min and max based on your requirements
-        description: z.string(),
+        name: z.string().min(5).max(100), // Adjust the min and max based on your requirements
+        description: z.string().min(5),
         //price
         price: z.coerce.number().positive(),
-        purchasePrice: z.coerce.number().positive(),
-        compareAtPrice: z.coerce.number().positive(),
-        Profit: z.coerce.number().positive(),
-        // Storage details
-        SKU: z.string().min(1),
-        barcode: z.string().min(1),
-        weight: z.coerce.number().positive(),
+        purchasePrice: z.union([z.coerce.number().positive().nullish(), z.literal('')]),
+        compareAtPrice: z.union([z.coerce.number().positive().nullish(), z.literal('')]),
+        Profit: z.coerce.number().optional(),
 
-        stock: z.coerce.number().positive().optional(),
+        //Stock Details
+        stock: z.union([z.coerce.number().positive().nullish(), z.literal('')]),
+        infiniteStorage: z.boolean().optional(),
+
+
+        // Storage details
+        SKU: z.union([z.string().min(5).nullish(), z.literal("")]),
+        barcode: z.union([z.string().min(5).nullish(), z.literal("")]),
+        weight: z.union([z.coerce.number().positive(), z.literal('')]),
+
         imageUrl: z.instanceof(File, { message: "please provide a logo" }).
             refine((f) => f.name, { message: "please provide a logo" })  // Store Logo validation
             .refine((f) => f.size <= 5000000, { message: "logo must be less than 5MO" })  // Store Logo validation
             .refine((f) => f.type.startsWith('image/'), { message: "logo must be an image" }),  // Store Logo validation
-        isActive: z.boolean().optional(),
+
+        isActive: z.boolean().default(true).optional(),
         categories: z.array(z.object({ id: z.string().uuid(), name: z.string() })), // Assuming Category is represented by UUID
-        store: z.string().uuid(), // Assuming Store is represented by UUID
     });
 
     const form = useForm<z.infer<typeof formSchema>>({
@@ -47,7 +50,7 @@ function CreateProduct() {
 
         defaultValues: {
             name: '', // Set the default value for name
-            description: 'rerre',
+            description: '',
             //price
             price: null, // Set the default value for price
             purchasePrice: null, // Set the default value for purchasePrice
@@ -55,22 +58,21 @@ function CreateProduct() {
             Profit: null, // Set the default value for purchasePrice
 
             // Storage details
-            SKU: "",
-            barcode: "",
-            weight: 0,
-            stock: 0, // Set the default value for stock
+            SKU: "SKU123456789",
+            barcode: "8712345678901",
+            weight: 20,
+
+            //Stock Details
+            stock: null, // Set the default value for stock
+            infiniteStorage: true,
 
             imageUrl: new File([], ""),
-            isActive: false, // Set the default value for isActive
+            isActive: true, // Set the default value for isActive
             categories: [], // Set the default value for categories
-            store: '', // Set the default value for store
         },
     });
 
-    const onSubmit = async (values: z.infer<typeof formSchema>) => {
 
-        console.log(values)
-    }
 
     const priceValues = [
         {
@@ -99,8 +101,10 @@ function CreateProduct() {
             type: "number",
             label: "Profit",
             plcaholder: "Profit",
+            //@ts-expect-error: ts(2363)
             style: `${form.watch("price") - form.watch("purchasePrice") > 0
                 ? 'border-green-500'
+                //@ts-expect-error: ts(2363)
                 : form.watch("price") - form.watch("purchasePrice") < 0
                     ? 'border-red-500'
                     : ''}`
@@ -128,279 +132,61 @@ function CreateProduct() {
             plcaholder: "weight",
 
         },
-        {
-            fieldName: "stock",
-            type: "number",
-            label: "stock",
-            plcaholder: "stock",
 
-        },
     ]
-
     const store = useAppSelector(state => state.store.selectedStore.id)
-    const { isLoading, data: categoreis } = useGetCategoriesQuery(`${store}?page=${1}`)
-
+    const [createProduct, { isLoading }] = useCreateProductMutation()
+    const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    console.log(values)
+        const productData = await createProduct({
+            ...values,
+            store,
+            imageUrl: "https://i.ebayimg.com/images/g/4j8AAOSwntZjmJiz/s-l1600.jpg"
+        }).unwrap()
+        console.log(productData)
+    }
 
     return (
 
         <div className="">
+            <h1 className="flex justify-center text-4xl uppercase"> Create Product </h1>
             <div className="max-w-2xl mx-auto pt-16 pb-12 lg:max-w-7xl ">
-                <h2 className="sr-only">Checkout</h2>
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="lg:grid lg:grid-cols-5 lg:gap-x-12 xl:gap-x-16">
                         <div className="lg:col-span-3" >
-                            <FormField
-                                control={form.control}
-                                name="imageUrl"
-                                render={({ field }) => (
-                                    <FormItem className="mb-4" >
-                                        <FormLabel className='bg-background border w-full h-36 flex justify-center items-center gap-4 cursor-pointer rounded-lg border-dashed' >
-
-                                            {
-                                                form.getValues("imageUrl")?.name ? <img
-                                                    width={"100px"}
-                                                    src={URL.createObjectURL(form.getValues("imageUrl"))}
-                                                    alt={`Image`}
-                                                /> :
-                                                    <>
-                                                        {"product image".toUpperCase()} <ImageIcon />
-                                                    </>
-                                            }
-                                        </FormLabel>
-                                        <FormControl>
-                                            <Input
-                                                accept="image/*"
-                                                type="file"
-                                                className='hidden'
-                                                onChange={(e) =>
-                                                    field.onChange(e.target.files ? e.target.files[0] : null)
-                                                }
-                                            />
-                                        </FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
-
-                            <FormField
-                                control={form.control}
-                                name="name"
-                                render={({ field }) => (
-                                    <FormItem >
-                                        <FormLabel>
-
-                                            Product name
-                                        </FormLabel>
-                                        <FormControl>
-                                            <Input
-                                                className="block w-full border-gray-300 rounded-md shadow-sm  sm:text-sm"
-                                                placeholder={"product title"}
-                                                {...field}
-                                            />
-                                        </FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
-
-                            <FormField
-                                control={form.control}
-                                name="description"
-                                render={({ field }) => (
-                                    <FormItem className="mt-8" >
-                                        <FormLabel>
-
-                                            Product Description
-
-                                        </FormLabel>
-                                        <FormControl>
-                                            <Textarea
-                                                className="block w-full border-gray-300 rounded-md shadow-sm  sm:text-sm"
-                                                placeholder={"product Description"}
-                                                {...field}
-                                            />
-
-
-                                        </FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
-
+                            <FormImage form={form} />
+                            <ProductInfo form={form} />
                             <Separator className="my-5" />
-                            <h1>Price</h1>
-                            <div className="mt-4 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4">
-                                {
-                                    priceValues.map((input) => {
-                                        const { fieldName, label, plcaholder, type, style } = input
-                                        return (
-
-                                            <FormField
-                                                key={fieldName}
-                                                control={form.control}
-                                                name={fieldName}
-                                                render={({ field }) => (
-                                                    <FormItem>
-                                                        <FormLabel className="capitalize">{label}</FormLabel>
-                                                        <FormControl>
-                                                            <Input
-                                                                placeholder={plcaholder}
-                                                                {...field}
-                                                                type={type}
-                                                                value={fieldName == "Profit" ? form.watch("price") - form.watch("purchasePrice") : null}
-                                                                disabled={fieldName == "Profit"}
-                                                                className={style}
-                                                            />
-                                                        </FormControl>
-                                                        {/* You can add additional elements like FormDescription and FormMessage here */}
-
-                                                        <FormMessage />
-                                                    </FormItem>
-                                                )}
-                                            />
-                                        )
-                                    })
-                                }
-
-                            </div>
-
+                            <FormPrice form={form} values={priceValues} />
                             <Separator className="mt-6 mb-4" />
                             <h2 className="text-lg font-medium mb-2 ">Categoties</h2>
-                            {isLoading ? 'loading categories... : ' : (
-                                
-                                <FormField
-                                control={form.control}
-                                name="categories"
-                                render={({ field }) => (
-                                    <FormItem className="flex flex-col">
-                                            <Popover>
-                                                <PopoverTrigger asChild>
-                                                    <FormControl>
-                                                        <Button
-                                                            variant="outline"
-                                                            role="combobox"
-                                                            className={cn(
-                                                                "justify-between",
-                                                            )}
-                                                        >
-                                                            Select Product categories
-                                                            <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                                                        </Button>
-                                                    </FormControl>
-                                                </PopoverTrigger>
-                                                <PopoverContent className="w-[200px] p-0">
-                                                    <Command>
-                                                        <CommandInput placeholder="Search language..." />
-                                                        <CommandEmpty>No category found.</CommandEmpty>
-                                                        <CommandGroup>
-                                                            {categoreis.data.map((category) => (
-                                                                <CommandItem
-                                                                    value={category.id}
-                                                                    key={category.id}
-                                                                    onSelect={() => {
-                                                                        const currentCategories = form.getValues('categories');
-                                                                        const newCategory = { id: category.id, name: category.name };
-
-                                                                        if (!currentCategories.some((c) => c.id === newCategory.id)) {
-                                                                            // If the category ID is not already in the array, add it
-                                                                            form.setValue('categories', [...currentCategories, newCategory]);
-                                                                        }
-                                                                    }}
-                                                                >
-                                                                    {category.name}
-                                                                </CommandItem>
-                                                            ))}
-                                                            <CommandItem className="flex justify-between items-center gap-1">
-                                                                <Button className="p-0"><ArrowLeft /></Button>
-                                                                <Button className="p-0"><ArrowRight /></Button>
-                                                            </CommandItem>
-                                                        </CommandGroup>
-                                                    </Command>
-                                                </PopoverContent>
-                                            </Popover>
-                                            <div className="flex gap-4 flex-wrap ">
-                                                {field.value.map((val) => {
-                                                    const { id, name } = val
-                                                    return (
-                                                        <Button
-                                                            key={id}
-                                                            className='relative mt-4 border border-black '
-                                                            variant="secondary"
-                                                            type="button"
-                                                        >{name}
-                                                            <X
-                                                                onClick={() => {
-                                                                    form.setValue('categories', field.value.filter(
-                                                                        (category) => category.id !== id
-                                                                        
-                                                                    ));
-                                                                    field.value.filter(
-                                                                        (category) => category.id !== id
-                                                                        
-                                                                    )
-                                                                }}
-                                                                className="absolute -top-2 -right-2 bg-white rounded-full text-black border border-black" size={16} />
-                                                        </Button>
-                                                    )
-                                                })}
-                                            </div>
-                                            <FormDescription>
-                                                This is the language that will be used in the dashboard.
-                                            </FormDescription>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-
-                            )}
-
+                            <FormCategories form={form} />
                         </div>
-
-
                         {/* Order summary */}
                         <div className="mt-10 lg:mt-0 lg:col-span-2">
-                            <h2 className="text-lg font-medium ">Storage details</h2>
+                            <FormStock form={form} />
+                            <Separator className="my-8" />
+                            <FromStorageDetails form={form} values={StorageDetailsValues} />
+                        </div>
 
+                        <Button
+                            disabled={isLoading}
+                            type="submit"
+                            className="lg:col-span-full mt-8 600 border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium hover:700 focus:ring-offset-gray-50 w-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
+                        >
                             {
-                                StorageDetailsValues.map((input) => {
-                                    const { fieldName, label, plcaholder, type } = input
-                                    return (
+                                isLoading ? (
+                                    <>
+                                        <Loader2 className="me-2 h-4 w-4 animate-spin" />
+                                        Create Product 👌
+                                    </>
+                                )
+                                    : "Create Product 👌"
 
-                                        <FormField
-                                            key={fieldName}
-                                            control={form.control}
-                                            name={fieldName}
-
-                                            render={({ field }) => (
-                                                <FormItem className="mt-4" >
-                                                    <FormLabel className="capitalize">{label}</FormLabel>
-                                                    <FormControl>
-                                                        <Input
-                                                            placeholder={plcaholder}
-                                                            {...field}
-                                                            type={type}
-
-                                                        />
-                                                    </FormControl>
-                                                    {/* You can add additional elements like FormDescription and FormMessage here */}
-
-                                                    <FormMessage />
-                                                </FormItem>
-                                            )}
-                                        />
-                                    )
-                                })
                             }
 
 
 
-                        </div>
-
-                        <Button
-                            type="submit"
-                            className="lg:col-span-full w-full mt-8  600 border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium hover:700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-indigo-500"
-                        >
-                            Confirm order
                         </Button>
                     </form>
                 </Form>

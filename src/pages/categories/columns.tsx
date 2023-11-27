@@ -1,4 +1,4 @@
-import { Category } from "@/app/features/categories/categoriesSlice";
+import { Category } from "@/app/features/categtegoriesSlice";
 
 import { ColumnDef } from "@tanstack/react-table";
 import { DeleteActionsCell, DeleteHeader, EditActionsCell, EditHeader } from "./columuns/Actions";

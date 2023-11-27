@@ -16,14 +16,14 @@ export const productsApiSlice = apiSlice.injectEndpoints({
 
 
         // }),
-        // createCtaegory: builder.mutation({
-        //     query: (data) => ({
-        //         url: `/categories`,
-        //         method: 'POST',
-        //         body: { ...data },
-        //     }),
-        //     invalidatesTags: ['categories'],
-        // }),
+        createProduct: builder.mutation({
+            query: (data) => ({
+                url: `/products`,
+                method: 'POST',
+                body: { ...data },
+            }),
+            invalidatesTags: ['products'],
+        }),
         deleteProduct: builder.mutation({
             query: (id) => ({
                 url: `/products/${id}`,
@@ -48,5 +48,6 @@ export const productsApiSlice = apiSlice.injectEndpoints({
 export const {
     useGetProductsQuery,
     useDeleteProductMutation,
-    useEditProductMutation
+    useEditProductMutation,
+    useCreateProductMutation
 } = productsApiSlice

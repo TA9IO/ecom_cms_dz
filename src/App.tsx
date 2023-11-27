@@ -16,11 +16,11 @@ const CreateStore = lazy(() => import("./routes/CreateStore.tsx"));
 const SelectStore = lazy(() => import("./routes/SelectStore.tsx"));
 const ProtectedRoute = lazy(() => import("./utils/ProtectedRoute.ts.tsx"));
 const Categories = lazy(() => import("./routes/Categories.tsx"));
+const CreateProduct = lazy(() => import("./routes/CreateProduct.tsx"));
 
 import { useAppDispatch, useAppSelector } from '@/app/hooks.ts';
 import Loader from "./components/loader.tsx";
 import Products from "./routes/Products.tsx";
-import CreateProduct from "./routes/CreateProduct.tsx";
 
 
 
