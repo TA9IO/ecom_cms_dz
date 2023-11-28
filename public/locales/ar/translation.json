@@ -121,5 +121,137 @@
       "next": "التالي",
       "previous": "السابق"
     }
-  }
+  },
+  "products": {
+    "createButton": "إنشاء منتج",
+    "header": {
+      "image": "صورة",
+      "name": "المنتج",
+      "price": "السعر",
+      "orders": "الطلبيات",
+      "stock": "المخزون",
+      "date": "التاريخ",
+      "edit": "تحرير"
+    },
+    "edit": "تحرير",
+    "row": {
+      "actions": {
+        "label": "الإجراءات",
+        "ViewOrder": "عرض طلب المنتج",
+        "copyID": "نسخ معرف المنتج",
+        "copyIDToast": "تم نسخ معرف المنتج! جاهز للاستخدام 📋✨",
+        "ViewCategories": "عرض فئات المنتج",
+        "ViewCategoriesModal": {
+          "title": "الفئات",
+          "description": "الفئات لـ {{name}} هي كما يلي:"
+        },
+        "delete": {
+          "button": "حذف",
+          "title": "هل أنت متأكد تمامًا؟",
+          "content": "هل أنت متأكد من أنك تريد حذف هذا المنتج؟ سيتم إزالته أيضًا من الطلبيات المرتبطة. لن يكون هذا الإعداد متاحًا لك أو للآخرين الذين قمت بمشاركته معهم.",
+          "cancel": "إلغاء",
+          "confirm": "تأكيد",
+          "deleteProductSuccess": "تم حذف المنتج '{{id}}' بنجاح",
+          "deleteProductError": "فشل في حذف المنتج. يرجى المحاولة مرة أخرى في وقت لاحق أو الاتصال بالدعم للمساعدة. {{error}}"
+        }
+      },
+      "editName": {
+        "title": "تحرير عنوان المنتج",
+        "description": "قم بتعديل عنوان هذا المنتج حسب الحاجة. انقر حفظ عند الانتهاء.",
+        "name": "اسم المنتج",
+        "save": "حفظ التغييرات",
+        "editProductSuccess": "تم تحرير المنتج بنجاح",
+        "editProductError": "حدث خطأ أثناء تحرير المنتج. يرجى المحاولة مرة أخرى في وقت لاحق أو الاتصال بالدعم للمساعدة.",
+        "updateProductSameName": "اسم المنتج كما هو. لم يتم إجراء أي تغييرات"
+      },
+      "editPrice": {
+        "title": "تحرير السعر",
+        "description": "قم بتعديل هذا السعر حسب الحاجة. انقر فوق حفظ عند الانتهاء.",
+        "name": "السعر",
+        "save": "حفظ التغييرات",
+        "editPriceSuccess": "تم تحرير السعر بنجاح",
+        "editPriceError": "حدث خطأ أثناء تحرير السعر. يرجى المحاولة مرة أخرى في وقت لاحق أو الاتصال بالدعم للمساعدة.",
+        "updatePriceSame": "السعر كما هو. لم يتم إجراء أي تغييرات"
+      }
+    }
+  },
+  "createProduct": {
+    "pageTitle": "إنشاء منتج",
+    "formSections": {
+      "images": "صور المنتج",
+      "productInformation": "معلومات المنتج",
+      "price": "تفاصيل التسعير",
+      "categories": "الفئات",
+      "stock": "تفاصيل المخزون",
+      "storage": "تفاصيل التخزين"
+    },
+    "formImage": {
+      "logoPlaceholder": "تحميل صورة المنتج"
+    },
+    "productInfo": {
+      "productNameLabel": "اسم المنتج",
+      "productNamePlaceholder": "أدخل اسم المنتج",
+      "productNameDescription": "قدم اسمًا فريدًا للمنتج يحدد هويته بوضوح.",
+  
+      "productDescriptionLabel": "وصف المنتج",
+      "productDescriptionPlaceholder": "أدخل وصفًا موجزًا",
+      "productDescriptionDescription": "اكتب وصفًا موجزًا للمنتج، مبرزًا ميزاته الرئيسية والتفاصيل"
+    },
+    "price": {
+      "price": {
+        "label": "السعر",
+        "placeholder": "أدخل سعر المنتج",
+        "description": "سعر بيع المنتج."
+      },
+      "compareToPrice": {
+        "label": "مقارنة السعر",
+        "placeholder": "أدخل سعر المقارنة",
+        "description": "السعر الذي يتم مقارنته، إذا كان ذلك مناسبًا."
+      },
+      "purchasePrice": {
+        "label": "سعر الشراء",
+        "placeholder": "أدخل سعر الشراء",
+        "description": "التكلفة التي تم بها شراء المنتج."
+      },
+      "profit": {
+        "label": "الربح",
+        "placeholder": "يحسب تلقائيًا",
+        "description": "الربح المحسوب بناءً على السعر وسعر الشراء."
+      }
+    },
+    "categories": {
+      "trigger": "تحديد فئات المنتج",
+      "description": "اختر فئات منتجك",
+      "search": "البحث في الفئات",
+      "notFound": "لا توجد فئة موجودة"
+    },
+    "stockDetails": {
+      "checkboxLabel": "مخزون غير محدود",
+      "checkboxDescription1": " مخزون غير محدود لهذا المنتج",
+      "checkboxDescription2": "قم بالتحقق لتمكين مخزون غير محدود لهذا المنتج. إذا تم تمكينه، سيتم تجاهل حقل 'المخزون'.",
+  
+      "inputLabel": "المخزون",
+      "inputPlaceholder": "أدخل كمية المخزون",
+      "inputDescription": "حدد الكمية المتاحة لهذا المنتج في المخزون. إذا تم تمكين 'المخزون غير المحدود'، يمكنك ترك هذا الحقل فارغًا."
+    },
+    "storageDetailsForm": {
+      "sku": {
+        "label": "رمز المنتج SKU",
+        "placeholder": "أدخل رمز SKU",
+        "description": "وحدة الحفظ (SKU) هي معرف فريد لهذا المنتج في مخزنك."
+      },
+      "barcode": {
+        "label": "الباركود",
+        "placeholder": "أدخل الباركود",
+        "description": "باركود المنتج لمسح سريع ودقيق أثناء إدارة المخزون."
+      },
+      "weight": {
+        "label": "الوزن (جرام)",
+        "placeholder": "أدخل الوزن",
+        "description": "حدد وزن المنتج بالجرام لتتبع المخزون بدقة وحسابات الشحن."
+      }
+    },
+    "submitButton": "إنشاء منتج"
+  }  
+  
 }

@@ -139,13 +139,13 @@
         "ViewOrder": "View Product Order",
         "copyID": "copy product ID",
         "copyIDToast": "Product ID copied! Ready to use 📋✨",
-        
+
         "ViewCategories": "View Product Categories",
         "ViewCategoriesModal": {
           "title": "Categories",
           "description": "The categories for {{name}} are as follows:"
         },
-        
+
         "delete": {
           "button": "Delete",
           "title": "Are you sure absolutely sure?",
@@ -173,9 +173,87 @@
         "editPriceSuccess": "The Price has been successfully edited",
         "editPriceError": "An error occurred while editing the Price. Please try again later or contact support for assistance.",
         "updatePriceSame": "The Price remains the same. No changes were made"
-
       }
-      
     }
+  },
+
+  "createProduct": {
+    "pageTitle": " create product",
+    "formSections": {
+      "images": "product images",
+      "productInformation": "Product Information",
+      "price": "Pricing Details",
+      "categoties": "Categoties",
+      "stock": "Stock details",
+      "storage": "Storage details"
+    },
+    "formImage": {
+      "logoPlaceholder": "Upload a product image"
+    },
+    "productInfo": {
+      "productNameLabel": "Product Name",
+      "productNamePlaceholder": "Enter the product name",
+      "productNameDescription": "Provide a unique name for the product that clearly identifies it.",
+
+      "productDescriptionLabel": "Product Description",
+      "productDescriptionPlaceholder": "Enter a brief description",
+      "productDescriptionDescription": "Write a concise description of the product, highlighting its key features and details"
+    },
+    "price": {
+      "price": {
+        "label": "Price",
+        "placeholder": "Enter the product price",
+        "description": "The selling price of the product."
+      },
+      "compareToPrice": {
+        "label": "Compare To Price",
+        "placeholder": "Enter the compare to price",
+        "description": "The price to compare with, if applicable."
+      },
+      "purchasePrice": {
+        "label": "Purchase Price",
+        "placeholder": "Enter the purchase price",
+        "description": "The cost at which the product was purchased."
+      },
+      "profit": {
+        "label": "Profit",
+        "placeholder": "Automatically calculated",
+        "description": "The calculated profit based on the price and purchase price."
+      }
+    },
+    "categoties": {
+      "trigger": "Select Product categories",
+      "description": "Select categories for your product",
+      "search": "search categoties",
+      "notFound": "No category found"
+    },
+    "stockDetails": {
+      "checkboxLabel": "infinite Storage",
+      "checkboxDescription1": "Enable unlimited stock for this product",
+      "checkboxDescription2": "Check to enable unlimited stock for this product. If enabled, the 'Stock' input will be ignored",
+
+      "inputLabel": "Stock",
+      "inputPlaceholder": "Enter stock quantity",
+      "inputDescription": "Specify the available quantity of this product in stock. If 'Infinite Stock' is enabled, you can leave this field blank."
+    },
+    "storageDetailsForm": {
+      "sku": {
+        "label": "SKU",
+        "placeholder": "Enter SKU",
+        "description": "Stock Keeping Unit (SKU) is a unique identifier for this product in your inventory."
+      },
+      "barcode": {
+        "label": "Barcode",
+        "placeholder": "Enter barcode",
+        "description": "Product barcode for quick and accurate scanning during inventory management."
+      },
+      "weight": {
+        "label": "Weight (grams)",
+        "placeholder": "Enter weight",
+        "description": "Specify the weight of the product in grams for accurate inventory tracking and shipping calculations."
+      }
+    },
+    "submitButton":"Create Product"
   }
 }
+

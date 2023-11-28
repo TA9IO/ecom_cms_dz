@@ -2,21 +2,25 @@ import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessa
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Infinity } from "lucide-react";
+import { useTranslation } from "react-i18next";
 function FormStock({ form }) {
+    const { t } = useTranslation()
+
     return (
         <>
-            <h2 className="text-lg font-medium mb-4">Stock details</h2>
             <FormField
                 control={form.control}
                 name="infiniteStorage"
                 render={({ field }) => (
                     <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                         <div className="space-y-0.5">
-                            <FormLabel className="text-base flex gap-2">infinite Storage <Infinity /> </FormLabel>
+                            <FormLabel className="text-base flex gap-2">{t('createProduct.stockDetails.checkboxLabel')} <Infinity /> </FormLabel>
                             <FormDescription>
-                                Your product will have infinite Storage.
+                                {t('createProduct.stockDetails.checkboxDescription1')}
                             </FormDescription>
+
                         </div>
+
                         <FormControl>
                             <Switch
                                 checked={field.value}
@@ -27,7 +31,9 @@ function FormStock({ form }) {
                     </FormItem>
                 )}
             />
-
+            <FormDescription className="mt-2">
+                {t('createProduct.stockDetails.checkboxDescription2')}
+            </FormDescription>
 
             <FormField
                 control={form.control}
@@ -35,10 +41,10 @@ function FormStock({ form }) {
 
                 render={({ field }) => (
                     <FormItem className="mt-4" >
-                        <FormLabel className="capitalize">{"stock"}</FormLabel>
+                        <FormLabel className="capitalize">{t('createProduct.stockDetails.inputLabel')}</FormLabel>
                         <FormControl>
                             <Input
-                                placeholder="Stock"
+                                placeholder={t('createProduct.stockDetails.inputPlaceholder')}
                                 {...field}
                                 type="number"
                                 disabled={form.watch('infiniteStorage')}
@@ -47,7 +53,7 @@ function FormStock({ form }) {
                             />
                         </FormControl>
                         {/* You can add additional elements like FormDescription and FormMessage here */}
-
+                        <FormDescription>{t('createProduct.stockDetails.inputDescription')}</FormDescription>
                         <FormMessage />
                     </FormItem>
                 )}

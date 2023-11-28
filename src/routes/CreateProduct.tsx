@@ -2,7 +2,9 @@ import { useCreateProductMutation } from "@/app/features/products/productsApiSli
 import { useAppSelector } from "@/app/hooks";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
+import SectionHeader from "@/components/ui/section-header";
 import { Separator } from "@/components/ui/separator";
+import { toast } from "@/components/ui/use-toast";
 import FormCategories from "@/pages/CreateProduct/FormCategories";
 import FormImage from "@/pages/CreateProduct/FormImage";
 import FormPrice from "@/pages/CreateProduct/FormPrice";
@@ -12,11 +14,13 @@ import ProductInfo from "@/pages/CreateProduct/ProductInfo";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 
 
 function CreateProduct() {
-
+    const { t } = useTranslation()
     const formSchema = z.object({
         name: z.string().min(5).max(100), // Adjust the min and max based on your requirements
         description: z.string().min(5),
@@ -74,76 +78,46 @@ function CreateProduct() {
 
 
 
-    const priceValues = [
-        {
-            fieldName: "price",
-            type: "number",
-            label: "sell price",
-            plcaholder: "price",
-            style: ""
-        },
-        {
-            fieldName: "compareAtPrice",
-            type: "number",
-            label: "compare to Price",
-            plcaholder: "compare to Price",
-            style: "line-through"
-        },
-        {
-            fieldName: "purchasePrice",
-            type: "number",
-            label: "purchase Price",
-            plcaholder: "purchase Price",
-            style: ""
-        },
-        {
-            fieldName: "Profit",
-            type: "number",
-            label: "Profit",
-            plcaholder: "Profit",
-            //@ts-expect-error: ts(2363)
-            style: `${form.watch("price") - form.watch("purchasePrice") > 0
-                ? 'border-green-500'
-                //@ts-expect-error: ts(2363)
-                : form.watch("price") - form.watch("purchasePrice") < 0
-                    ? 'border-red-500'
-                    : ''}`
-        },
-    ]
-    const StorageDetailsValues = [
-        {
-            fieldName: "SKU",
-            type: "text",
-            label: "SKU",
-            plcaholder: "SKU",
 
-        },
-        {
-            fieldName: "barcode",
-            type: "text",
-            label: "barcode",
-            plcaholder: "barcode",
 
-        },
-        {
-            fieldName: "weight",
-            type: "number",
-            label: "weight",
-            plcaholder: "weight",
 
-        },
+    const navigate = useNavigate()
 
-    ]
     const store = useAppSelector(state => state.store.selectedStore.id)
     const [createProduct, { isLoading }] = useCreateProductMutation()
     const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    console.log(values)
-        const productData = await createProduct({
-            ...values,
-            store,
-            imageUrl: "https://i.ebayimg.com/images/g/4j8AAOSwntZjmJiz/s-l1600.jpg"
-        }).unwrap()
-        console.log(productData)
+        console.log(values)
+
+
+        try {
+            const productData = await createProduct({
+                ...values,
+                store,
+                imageUrl: "https://i.ebayimg.com/images/g/4j8AAOSwntZjmJiz/s-l1600.jpg"
+            }).unwrap()
+            toast({
+                variant: "default",
+                duration: 2000,
+                title: `success created 👌`, // Translate the title
+                description: "the product has succufully cretaed bruuh!", // Translate the description
+                // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
+            });
+
+            navigate("/")
+
+            console.log(productData)
+        } catch (error) {
+            console.log(error)
+
+            toast({
+                variant: "destructive",
+                duration: 2000,
+                title: `something went wrong 🚫`, // Translate the title
+                description: "try again later nigga", // Translate the description
+                // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
+            });
+
+        }
     }
 
     return (
@@ -154,19 +128,32 @@ function CreateProduct() {
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="lg:grid lg:grid-cols-5 lg:gap-x-12 xl:gap-x-16">
                         <div className="lg:col-span-3" >
+                            <SectionHeader classes="text-2xl mb-4">{t('createProduct.formSections.images')}</SectionHeader>
+
                             <FormImage form={form} />
+                            <Separator className="my-8" />
+                            <SectionHeader classes="text-2xl mb-4">{t('createProduct.formSections.productInformation')}</SectionHeader>
+
+
                             <ProductInfo form={form} />
-                            <Separator className="my-5" />
-                            <FormPrice form={form} values={priceValues} />
-                            <Separator className="mt-6 mb-4" />
-                            <h2 className="text-lg font-medium mb-2 ">Categoties</h2>
+                            <Separator className="my-8" />
+                            <SectionHeader classes="text-2xl mb-4">{t('createProduct.formSections.price')}</SectionHeader>
+
+                            <FormPrice form={form} />
+                            <Separator className="my-8" />
+                            <SectionHeader classes="text-2xl mb-4">{t('createProduct.formSections.categoties')}</SectionHeader>
+
                             <FormCategories form={form} />
+
                         </div>
+
                         {/* Order summary */}
                         <div className="mt-10 lg:mt-0 lg:col-span-2">
+                            <SectionHeader classes="text-2xl mb-4">{t('createProduct.formSections.stock')}</SectionHeader>
                             <FormStock form={form} />
-                            <Separator className="my-8" />
-                            <FromStorageDetails form={form} values={StorageDetailsValues} />
+                            <Separator className="my-12" />
+                            <SectionHeader classes="text-2xl mb-4">{t('createProduct.formSections.storage')}</SectionHeader>
+                            <FromStorageDetails form={form} />
                         </div>
 
                         <Button
@@ -175,18 +162,14 @@ function CreateProduct() {
                             className="lg:col-span-full mt-8 600 border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium hover:700 focus:ring-offset-gray-50 w-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
                         >
                             {
-                                isLoading ? (
+                                isLoading
+                                    ?
+                                    <><Loader2 className="me-2 h-4 w-4 animate-spin" />{t('createProduct.submitButton')}👌</>
+                                    :
                                     <>
-                                        <Loader2 className="me-2 h-4 w-4 animate-spin" />
-                                        Create Product 👌
+                                    {t('createProduct.submitButton')} 👌
                                     </>
-                                )
-                                    : "Create Product 👌"
-
                             }
-
-
-
                         </Button>
                     </form>
                 </Form>

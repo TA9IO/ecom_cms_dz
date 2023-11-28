@@ -8,7 +8,9 @@ import { useAppSelector } from "@/app/hooks";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 function FormCategories({ form, }) {
+    const { t } = useTranslation()
     const [page, setPage] = useState(1)
     const store = useAppSelector(state => state.store.selectedStore.id)
     const { isLoading, data: categoreis } = useGetCategoriesQuery(`${store}?page=${page}`)
@@ -39,15 +41,15 @@ function FormCategories({ form, }) {
                                                     "justify-between",
                                                 )}
                                             >
-                                                Select Product categories
+                                                {t("createProduct.categoties.trigger")}
                                                 <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                                             </Button>
                                         </FormControl>
                                     </PopoverTrigger>
                                     <PopoverContent className="w-[200px] p-0">
                                         <Command>
-                                            <CommandInput placeholder="Search language..." />
-                                            <CommandEmpty>No category found.</CommandEmpty>
+                                            <CommandInput className="capitalize" placeholder={t("createProduct.categoties.search")} />
+                                            <CommandEmpty>{t("createProduct.categoties.notFound")}</CommandEmpty>
                                             <CommandGroup>
                                                 {categoreis.data.map((category) => (
                                                     <CommandItem
@@ -114,7 +116,7 @@ function FormCategories({ form, }) {
                                     })}
                                 </div>
                                 <FormDescription>
-                                    This is the language that will be used in the dashboard.
+                                    {t("createProduct.categoties.description")}
                                 </FormDescription>
                                 <FormMessage />
                             </FormItem>

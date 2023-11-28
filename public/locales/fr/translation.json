@@ -78,7 +78,7 @@
     "search": "recherche"
   },
   "categories": {
-  "createCategory": {
+    "createCategory": {
       "title": "Créer une catégorie",
       "description": "Entrez les détails de la nouvelle catégorie ci-dessous.",
       "name": "Nom",
@@ -112,7 +112,6 @@
           "editCategorySuccess": "La catégorie a été éditée avec succès",
           "editCategoryError": "Une erreur s'est produite lors de l'édition de la catégorie. Veuillez réessayer ultérieurement ou contacter le support pour obtenir de l'aide.",
           "updateCategorySameName": "Le nom de la catégorie reste le même. Aucune modification n'a été apportée"
-
         }
       }
     },
@@ -120,5 +119,138 @@
       "next": "Suivant",
       "previous": "Précédent"
     }
+  },
+  "products": {
+    "createButton": "Créer un produit",
+    "header": {
+      "image": "image",
+      "name": "produit",
+      "price": "prix",
+      "orders": "commandes",
+      "stock": "stock",
+      "date": "Date",
+      "edit": "éditer"
+    },
+    "edit": "Éditer",
+    "row": {
+      "actions": {
+        "label": "actions",
+        "ViewOrder": "Voir la commande du produit",
+        "copyID": "copier l'ID du produit",
+        "copyIDToast": "ID du produit copié ! Prêt à être utilisé 📋✨",
+        "ViewCategories": "Voir les catégories du produit",
+        "ViewCategoriesModal": {
+          "title": "Catégories",
+          "description": "Les catégories pour {{name}} sont les suivantes :"
+        },
+        "delete": {
+          "button": "Supprimer",
+          "title": "Êtes-vous vraiment sûr ?",
+          "content": "Êtes-vous sûr de vouloir supprimer ce produit ? Cela le retirera également des commandes associées. Ce préréglage ne sera plus accessible par vous ou d'autres avec qui vous l'avez partagé.",
+          "cancel": "Annuler",
+          "confirm": "Confirmer",
+          "deleteProductSuccess": "Le produit '{{id}}' a été supprimé avec succès ",
+          "deleteProductError": "Échec de la suppression du produit. Veuillez réessayer ultérieurement ou contacter le support pour assistance. {{error}}"
+        }
+      },
+      "editName": {
+        "title": "Modifier le titre du produit",
+        "description": "Modifiez le titre de ce produit selon vos besoins. Cliquez sur Enregistrer lorsque vous avez terminé.",
+        "name": "Nom du produit",
+        "save": "Enregistrer les modifications",
+        "editProductSuccess": "Le produit a été modifié avec succès",
+        "editProductError": "Une erreur s'est produite lors de la modification du produit. Veuillez réessayer ultérieurement ou contacter le support pour assistance.",
+        "updateProductSameName": "Le nom du produit reste le même. Aucun changement n'a été apporté"
+      },
+      "editPrice": {
+        "title": "Modifier le prix",
+        "description": "Modifiez le prix selon vos besoins. Cliquez sur Enregistrer lorsque vous avez terminé.",
+        "name": "Prix",
+        "save": "Enregistrer les modifications",
+        "editPriceSuccess": "Le prix a été modifié avec succès",
+        "editPriceError": "Une erreur s'est produite lors de la modification du prix. Veuillez réessayer ultérieurement ou contacter le support pour assistance.",
+        "updatePriceSame": "Le prix reste le même. Aucun changement n'a été apporté"
+      }
+    }
+  },
+  "createProduct": {
+    "pageTitle": "Créer un produit",
+    "formSections": {
+      "images": "Images du produit",
+      "productInformation": "Informations sur le produit",
+      "price": "Détails des prix",
+      "categories": "Catégories",
+      "stock": "Détails du stock",
+      "storage": "Détails du stockage"
+    },
+    "formImage": {
+      "logoPlaceholder": "Télécharger une image du produit"
+
+    },
+    "productInfo": {
+      "productNameLabel": "Nom du produit",
+      "productNamePlaceholder": "Entrez le nom du produit",
+      "productNameDescription": "Fournissez un nom unique pour le produit qui l'identifie clairement.",
+  
+      "productDescriptionLabel": "Description du produit",
+      "productDescriptionPlaceholder": "Entrez une brève description",
+      "productDescriptionDescription": "Rédigez une description concise du produit, mettant en avant ses principales caractéristiques et détails."
+    },
+    "price": {
+      "price": {
+        "label": "Prix",
+        "placeholder": "Entrez le prix du produit",
+        "description": "Le prix de vente du produit."
+      },
+      "compareToPrice": {
+        "label": "Comparer au prix",
+        "placeholder": "Entrez le prix à comparer",
+        "description": "Le prix à comparer, le cas échéant."
+      },
+      "purchasePrice": {
+        "label": "Prix d'achat",
+        "placeholder": "Entrez le prix d'achat",
+        "description": "Le coût auquel le produit a été acheté."
+      },
+      "profit": {
+        "label": "Profit",
+        "placeholder": "Calculé automatiquement",
+        "description": "Le profit calculé en fonction du prix et du prix d'achat."
+      }
+    },
+    "categories": {
+      "trigger": "Sélectionner les catégories de produits",
+      "description": "Sélectionnez les catégories pour votre produit",
+      "search": "Rechercher des catégories",
+      "notFound": "Aucune catégorie trouvée"
+    },
+    "stockDetails": {
+      "checkboxLabel": "Stock infini",
+      "checkboxDescription1": "Activer un stock illimité pour ce produit",
+      "checkboxDescription2": "Cochez pour activer un stock illimité pour ce produit. Si activé, le champ 'Stock' sera ignoré.",
+  
+      "inputLabel": "Stock",
+      "inputPlaceholder": "Entrez la quantité en stock",
+      "inputDescription": "Spécifiez la quantité disponible de ce produit en stock. Si 'Stock infini' est activé, vous pouvez laisser ce champ vide."
+    },
+    "storageDetailsForm": {
+      "sku": {
+        "label": "SKU",
+        "placeholder": "Entrez le SKU",
+        "description": "Le Stock Keeping Unit (SKU) est un identifiant unique pour ce produit dans votre inventaire."
+      },
+      "barcode": {
+        "label": "Code-barres",
+        "placeholder": "Entrez le code-barres",
+        "description": "Code-barres du produit pour un balayage rapide et précis lors de la gestion des stocks."
+      },
+      "weight": {
+        "label": "Poids (grammes)",
+        "placeholder": "Entrez le poids",
+        "description": "Spécifiez le poids du produit en grammes pour un suivi précis des stocks et des calculs d'expédition."
+      }
+    },
+    "submitButton": "Créer un produit"
   }
+  
 }

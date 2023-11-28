@@ -1,8 +1,11 @@
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { ImageIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 function FormImage({ form }) {
+const {t} = useTranslation()
+
     return (
         <FormField
             control={form.control}
@@ -18,7 +21,7 @@ function FormImage({ form }) {
                                 alt={`Image`}
                             /> :
                                 <>
-                                    {"product image".toUpperCase()} <ImageIcon />
+                                    {t('createProduct.formImage.logoPlaceholder').toUpperCase()} <ImageIcon />
                                 </>
                         }
                     </FormLabel>

@@ -111,7 +111,7 @@ function ActionsRow({ id, categories, name }) {
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogCancel className="rtl:me-2" >Cancel</AlertDialogCancel>
                         <Button
                             variant="destructive"
                             disabled={isLoading}
