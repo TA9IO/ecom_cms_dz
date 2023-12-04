@@ -7,20 +7,20 @@ import {
 import { lazy, Suspense, useEffect } from 'react';
 import { authIsReady } from "./app/features/auth/authSlice.ts";
 import i18n from "./i18n.ts";
-const Dashboard = lazy(() => import('./routes/Dashboard.tsx'));
 const Home = lazy(() => import('./routes/Home.tsx'));
 const Login = lazy(() => import('./routes/Login.tsx'));
 const Orders = lazy(() => import('./routes/Orders.tsx'));
+const Products = lazy(() => import("./routes/Products.tsx"));
 const Register = lazy(() => import('./routes/Register.tsx'));
+const Dashboard = lazy(() => import('./routes/Dashboard.tsx'));
+const Categories = lazy(() => import("./routes/Categories.tsx"));
 const CreateStore = lazy(() => import("./routes/CreateStore.tsx"));
 const SelectStore = lazy(() => import("./routes/SelectStore.tsx"));
-const ProtectedRoute = lazy(() => import("./utils/ProtectedRoute.ts.tsx"));
-const Categories = lazy(() => import("./routes/Categories.tsx"));
 const CreateProduct = lazy(() => import("./routes/CreateProduct.tsx"));
+const ProtectedRoute = lazy(() => import("./utils/ProtectedRoute.ts.tsx"));
 
 import { useAppDispatch, useAppSelector } from '@/app/hooks.ts';
 import Loader from "./components/loader.tsx";
-import Products from "./routes/Products.tsx";
 
 
 
