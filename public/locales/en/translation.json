@@ -253,7 +253,42 @@
         "description": "Specify the weight of the product in grams for accurate inventory tracking and shipping calculations."
       }
     },
-    "submitButton":"Create Product"
+    "submitButton": "Create Product"
+  },
+
+  "orders": {
+    "header": {
+      "product": "product",
+      "clientDetails": "Client Details",
+      "status": "status",
+      "wilaya": "wilaya",
+      "totalPrice": "Total Price",
+      "date": "Date"
+    },
+    "row": {
+      "id": {
+        "copyIDToast": "Order ID copied ! Ready to use 📋✨"
+      },
+      "product": {
+        "name": "name",
+        "price": "price"
+      },
+      "clientDetails": {
+
+      },
+      "status": {
+      "search":"Change Status",
+        "enum": {
+          "ORDER_PLACED": "Order Placed",
+          "CONFIRMED": "Confirmed",
+          "CANCELED": "Canceled",
+          "SHIPPED": "Shipped",
+          "PENDING": "Pending",
+          "RETURNED": "Returned",
+          "DELIVERED": "Delivered",
+          "SUSPECTED_SPAM": "Spam"
+        }
+      }
+    }
   }
 }
-

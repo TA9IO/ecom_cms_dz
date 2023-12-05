@@ -1,10 +1,8 @@
 
 import { Order, OrderStatus } from "@/app/features/orders/ordersApiSlice"
-import { Button } from "@/components/ui/button"
 import { ColumnDef } from "@tanstack/react-table"
-import { DateHeader } from "../products/columns/Date"
 import ActionsRow from "./columns/Asctions"
-import { StatusCell } from "./columns/Status"
+import { StatusCell, StatusHeader } from "./columns/Status"
 
 
 import {
@@ -18,6 +16,12 @@ import {
     TruckIcon,
     Undo2Icon
 } from "lucide-react"
+import { ClientDetailsCell, ClientDetailsHeader } from "./columns/ClientDetails"
+import { ProductCell, ProductHeader } from "./columns/Product"
+import { DateHeader } from "./columns/Date"
+import { TotalPriceCell, TotalPriceHeader } from "./columns/TotalPrice"
+import { WilayaHeader } from "./columns/Wilaya"
+import { IDRow } from "./columns/ID"
 
 export type Status = {
     status: OrderStatus
@@ -77,42 +81,45 @@ export const columns: ColumnDef<Order>[] = [
         accessorKey: "id",
         header: "ID",
         cell: ({ row }) => (
-            <div className="capitalize">#{row.getValue("id")}</div>
-        ),
-    },
+            <IDRow id={row.original.id.toString()} />
+        )
+    },//✅
 
     {
         accessorKey: "product",
-        header: "product",
-        cell: ({ row }) => (
-            
-            <Button className="capitalize">product.name</Button>
-        ),
+        header: () => <ProductHeader />,
+        cell: ({ row }) => {
+            const product = row.original.product
+            return <ProductCell product={product} />
+        },
     },
 
     {
         accessorKey: "clientName",
-        header: "Client Details",
-        cell: ({ row }) => (
-            <div className="capitalize">{row.getValue("clientName")}</div>
-        ),
+        header: () => <ClientDetailsHeader />,
+        cell: ({ row }) => {
+            const name = row.original.clientName
+            const phone = row.original.clientNumber
+            return (
+                <ClientDetailsCell phone={phone} name={name} />
+            )
+        }
     },
-
-
     {
-        accessorKey: "clientNumber",
-        header: "Client name",
+        accessorKey: "wilaya",
+        header: () => <WilayaHeader />,
         cell: ({ row }) => (
-            <div className="capitalize">{row.getValue("clientNumber")}</div>
+            <div className="capitalize">{row.getValue('wilaya')}</div>
         ),
     },
+
     {
         accessorKey: "status",
-        header: "status",
+        header: () => <StatusHeader />,
         cell: ({ row }) => {
 
 
-            
+
             const id = row.getValue("id")
             return (
 
@@ -126,7 +133,17 @@ export const columns: ColumnDef<Order>[] = [
         }
     },
 
-
+    {
+        accessorKey: "productPrice",
+        header: () => <TotalPriceHeader />,
+        cell: ({ row }) => {
+            const productPrice = row.original.productPrice
+            const shippingPrice = row.original.shippingPrice
+            return (
+                <TotalPriceCell productPrice={productPrice} shippingPrice={shippingPrice} />
+            )
+        }
+    },
 
 
     {
@@ -163,6 +180,7 @@ export const columns: ColumnDef<Order>[] = [
             }
         }
     },
+
     {
         id: "actions",
         enableHiding: false,

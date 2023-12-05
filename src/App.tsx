@@ -31,7 +31,6 @@ import Loader from "./components/loader.tsx";
 export default function App() {
   const access_token = useAppSelector(state => state.auth.access_token)
 
-
   const router = createBrowserRouter([
     {
       path: '/',

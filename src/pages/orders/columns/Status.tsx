@@ -20,6 +20,13 @@ import { cn } from "@/lib/utils"
 import { ChevronDown } from "lucide-react"
 import { OrderStatus, useEditOrderMutation } from "@/app/features/orders/ordersApiSlice"
 import { toast } from "@/components/ui/use-toast"
+import { useTranslation } from "react-i18next"
+
+export function StatusHeader() {
+    const {t} = useTranslation()
+
+    return t('orders.header.status')
+}
 
 export function StatusCell({ original, statuses, id }) {
     const [open, setOpen] = React.useState(false)
@@ -52,11 +59,12 @@ export function StatusCell({ original, statuses, id }) {
         }
 
     }
+    const {t} = useTranslation()
 
     return (
         <>
             {isLoading ? (
-                <div className="flex flex-row gap-4">
+                <div className="flex flex-row ms-8 gap-4">
                     <div className="w-4 h-4 rounded-full dark:bg-white bg-black opacity-70 animate-ping [animation-delay:.0s]"></div>
                     <div className="w-4 h-4 rounded-full dark:bg-white bg-black opacity-70 animate-ping [animation-delay:.1s]"></div>
                     <div className="w-4 h-4 rounded-full dark:bg-white bg-black opacity-70 animate-ping [animation-delay:.2s]"></div>
@@ -90,7 +98,7 @@ export function StatusCell({ original, statuses, id }) {
                             </PopoverTrigger>
                             <PopoverContent className="p-0" side="right" align="start">
                                 <Command>
-                                    <CommandInput placeholder="Change status..." />
+                                    <CommandInput placeholder={`${t('orders.row.status.search')}...`} />
                                     <CommandList>
                                         <CommandEmpty>No results found.</CommandEmpty>
                                         <CommandGroup>
