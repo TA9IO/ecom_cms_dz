@@ -80,7 +80,9 @@ export function NameRow({ id, name }) {
     <Dialog open={Number(modalOpen) + Number(isLoading) == 2 || isLoading || modalOpen} onOpenChange={setModalOpen}>
       <DialogTrigger asChild>
         <Button className="px-0" onClick={() => setModalOpen(true)} variant="link">
-          {name}
+          {name.length > 15
+            ? `${name.substring(0, 20)}...`
+            : name}
         </Button>
       </DialogTrigger>
 
