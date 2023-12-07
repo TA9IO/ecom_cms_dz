@@ -1,7 +1,7 @@
 
 import { Order, OrderStatus } from "@/app/features/orders/ordersApiSlice"
 import { ColumnDef } from "@tanstack/react-table"
-import ActionsRow from "./columns/Asctions"
+import ActionsRow from "./columns/Actions"
 import { StatusCell, StatusHeader } from "./columns/Status"
 
 

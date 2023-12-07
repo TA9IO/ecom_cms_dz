@@ -75,12 +75,7 @@ function CreateProduct() {
             categories: [], // Set the default value for categories
         },
     });
-
-
-
-
-
-
+    
     const navigate = useNavigate()
 
     const store = useAppSelector(state => state.store.selectedStore.id)
@@ -167,7 +162,7 @@ function CreateProduct() {
                                     <><Loader2 className="me-2 h-4 w-4 animate-spin" />{t('createProduct.submitButton')}👌</>
                                     :
                                     <>
-                                    {t('createProduct.submitButton')} 👌
+                                        {t('createProduct.submitButton')} 👌
                                     </>
                             }
                         </Button>

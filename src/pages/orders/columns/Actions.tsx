@@ -1,4 +1,4 @@
-import { useDeleteProductMutation } from "@/app/features/products/productsApiSlice"
+import { useDeleteOrderMutation } from "@/app/features/orders/ordersApiSlice"
 import {
     AlertDialog,
     AlertDialogCancel,
@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import {
-    DropdownMenu,
+    DropdownMenu, 
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuLabel,
@@ -28,8 +28,7 @@ function ActionsRow({ id }) {
     const { t } = useTranslation()
     const [showDeleteDialog, setShowDeleteDialog] = useState(false)
 
-    const [deleteProduct, { isLoading }] = useDeleteProductMutation(id)
-
+    const [deleteOrder, { isLoading }] = useDeleteOrderMutation(id)
     return (
         <>
             <DropdownMenu modal={false}>
@@ -40,22 +39,22 @@ function ActionsRow({ id }) {
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                    <DropdownMenuLabel>{t("products.row.actions.label")}</DropdownMenuLabel>
+                    <DropdownMenuLabel>
+                        {t("orders.row.actions.label")}
+                    </DropdownMenuLabel>
 
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={() => {
-                        navigator.clipboard.writeText(id)
+                        console.log('editd')
                         toast({
-                            variant: "default",
-                            duration: 3000,
-                            title: t("products.row.actions.copyIDToast"), // Translate the title
-                            // action: <ToastAction altText="ùTry again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
-                        });
+                            title: "edit soon"
+                        })
                     }} >
-                        {t("products.row.actions.copyID")}
+                        {t("orders.row.actions.edit")}
                     </DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setShowDeleteDialog(true)} className="text-red-700 dark:text-red-600 font-bold " >
-                        {t("products.row.actions.delete.button")}</DropdownMenuItem>
+                        {t("orders.row.actions.delete.button")}
+                    </DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
 
@@ -64,9 +63,9 @@ function ActionsRow({ id }) {
             <AlertDialog open={Number(showDeleteDialog) + Number(isLoading) == 2 || isLoading || showDeleteDialog} onOpenChange={setShowDeleteDialog}>
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle>{t("products.row.actions.delete.title")}</AlertDialogTitle>
+                        <AlertDialogTitle>{t("orders.row.actions.delete.title")}</AlertDialogTitle>
                         <AlertDialogDescription>
-                            {t("products.row.actions.delete.content")}
+                            {t("orders.row.actions.delete.content")}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
@@ -79,14 +78,14 @@ function ActionsRow({ id }) {
                                 async () => {
 
                                     try {
-                                        const deleted = await deleteProduct(id).unwrap()
+                                        const deleted = await deleteOrder(id).unwrap()
 
                                         console.log(deleted)
                                         setShowDeleteDialog(false)
                                         toast({
                                             variant: "default",
                                             duration: 3000,
-                                            title: `${t("products.row.actions.delete.deleteProductSuccess", { id: deleted.name })} ✅`, // Translate the title
+                                            title: `${t("orders.row.actions.delete.deleteOrderSuccess", { id: deleted.id })} ✅`, // Translate the title
                                             // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
                                         });
                                     } catch (error) {
@@ -98,7 +97,7 @@ function ActionsRow({ id }) {
                                             variant: "destructive",
                                             duration: 6000,
                                             // title: `${t("categories.row.actions.delete.deleteCategoryError")} 🚫`, // Translate the title
-                                            title: `${t("products.row.actions.delete.deleteProductError", { error: JSON.stringify(error) })} ⚠️` // Translate the title
+                                            title: `${t("orders.row.actions.delete.deleteOrderError", { error: JSON.stringify(error) })} ⚠️` // Translate the title
                                             // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
                                         });
 

@@ -288,6 +288,24 @@
           "DELIVERED": "Delivered",
           "SUSPECTED_SPAM": "Spam"
         }
+      }, 
+      
+      "actions": {
+        "label": "actions",
+        "edit":"Edit",
+        "delete": {
+          "button": "Delete",
+          "title": "Are you sure absolutely sure?",
+          "content": "Are you sure you want to delete this Order? This will also remove it from associated orders. This preset will no longer be accessible by you or others you&apos;ve shared it with.",
+          "cancel": "Cancel",
+          "confirm": "Confirm",
+          "deleteOrderSuccess": "The Order '{{id}}' has been successfully deleted ",
+          "deleteOrderError": "Failed to delete the Order. Please try again later or contact support for assistance. {{error}}"
+        }
+        
+        
+        
+
       }
     }
   }

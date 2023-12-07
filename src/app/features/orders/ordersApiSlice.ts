@@ -4,14 +4,14 @@ import { apiSlice } from "@/app/api/apiSlice";
 export enum OrderStatus {
     ORDER_PLACED = 'ORDER_PLACED',
     CONFIRMED = 'CONFIRMED',
-    
+
     CANCELED = 'CANCELED',
     SHIPPED = 'SHIPPED',
 
     PENDING = 'PENDING',
     RETURNED = 'RETURNED',
     DELIVERED = 'DELIVERED',
-    
+
     SUSPECTED_SPAM = 'SPAM',
 }
 
@@ -38,23 +38,23 @@ export const ordersApiSlice = apiSlice.injectEndpoints({
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
             providesTags: (_) => ["orders"],
         }),
-        // createProduct: builder.mutation({
-        //     query: (data) => ({
-        //         url: `/products`,
-        //         method: 'POST',
-        //         body: { ...data },
-        //     }),
-        //     invalidatesTags: ['products'],
-        // }),
-        // deleteProduct: builder.mutation({
-        //     query: (id) => ({
-        //         url: `/products/${id}`,
-        //         method: 'DELETE',
-        //         // body: {},
-        //     }),
-        //     invalidatesTags: ['products'],
+        createOrder: builder.mutation({
+            query: (data) => ({
+                url: `/orders`,
+                method: 'POST',
+                body: { ...data },
+            }),
+            invalidatesTags: ['orders'],
+        }),
+        deleteOrder: builder.mutation({
+            query: (id) => ({
+                url: `/orders/${id}`,
+                method: 'DELETE',
+                // body: {},
+            }),
+            invalidatesTags: ['orders'],
 
-        // }),
+        }),
         editOrder: builder.mutation({
             query: ({ id, ...data }) => ({
                 url: `/orders/${id}`,
@@ -69,5 +69,7 @@ export const ordersApiSlice = apiSlice.injectEndpoints({
 
 export const {
     useGetOrdersQuery,
-    useEditOrderMutation
+    useEditOrderMutation,
+    useDeleteOrderMutation,
+    useCreateOrderMutation,
 } = ordersApiSlice

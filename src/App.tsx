@@ -14,8 +14,9 @@ const Products = lazy(() => import("./routes/Products.tsx"));
 const Register = lazy(() => import('./routes/Register.tsx'));
 const Dashboard = lazy(() => import('./routes/Dashboard.tsx'));
 const Categories = lazy(() => import("./routes/Categories.tsx"));
-const CreateStore = lazy(() => import("./routes/CreateStore.tsx"));
 const SelectStore = lazy(() => import("./routes/SelectStore.tsx"));
+const CreateStore = lazy(() => import("./routes/CreateStore.tsx"));
+const CreateOrder = lazy(() => import("./routes/CreateOrder.tsx"));
 const CreateProduct = lazy(() => import("./routes/CreateProduct.tsx"));
 const ProtectedRoute = lazy(() => import("./utils/ProtectedRoute.ts.tsx"));
 
@@ -106,6 +107,14 @@ export default function App() {
                 element: (
                   <Suspense fallback={<Loader />}>
                     <CreateProduct />
+                  </Suspense>
+                ),
+              },
+              {
+                path: 'createOrder',
+                element: (
+                  <Suspense fallback={<Loader />}>
+                    <CreateOrder />
                   </Suspense>
                 ),
               },
