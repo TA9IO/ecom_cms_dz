@@ -2,21 +2,22 @@
 import { useGetProductsQuery } from "@/app/features/products/productsApiSlice";
 import { useAppSelector } from "@/app/hooks";
 import { Button } from "@/components/ui/button";
-import { CommandInput, CommandItem } from "@/components/ui/command";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import useDebounce from "@/hooks/useDebounce";
 import { ArrowLeft, ArrowRight, Shirt } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 function OrderProduct({ form }) {
     const { t } = useTranslation()
-    const [page, setPage] = useState(1)
     const [selectedProduct, setSelectedProduct] = useState(null)
+    const [page, setPage] = useState(1)
+    const [search, setSearch] = useState("")
+    const debouncedSearchValue = useDebounce(search, 700)
     const store = useAppSelector(state => state.store.selectedStore.id)
-    //TODO: add seacrh
-    const { isLoading, isFetching, data: products } = useGetProductsQuery(`${store}?page=${page}`)
+    const { isLoading, isFetching, data: products } = useGetProductsQuery(`${store}?page=${page}&search=${debouncedSearchValue}`)
     return (
         <>
             {
@@ -28,7 +29,7 @@ function OrderProduct({ form }) {
                     <div className="h-4 bg-gray-300 rounded-full dark:bg-gray-700 w-12"></div>
                 </div>) :
 
-                    <Popover  >
+                    <Popover modal={true} >
                         <PopoverTrigger asChild>
                             <Button className="w-full" variant="outline">Select a product</Button>
                         </PopoverTrigger>
@@ -52,16 +53,19 @@ function OrderProduct({ form }) {
                                 </div>
                                 <p className="flex-none text-base font-medium">{selectedProduct.price} DA</p>
                             </div>
-                            : 
-                            <div className="capitalize border-2 border-dotted h-24 rounded-md mt-6 flex justify-center items-center">
-                                please select a product <Shirt className="ms-2"/>
+                            :
+                            <div className="cursor-pointer capitalize border-2 border-dotted h-24 rounded-md mt-6 flex justify-center items-center">
+                                please select a product <Shirt className="ms-2" />
 
                             </div>
-                            
+
                         }
 
                         <PopoverContent className="w-96 pe-0">
-                            <Input className="capitalize w-[22rem]" placeholder={"enter a product name..."} />
+                            <Input className="capitalize w-[22rem]" placeholder={"enter"} value={search} onChange={(e) => {
+                                setPage(1)
+                                setSearch(e.target.value)
+                            }} />
 
                             {isFetching ?
                                 <div className="flex flex-row justify-center items-center gap-4 h-72  pe-4">
@@ -112,7 +116,7 @@ function OrderProduct({ form }) {
                                         -
                                         {products.pageCount}
                                         <ArrowRight onClick={() => {
-                                            if (products.pageCount !== page) {
+                                            if (products.pageCount !== page && products.pageCount !== 0) {
                                                 setPage(prev => prev + 1)
                                             }
                                         }} className="cursor-pointer" />
