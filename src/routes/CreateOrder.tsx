@@ -25,7 +25,8 @@ function CreateOrder() {
       message: 'Please enter a valid Algerian phone number starting with 05, 06, or 07',
     }),
     clientName: z.string().min(3),
-    wilaya: z.string(),
+    municipality: z.string().min(3),
+    wilaya: z.string().min(3),
     note: z.string().optional(),
     shippingPrice: z.number(),
     freeShipping: z.boolean(),
@@ -41,6 +42,7 @@ function CreateOrder() {
       clientNumber: '',
       clientName: '',
       wilaya: '',
+      municipality: '',
       note: '',
       shippingPrice: 0,
       freeShipping: false,
@@ -75,7 +77,7 @@ function CreateOrder() {
         // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
       });
 
-      navigate("/orders")
+      navigate("/")
 
       console.log(productData)
     } catch (error) {
@@ -91,6 +93,7 @@ function CreateOrder() {
 
     }
   }
+  console.log(form.getFieldState('product'))
 
   return (
     <div>
@@ -100,25 +103,29 @@ function CreateOrder() {
           <form onSubmit={form.handleSubmit(onSubmit)} className="lg:grid lg:grid-cols-5 lg:gap-x-12 xl:gap-x-16">
 
             <div className="lg:col-span-3" >
-              <SectionHeader classes="text-2xl mb-4">{t('createProduct.formSections.productInformation')}</SectionHeader>
+              <button onClick={() => toast({
+                title: JSON.stringify(formSchema.parse(form))
+              })} >yooooo</button>
+              <SectionHeader classes="text-2xl mb-4">{t('createOrder.orderInfo.header')}</SectionHeader>
               <OrderInfo form={form} />
 
               <Separator className="my-8" />
-              <SectionHeader classes="text-2xl mb-4">{t('createProduct.formSections.productInformation')}</SectionHeader>
 
+              <SectionHeader classes="text-2xl mb-4">{t('createOrder.orderStatus.header')}</SectionHeader>
               <OrderStatusSelect form={form} />
-              <Separator className="my-8" />
-              <SectionHeader classes="text-2xl mb-4">{t('createProduct.formSections.productInformation')}</SectionHeader>
 
+              <Separator className="my-8" />
+
+              <SectionHeader classes="text-2xl mb-4">{t('createOrder.orderNote.header')}</SectionHeader>
               <OrderNote form={form} />
             </div>
             <div className="mt-10 lg:mt-0 lg:col-span-2">
-              <SectionHeader classes="text-2xl mb-4">{t('createProduct.formSections.productInformation')}</SectionHeader>
+              <SectionHeader classes="text-2xl mb-4">{t('createOrder.shippingInfo.header')}</SectionHeader>
               <OrderShipping form={form} />
 
               <Separator className="my-8" />
-              <SectionHeader classes="text-2xl mb-4">{t('createProduct.formSections.productInformation')}</SectionHeader>
 
+              <SectionHeader classes="text-2xl mb-4">{t('createOrder.productSelect.header')}</SectionHeader>
               <OrderProduct form={form} />
 
             </div>

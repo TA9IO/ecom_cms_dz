@@ -273,11 +273,9 @@
         "name": "name",
         "price": "price"
       },
-      "clientDetails": {
-
-      },
+      "clientDetails": {},
       "status": {
-      "search":"Change Status",
+        "search": "Change Status",
         "enum": {
           "ORDER_PLACED": "Order Placed",
           "CONFIRMED": "Confirmed",
@@ -288,11 +286,11 @@
           "DELIVERED": "Delivered",
           "SUSPECTED_SPAM": "Spam"
         }
-      }, 
-      
+      },
+
       "actions": {
         "label": "actions",
-        "edit":"Edit",
+        "edit": "Edit",
         "delete": {
           "button": "Delete",
           "title": "Are you sure absolutely sure?",
@@ -302,10 +300,59 @@
           "deleteOrderSuccess": "The Order '{{id}}' has been successfully deleted ",
           "deleteOrderError": "Failed to delete the Order. Please try again later or contact support for assistance. {{error}}"
         }
-        
-        
-        
+      }
+    }
+  },
 
+  "createOrder": {
+    "orderInfo": {
+      "header": "Clieant Information",
+      "clientName": {
+        "label": "client Name",
+        "placeholder": "Enter the client name",
+        "description": "Provide the name of the client."
+      },
+      "clientTel": {
+        "label": "client phone",
+        "placeholder": "0550000333",
+        "description": "Please enter the client's phone number for order processing"
+      }
+    },
+    "orderStatus": {
+      "header": "Order Status",
+      "label": "Order Status",
+      "description": "Select the status of the order from the options below"
+    },
+    "orderNote": {
+      "header": "Order Note",
+      "label": "order Note",
+      "placeholder": "Add any notes related to the order",
+      "description": "Include any additional information or special instructions for the order"
+    },
+    "shippingInfo": {
+      "header": "shipping information",
+      "city": {
+        "label": "City",
+        "placeholder": "Enter the city name",
+        "description": "Please provide the city where the order is to be delivered"
+      },
+      "municipality": {
+        "label": "Municipality",
+        "placeholder": "Enter the municipality name",
+        "description": "Enter the specific municipality or locality information if applicable"
+      },
+      "shipping": {
+        "label": "Shipping Price",
+        "placeholder": "Enter the shipping price",
+        "description": "Please specify the shipping cost associated with the order"
+      }
+    },
+    "productSelect": {
+      "header": "select a product",
+      "selectProduct": {
+        "search": "search for a product with name",
+        "button": "select a product",
+        "productNotSelected": "please select a product"
       }
     }
   }

@@ -8,53 +8,80 @@ import {
 import { Input } from "@/components/ui/input";
 import { useTranslation } from "react-i18next";
 
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+} from "@/components/ui/tooltip"
+import { HelpCircle } from "lucide-react";
 
 function OrderInfo({ form }) {
-const {t} = useTranslation()
+    const { t } = useTranslation()
+
+    const values = [
+        {
+            fieldName: "clientName",
+            type: "text",
+            label: t('createOrder.orderInfo.clientName.label'),
+            placeholder: t('createOrder.orderInfo.clientName.placeholder'),
+            description: t('createOrder.orderInfo.clientName.description'),
+        },
+        {
+            fieldName: "clientNumber",
+            type: "tel",
+            label: t('createOrder.orderInfo.clientTel.label'),
+            placeholder: t('createOrder.orderInfo.clientTel.placeholder'),
+            description: t('createOrder.orderInfo.clientTel.description'),
+        },
+
+    ];
     return (
         <div className="mt-4 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4">
 
-            <FormField
-                control={form.control}
-                name="clientName"
-                render={({ field }) => (
-                    <FormItem >
-                        <FormLabel>
 
-                            {t('createProduct.productInfo.productNameLabel')}
-                        </FormLabel>
-                        <FormControl>
-                            <Input
-                                className="block w-full border-gray-300 rounded-md shadow-sm  sm:text-sm"
-                                placeholder={t('createProduct.productInfo.productNamePlaceholder')}
-                                {...field}
-                            />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
-                )}
-            />
-            <FormField
-                control={form.control}
-                name="clientNumber"
-                render={({ field }) => (
-                    <FormItem >
-                        <FormLabel>
+            {values.map((value) => {
+                const { fieldName, label, placeholder, type, description } = value
 
-                            {t('createProduct.productInfo.productNameLabel')}
-                        </FormLabel>
-                        <FormControl>
-                            <Input
-                                className="block w-full border-gray-300 rounded-md shadow-sm  sm:text-sm"
-                                placeholder={t('createProduct.productInfo.productNamePlaceholder')}
-                                {...field}
-                                type="tel"
-                            />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
-                )}
-            />
+                return (
+                    <FormField
+                        key={fieldName}
+                        control={form.control}
+                        name={fieldName}
+                        render={({ field }) => (
+                            <FormItem className="mt-6" >
+                                <FormLabel className="capitalize flex justify-start items-center py-1" >{label}
+                                    {/* <Button className="rounded-full h-3 w-3 p-0 ms-2" ></Button> */}
+                                    <TooltipProvider delayDuration={0}>
+                                        <Tooltip>
+                                            <TooltipTrigger asChild>
+                                                <HelpCircle size={15} className="ms-2 cursor-pointer" />
+
+                                            </TooltipTrigger>
+                                            <TooltipContent>
+                                                <p>{description}</p>
+                                            </TooltipContent>
+                                        </Tooltip>
+                                    </TooltipProvider>
+                                </FormLabel>
+
+                                <FormControl>
+                                    <Input
+                                        placeholder={placeholder}
+                                        {...field}
+                                        type={type}
+
+                                    />
+                                </FormControl>
+                                {/* You can add additional elements like FormDescription and FormMessage here */}
+                                {/* <FormDescription>{description}</FormDescription> */}
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                )
+            })}
+
         </div>
     )
 }

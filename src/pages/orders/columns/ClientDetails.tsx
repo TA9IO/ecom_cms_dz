@@ -16,7 +16,7 @@ export function ClientDetailsCell({phone, name}) {
             </div>
             <div className="flex items-center gap-2" >
                 <User size={15} />
-                {name}
+                {`${name.substring(0, 10)}...`}
             </div>
 
         </div>

@@ -6,18 +6,20 @@ import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import useDebounce from "@/hooks/useDebounce";
-import { ArrowLeft, ArrowRight, Shirt } from "lucide-react";
+import { ArrowLeft, ArrowRight, Infinity, Shirt } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 function OrderProduct({ form }) {
     const { t } = useTranslation()
+    const [productPopoverOpen, setProductPopoverOpen] = useState(false)
     const [selectedProduct, setSelectedProduct] = useState(null)
-    const [page, setPage] = useState(1)
     const [search, setSearch] = useState("")
+    const [page, setPage] = useState(1)
     const debouncedSearchValue = useDebounce(search, 700)
     const store = useAppSelector(state => state.store.selectedStore.id)
     const { isLoading, isFetching, data: products } = useGetProductsQuery(`${store}?page=${page}&search=${debouncedSearchValue}`)
+
     return (
         <>
             {
@@ -29,7 +31,7 @@ function OrderProduct({ form }) {
                     <div className="h-4 bg-gray-300 rounded-full dark:bg-gray-700 w-12"></div>
                 </div>) :
 
-                    <Popover modal={true} >
+                    <Popover modal={true} open={productPopoverOpen} onOpenChange={setProductPopoverOpen} >
                         <PopoverTrigger asChild>
                             <Button className="w-full" variant="outline">Select a product</Button>
                         </PopoverTrigger>
@@ -40,8 +42,8 @@ function OrderProduct({ form }) {
                                 className="flex items-start py-6 space-x-4  cursor-pointer "
                             >
                                 <img
-                                    src={selectedProduct.imageUrl}
-                                    alt="Moss green canvas compact backpack with double top zipper, zipper front pouch, and matching carry handle and backpack straps."
+                                    src={selectedProduct.imageUrl ? selectedProduct.imageUrl : null}
+                                    alt="product"
                                     className="flex-none w-20 h-20 rounded-md object-center object-cover"
                                 />
                                 <div className="flex-auto space-y-1">
@@ -49,23 +51,30 @@ function OrderProduct({ form }) {
                                         ? `${selectedProduct.name.substring(0, 20)}...`
                                         : selectedProduct.name}</h3>
                                     <p className="text-gray-500">{selectedProduct.stock}</p>
-                                    <p className="text-gray-500">5L</p>
                                 </div>
                                 <p className="flex-none text-base font-medium">{selectedProduct.price} DA</p>
                             </div>
                             :
-                            <div className="cursor-pointer capitalize border-2 border-dotted h-24 rounded-md mt-6 flex justify-center items-center">
-                                please select a product <Shirt className="ms-2" />
+                            <div
+                                onClick={() => setProductPopoverOpen(true)}
+                                className={`  cursor-pointer capitalize border-2 border-dotted h-24 rounded-md mt-6 flex justify-center items-center ${form.getFieldState('product').invalid ? "border-red-500 text-red-500" : null}`}>
+                                {t('createOrder.productSelect.selectProduct.productNotSelected')} <Shirt className="ms-2" />
 
                             </div>
 
                         }
 
                         <PopoverContent className="w-96 pe-0">
-                            <Input className="capitalize w-[22rem]" placeholder={"enter"} value={search} onChange={(e) => {
-                                setPage(1)
-                                setSearch(e.target.value)
-                            }} />
+                            <Input
+                                className="w-[22rem]"
+                                placeholder={`${t('createOrder.productSelect.selectProduct.search')}...`}
+                                value={search}
+                                onChange={(e) => {
+                                    // if (products.pageCount !== 0) {
+                                    setPage(1)
+                                    setSearch(e.target.value)
+                                    // }
+                                }} />
 
                             {isFetching ?
                                 <div className="flex flex-row justify-center items-center gap-4 h-72  pe-4">
@@ -76,9 +85,10 @@ function OrderProduct({ form }) {
                                 : (<ScrollArea className="h-72  pe-4">
                                     {products.data.map((product) => {
 
-                                        const { imageUrl, name, stock, price, id } = product
+                                        const { imageUrl, name, stock, infiniteStorage, price, id } = product
                                         return (
                                             <div
+                                                onClickCapture={() => setProductPopoverOpen(false)}
                                                 key={id}
                                                 onClick={
                                                     () => {
@@ -91,14 +101,13 @@ function OrderProduct({ form }) {
                                                 <img
                                                     src={imageUrl}
                                                     alt="Moss green canvas compact backpack with double top zipper, zipper front pouch, and matching carry handle and backpack straps."
-                                                    className="flex-none w-20 h-20 rounded-md object-center object-cover"
+                                                    className="flex-none w-14 h-14 rounded-md object-center object-cover"
                                                 />
                                                 <div className="flex-auto space-y-1">
                                                     <h3>{name.length > 15
                                                         ? `${name.substring(0, 20)}...`
                                                         : name}</h3>
-                                                    <p className="text-gray-500">{stock}</p>
-                                                    <p className="text-gray-500">5L</p>
+                                                    <p className="flex items-center text-gray-500">stock: {infiniteStorage ? <Infinity size={20} className="ms-2 relative top-[2px]" /> : stock}</p>
                                                 </div>
                                                 <p className="flex-none text-base font-medium">{price} DA</p>
                                             </div>

@@ -14,14 +14,16 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { statuses } from "@/pages/orders/colums";
+import { useTranslation } from "react-i18next";
 function OrderStatusSelect({ form }) {
+const {t} = useTranslation()
     return (
         <FormField
             control={form.control}
             name="status"
             render={({ field }) => (
                 <FormItem>
-                    <FormLabel>order status</FormLabel>
+                    <FormLabel>{t('createOrder.orderStatus.label')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                             <SelectTrigger>
@@ -43,7 +45,7 @@ function OrderStatusSelect({ form }) {
                         </SelectContent>
                     </Select>
                     <FormDescription>
-                        Choose the status of your order
+                    {t('createOrder.orderStatus.description')}
                     </FormDescription>
                     <FormMessage />
                 </FormItem>

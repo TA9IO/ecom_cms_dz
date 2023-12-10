@@ -137,7 +137,7 @@ export const columns: ColumnDef<Order>[] = [
         accessorKey: "productPrice",
         header: () => <TotalPriceHeader />,
         cell: ({ row }) => {
-            const productPrice = row.original.productPrice
+            const productPrice = row.original.product.price
             const shippingPrice = row.original.shippingPrice
             return (
                 <TotalPriceCell productPrice={productPrice} shippingPrice={shippingPrice} />

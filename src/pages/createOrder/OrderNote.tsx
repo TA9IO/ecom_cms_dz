@@ -19,18 +19,18 @@ function OrderNote({ form }) {
                 <FormItem className="mt-8" >
                     <FormLabel>
 
-                        {t('createProduct.productInfo.productDescriptionLabel')}
+                    {t('createOrder.orderNote.label')}
 
                     </FormLabel>
                     <FormControl>
                         <Textarea
                             className="block w-full border-gray-300 rounded-md shadow-sm  sm:text-sm"
-                            placeholder={t('createProduct.productInfo.productDescriptionPlaceholder')}
+                            placeholder={t('createOrder.orderNote.placeholder')}
                             {...field}
                         />
                     </FormControl>
                     <FormMessage />
-                    <FormDescription>{t('createProduct.productInfo.productDescriptionDescription')}</FormDescription>
+                    <FormDescription>{t('createOrder.orderNote.description')}</FormDescription>
                 </FormItem>
             )}
         />
