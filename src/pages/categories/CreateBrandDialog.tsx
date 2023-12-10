@@ -1,0 +1,124 @@
+import { useCreateBrandMutation } from "@/app/features/brands/brandsApiSlice"
+import { useAppSelector } from "@/app/hooks"
+import { Button } from "@/components/ui/button"
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog"
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Loader2, PlusCircleIcon } from "lucide-react"
+import { useState } from "react"
+import { useForm } from "react-hook-form"
+import { useTranslation } from "react-i18next"
+import { z } from "zod"
+
+export function CreateBrandDialog() {
+  const [modalOpen, setModalOpen] = useState(false)
+  const [createBrand, { isLoading }] = useCreateBrandMutation()
+  const store = useAppSelector(state => state.store.selectedStore.id)
+  
+
+  const { t } = useTranslation()
+  const formSchema = z.object({
+    name: z.string().min(3).max(20),
+  });
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: "",
+    },
+  });
+
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+
+    console.log(values, store)
+
+    try {
+      const Brand = await createBrand({...values, store}).unwrap()
+      setModalOpen(false)
+      console.log(Brand)
+    } catch (error) {
+
+      console.log(error)
+
+      // toast({
+      //   variant: "destructive",
+      //   duration: 2000,
+      //   title: `${t("login.failedLoginToast.title")} 🔒🚫`, // Translate the title
+      //   description: t("login.failedLoginToast.description"), // Translate the description
+      //   // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
+      // });
+    }
+
+  }
+  return (
+    <Dialog open={Number(modalOpen) + Number(isLoading) == 2 || isLoading || modalOpen} onOpenChange={setModalOpen}>
+      <DialogTrigger asChild>
+        <Button className="mb-4" variant="outline">{t("brands.createBrand.title")} <PlusCircleIcon size={25} className="ps-2" /></Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle>{t("brands.createBrand.title")}</DialogTitle>
+          <DialogDescription>
+            {t("brands.createBrand.description")}
+          </DialogDescription>
+        </DialogHeader>
+        <div className="grid gap-4 py-4">
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="w-full">
+              <FormField
+                control={form.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>
+
+                      {t("brands.row.actions.edit.name")}
+                    </FormLabel>
+                    <FormControl>
+                      <Input placeholder={t("brands.createBrand.name")} {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <DialogFooter className="mt-6">
+
+                <Button
+
+                  type="submit"
+                  disabled={isLoading}
+                >
+                  {
+                    isLoading ? (
+                      <>
+                        <Loader2 className="me-2 h-4 w-4 animate-spin" />
+                        {t("brands.createBrand.createButton")}
+                      </>
+                    )
+                      : t("brands.createBrand.createButton")
+
+                  }
+                </Button>
+              </DialogFooter>
+            </form>
+          </Form>
+        </div>
+      </DialogContent>
+    </Dialog>
+  )
+
+}
+
+
+
+
+

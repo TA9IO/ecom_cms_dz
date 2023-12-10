@@ -9,6 +9,7 @@ import { authIsReady } from "./app/features/auth/authSlice.ts";
 import i18n from "./i18n.ts";
 const Home = lazy(() => import('./routes/Home.tsx'));
 const Login = lazy(() => import('./routes/Login.tsx'));
+const Brands = lazy(() => import('./routes/Brands.tsx'));
 const Orders = lazy(() => import('./routes/Orders.tsx'));
 const Products = lazy(() => import("./routes/Products.tsx"));
 const Register = lazy(() => import('./routes/Register.tsx'));
@@ -91,6 +92,14 @@ export default function App() {
                 element: (
                   <Suspense fallback={<Loader />}>
                     <Categories />
+                  </Suspense>
+                ),
+              },
+              {
+                path: 'brands',
+                element: (
+                  <Suspense fallback={<Loader />}>
+                    <Brands />
                   </Suspense>
                 ),
               },

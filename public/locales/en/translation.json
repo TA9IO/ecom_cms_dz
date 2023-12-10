@@ -121,6 +121,53 @@
       "previous": "Previous"
     }
   },
+  "brands": {
+    "createBrand": {
+        "title": "Create Brand",
+        "description": "Enter the details for the new brand below.",
+        "name": "Name",
+        "createButton": "Create Brand",
+        "cancelButton": "Cancel",
+        "modalTriggerButton": "Create"
+    },
+    "header": {
+        "name": "name",
+        "date": "Date",
+        "products": "products",
+        "delete": "Delete",
+        "edit": "Edit"
+    },
+    "row": {
+        "viewProducts": "View Products",
+        "id": {
+          "copyIDToast": "Brand ID copied ! Ready to use 📋✨"
+        },
+        "actions": {
+            "delete": {
+                "title": "Confirm Deletion",
+                "description": "Are you sure you want to delete this brand? This action cannot be undone.",
+                "cancel": "Cancel",
+                "confirm": "Confirm",
+                "deleteBrandSuccess": "The brand {{id}} has been successfully deleted ",
+                "deleteBrandError": "Failed to delete the brand. Please try again later or contact support for assistance."
+            },
+            "edit": {
+                "title": "Edit Brand",
+                "description": "Modify the details of this brand as needed. Click save when you're done.",
+                "name": "Brand Name",
+                "save": "Save Changes",
+                "editBrandSuccess": "The brand has been successfully edited",
+                "editBrandError": "An error occurred while editing the brand. Please try again later or contact support for assistance.",
+                "updateBrandSameName": "The brand name remains the same. No changes were made"
+            }
+        }
+    },
+    "pagination": {
+        "next": "Next",
+        "previous": "Previous"
+    }
+},
+
   "products": {
     "createButton": "Create a Product",
     "header": {
@@ -356,4 +403,7 @@
       }
     }
   }
+  
+  
+  
 }

@@ -38,7 +38,7 @@ const baseQuery = fetchBaseQuery({
 
 export const apiSlice = createApi({
     baseQuery: baseQuery,
-    tagTypes: ["store", "categories", "products", "orders"],
+    tagTypes: ["store", "categories", "products", "orders", "brands"],
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     endpoints: _builder => ({})
 })

@@ -28,7 +28,7 @@ function CreateOrder() {
     municipality: z.string().min(3),
     wilaya: z.string().min(3),
     note: z.string().optional(),
-    shippingPrice: z.number(),
+    shippingPrice: z.coerce.number().min(0),
     freeShipping: z.boolean(),
     product: z.string().uuid(),
 
