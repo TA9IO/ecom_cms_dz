@@ -11,6 +11,7 @@ const Home = lazy(() => import('./routes/Home.tsx'));
 const Login = lazy(() => import('./routes/Login.tsx'));
 const Brands = lazy(() => import('./routes/Brands.tsx'));
 const Orders = lazy(() => import('./routes/Orders.tsx'));
+const Inventory = lazy(() => import('./routes/Inventory.tsx'));
 const Products = lazy(() => import("./routes/Products.tsx"));
 const Register = lazy(() => import('./routes/Register.tsx'));
 const Dashboard = lazy(() => import('./routes/Dashboard.tsx'));
@@ -108,6 +109,14 @@ export default function App() {
                 element: (
                   <Suspense fallback={<Loader />}>
                     <Products />
+                  </Suspense>
+                ),
+              },
+              {
+                path: 'Inventory',
+                element: (
+                  <Suspense fallback={<Loader />}>
+                    <Inventory />
                   </Suspense>
                 ),
               },
