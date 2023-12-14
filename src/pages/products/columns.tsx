@@ -13,7 +13,7 @@ import { Category } from "@/app/features/categories/categoriesSlice";
 
 
 // TODO: edit to the real product this is a copy from category
-interface Product {
+export interface Product {
     categories: Category[];
     id: string;
     name: string;

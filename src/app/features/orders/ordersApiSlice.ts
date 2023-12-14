@@ -1,4 +1,5 @@
 import { apiSlice } from "@/app/api/apiSlice";
+import { Product } from "@/pages/products/columns";
 // import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/dist/query/react";
 
 export enum OrderStatus {
@@ -22,7 +23,7 @@ export type Order = {
     clientName: string;
     wilaya: string;
     shippingPrice: number;
-    product: string;
+    product: Product;
     store: string;
     note: null | string;
     id: number;
@@ -33,8 +34,19 @@ export type Order = {
 
 export const ordersApiSlice = apiSlice.injectEndpoints({
     endpoints: builder => ({
+    
         getOrders: builder.query({
             query: (store) => `/orders/${store}`,
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            providesTags: (_) => ["orders"],
+        }),
+        getOrdersSummary: builder.query({
+            query: (store) => `/orders/summary?store=${store}`,
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            providesTags: (_) => ["orders"],
+        }),
+        getOrdersCount: builder.query({
+            query: (store) => `/orders/counts?store=${store}`,
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
             providesTags: (_) => ["orders"],
         }),
@@ -72,4 +84,6 @@ export const {
     useEditOrderMutation,
     useDeleteOrderMutation,
     useCreateOrderMutation,
+    useGetOrdersCountQuery,
+    useGetOrdersSummaryQuery,
 } = ordersApiSlice

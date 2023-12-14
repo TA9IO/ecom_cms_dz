@@ -1,72 +1,54 @@
+import { Order } from "@/app/features/orders/ordersApiSlice"
 import {
-    Avatar,
-    AvatarFallback,
-    AvatarImage,
-  } from "@/components/ui/avatar"
-  
-  export default function RecentSales() {
+  Avatar,
+  AvatarImage
+} from "@/components/ui/avatar"
+import { Separator } from "@/components/ui/separator"
+import { Phone } from "lucide-react"
+
+export default function RecentSales({ isLoading, data }) {
+
+  if (isLoading) {
     return (
-      <div className="space-y-8">
-        <div className="flex items-center">
-          <Avatar className="h-9 w-9">
-            <AvatarImage src="/avatars/01.png" alt="Avatar" />
-            <AvatarFallback>OM</AvatarFallback>
-          </Avatar>
-          <div className="ml-4 space-y-1">
-            <p className="text-sm font-medium leading-none">Olivia Martin</p>
-            <p className="text-sm text-muted-foreground">
-              olivia.martin@email.com
-            </p>
-          </div>
-          <div className="ml-auto font-medium">+$1,999.00</div>
-        </div>
-        <div className="flex items-center">
-          <Avatar className="flex h-9 w-9 items-center justify-center space-y-0 border">
-            <AvatarImage src="/avatars/02.png" alt="Avatar" />
-            <AvatarFallback>JL</AvatarFallback>
-          </Avatar>
-          <div className="ml-4 space-y-1">
-            <p className="text-sm font-medium leading-none">Jackson Lee</p>
-            <p className="text-sm text-muted-foreground">jackson.lee@email.com</p>
-          </div>
-          <div className="ml-auto font-medium">+$39.00</div>
-        </div>
-        <div className="flex items-center">
-          <Avatar className="h-9 w-9">
-            <AvatarImage src="/avatars/03.png" alt="Avatar" />
-            <AvatarFallback>IN</AvatarFallback>
-          </Avatar>
-          <div className="ml-4 space-y-1">
-            <p className="text-sm font-medium leading-none">Isabella Nguyen</p>
-            <p className="text-sm text-muted-foreground">
-              isabella.nguyen@email.com
-            </p>
-          </div>
-          <div className="ml-auto font-medium">+$299.00</div>
-        </div>
-        <div className="flex items-center">
-          <Avatar className="h-9 w-9">
-            <AvatarImage src="/avatars/04.png" alt="Avatar" />
-            <AvatarFallback>WK</AvatarFallback>
-          </Avatar>
-          <div className="ml-4 space-y-1">
-            <p className="text-sm font-medium leading-none">William Kim</p>
-            <p className="text-sm text-muted-foreground">will@email.com</p>
-          </div>
-          <div className="ml-auto font-medium">+$99.00</div>
-        </div>
-        <div className="flex items-center">
-          <Avatar className="h-9 w-9">
-            <AvatarImage src="/avatars/05.png" alt="Avatar" />
-            <AvatarFallback>SD</AvatarFallback>
-          </Avatar>
-          <div className="ml-4 space-y-1">
-            <p className="text-sm font-medium leading-none">Sofia Davis</p>
-            <p className="text-sm text-muted-foreground">sofia.davis@email.com</p>
-          </div>
-          <div className="ml-auto font-medium">+$39.00</div>
-        </div>
+      <div className="animate-pulse flex flex-col items-center gap-4 w-full text-center">
+        <div className="h-12 bg-slate-300 dark:bg-slate-800 w-full rounded-md"></div>
+        <div className="h-12 bg-slate-300 dark:bg-slate-800 w-full rounded-md"></div>
+        <div className="h-12 bg-slate-300 dark:bg-slate-800 w-full rounded-md"></div>
+        <div className="h-12 bg-slate-300 dark:bg-slate-800 w-full rounded-md"></div>
+        <div className="h-12 bg-slate-300 dark:bg-slate-800 w-full rounded-md"></div>
       </div>
     )
   }
-  
+  return (
+    <div className="space-y-4">
+
+      {
+        data.data.map((order: Order, i) => {
+          const { clientName, clientNumber, product } = order
+          const { imageUrl, price } = product
+          return (
+          <>
+            <div className="flex items-center cursor-pointer">
+              <Avatar className="h-9 w-9">
+                <AvatarImage src={imageUrl} alt="Avatar" />
+              </Avatar>
+              <div className="ml-4 space-y-1">
+                <p className="text-sm font-medium leading-none">{clientName}</p>
+                <p className="flex gap-1 items-center text-sm text-muted-foreground">
+                  <Phone size={15} />
+                  <div>
+                    {clientNumber}
+                  </div>
+
+                </p>
+              </div>
+              <div className="ml-auto font-medium">{price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} DZD</div>
+            </div>
+          {i !== data.data.length - 1 ? <Separator/> : null }
+          </>
+          )
+        })
+      }
+    </div>
+  )
+}
