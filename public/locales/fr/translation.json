@@ -120,6 +120,53 @@
       "previous": "Précédent"
     }
   },
+  "brands": {
+    "createBrand": {
+      "title": "Créer une marque",
+      "description": "Saisissez les détails de la nouvelle marque ci-dessous.",
+      "name": "Nom",
+      "createButton": "Créer une marque",
+      "cancelButton": "Annuler",
+      "modalTriggerButton": "Créer"
+    },
+    "header": {
+      "name": "nom",
+      "date": "Date",
+      "products": "produits",
+      "delete": "Supprimer",
+      "edit": "Éditer"
+    },
+    "row": {
+      "viewProducts": "Voir les produits",
+      "id": {
+        "copyIDToast": "ID de la marque copié ! Prêt à utiliser 📋✨"
+      },
+      "actions": {
+        "delete": {
+          "title": "Confirmer la suppression",
+          "description": "Êtes-vous sûr de vouloir supprimer cette marque ? Cette action ne peut pas être annulée.",
+          "cancel": "Annuler",
+          "confirm": "Confirmer",
+          "deleteBrandSuccess": "La marque {{id}} a été supprimée avec succès",
+          "deleteBrandError": "Échec de la suppression de la marque. Veuillez réessayer ultérieurement ou contacter le support pour assistance."
+        },
+        "edit": {
+          "title": "Éditer la marque",
+          "description": "Modifiez les détails de cette marque selon vos besoins. Cliquez sur Enregistrer lorsque vous avez terminé.",
+          "name": "Nom de la marque",
+          "save": "Enregistrer les modifications",
+          "editBrandSuccess": "La marque a été modifiée avec succès",
+          "editBrandError": "Une erreur s'est produite lors de la modification de la marque. Veuillez réessayer ultérieurement ou contacter le support pour assistance.",
+          "updateBrandSameName": "Le nom de la marque reste le même. Aucun changement n'a été apporté"
+        }
+      }
+    },
+    "pagination": {
+      "next": "Suivant",
+      "previous": "Précédent"
+    }
+  },
+
   "products": {
     "createButton": "Créer un produit",
     "header": {
@@ -185,13 +232,12 @@
     },
     "formImage": {
       "logoPlaceholder": "Télécharger une image du produit"
-
     },
     "productInfo": {
       "productNameLabel": "Nom du produit",
       "productNamePlaceholder": "Entrez le nom du produit",
       "productNameDescription": "Fournissez un nom unique pour le produit qui l'identifie clairement.",
-  
+
       "productDescriptionLabel": "Description du produit",
       "productDescriptionPlaceholder": "Entrez une brève description",
       "productDescriptionDescription": "Rédigez une description concise du produit, mettant en avant ses principales caractéristiques et détails."
@@ -228,7 +274,7 @@
       "checkboxLabel": "Stock infini",
       "checkboxDescription1": "Activer un stock illimité pour ce produit",
       "checkboxDescription2": "Cochez pour activer un stock illimité pour ce produit. Si activé, le champ 'Stock' sera ignoré.",
-  
+
       "inputLabel": "Stock",
       "inputPlaceholder": "Entrez la quantité en stock",
       "inputDescription": "Spécifiez la quantité disponible de ce produit en stock. Si 'Stock infini' est activé, vous pouvez laisser ce champ vide."
@@ -252,5 +298,4 @@
     },
     "submitButton": "Créer un produit"
   }
-  
 }
