@@ -7,20 +7,6 @@ function StatsCard() {
 
     const { isLoading, data } = useGetOrdersSummaryQuery(store)
 
-    const statusTranslations = {
-        ORDER_PLACED: 'ORDER_PLACED',
-        DELIVERED: "DELIVERED",
-        RETURNED: "RETURNED"
-    };
-
-    const statusIcons = {
-        ORDER_PLACED: <Package2 />,
-        DELIVERED: <CheckCircle />,
-        RETURNED: <Undo2Icon />,
-        // Add more icons as needed
-    };
-    const customOrder = ['ORDER_PLACED', 'DELIVERED', 'RETURNED'];
-
 
     if (isLoading) {
         return (
@@ -35,25 +21,48 @@ function StatsCard() {
         )
     }
     // Sort the data array based on the custom order
-    
-    const sortedData = [...data].sort(
-        (a, b) => customOrder.indexOf(a.status) - customOrder.indexOf(b.status)
-      );
 
+    const mapData = [
+        {
+            status: "ORDER_PLACED",
+            icon: <Package2 />,
+            get count() {
+                const count = data.find((item) => item.status === this.status)?.count
+                return count ? count : 0
+            }
+        },
+        {
+            status: "DELIVERED",
+            icon: <CheckCircle />,
+            get count() {
+                const count = data.find((item) => item.status === this.status)?.count
+                return count ? count : 0
+            }
+        },
+        {
+            status: "RETURNED",
+            icon: <Undo2Icon />,
+            get count() {
+                const count = data.find((item) => item.status === this.status)?.count
+                return count ? count : 0
+            }
+        },
+    ]
     return (
         <div className="mb-6">
             <h3 className="text-lg leading-6 font-medium">Last 30 days</h3>
             <dl className="py-2 mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
                 {
-                    sortedData.map((item) => {
+                    mapData.map((item) => {
+                        const { count, icon, status } = item
                         return (
-                            <div className="cursor-pointer px-4 py-5 shadow-[0_3px_10px_rgb(0,0,0,0.2)] dark:border-gray-400 dark:border rounded-lg overflow-hidden sm:p-6">
+                            <div key={status} className="cursor-pointer px-4 py-5 shadow-[0_3px_10px_rgb(0,0,0,0.2)] dark:border-gray-400 dark:border rounded-lg overflow-hidden sm:p-6">
                                 <dt className="text-lg font-medium truncate ">
-                                    {statusTranslations[item.status]}
+                                    {status}
                                 </dt>
                                 <dd className="flex items-center gap-2 mt-1 text-3xl font-semibold">
-                                    {`${item.status == 'ORDER_PLACED' ? '+' : ''}${item.count}`}
-                                    {statusIcons[item.status]}
+                                    {`${item.status == 'ORDER_PLACED' ? '+ ' : ''}${count}`}
+                                    {icon}
                                 </dd>
                             </div>
                         )
