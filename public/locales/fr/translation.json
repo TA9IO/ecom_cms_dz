@@ -297,5 +297,71 @@
       }
     },
     "submitButton": "Créer un produit"
+  },
+
+  "createOrder": {
+    "orderInfo": {
+      "header": "Informations sur le client",
+      "clientName": {
+        "label": "Nom du client",
+        "placeholder": "Entrez le nom du client",
+        "description": "Indiquez le nom du client."
+      },
+      "clientTel": {
+        "label": "Téléphone du client",
+        "placeholder": "0550000333",
+        "description": "Veuillez saisir le numéro de téléphone du client pour le traitement de la commande."
+      }
+    },
+    "orderStatus": {
+      "header": "Statut de la commande",
+      "label": "Statut de la commande",
+      "description": "Sélectionnez le statut de la commande parmi les options ci-dessous."
+    },
+    "orderNote": {
+      "header": "Note de commande",
+      "label": "Note de commande",
+      "placeholder": "Ajoutez des notes liées à la commande",
+      "description": "Incluez des informations supplémentaires ou des instructions spéciales pour la commande."
+    },
+    "shippingInfo": {
+      "header": "Informations d'expédition",
+      "city": {
+        "label": "Ville",
+        "placeholder": "Entrez le nom de la ville",
+        "description": "Veuillez indiquer la ville où la commande doit être livrée."
+      },
+      "municipality": {
+        "label": "Municipalité",
+        "placeholder": "Entrez le nom de la municipalité",
+        "description": "Saisissez des informations spécifiques sur la municipalité ou la localité, le cas échéant."
+      },
+      "shipping": {
+        "label": "Frais d'expédition",
+        "placeholder": "Entrez le coût d'expédition",
+        "description": "Veuillez spécifier les frais d'expédition associés à la commande."
+      }
+    },
+    "productSelect": {
+      "header": "Sélectionnez un produit",
+      "selectProduct": {
+        "search": "Recherchez un produit par nom",
+        "button": "Sélectionnez un produit",
+        "productNotSelected": "Veuillez sélectionner un produit"
+      }
+    },
+    "submitButton": {
+      "button": "Créer le produit",
+      "toast": {
+        "success": {
+          "title": "Création réussie",
+          "description": "Le produit a été créé avec succès !"
+        },
+        "error": {
+          "title": "Quelque chose s'est mal passé 🚫",
+          "description": "Veuillez réessayer ultérieurement. Pour obtenir de l'aide, contactez notre équipe de support."
+        }
+      }
+    }
   }
 }

@@ -120,7 +120,6 @@
       "previous": "السابق"
     }
   },
-
   "brands": {
     "createBrand": {
       "title": "إنشاء علامة تجارية",
@@ -298,5 +297,71 @@
       }
     },
     "submitButton": "إنشاء منتج"
+  },
+
+  "createOrder": {
+    "orderInfo": {
+      "header": "معلومات العميل",
+      "clientName": {
+        "label": "اسم العميل",
+        "placeholder": "أدخل اسم العميل",
+        "description": "يرجى تقديم اسم العميل."
+      },
+      "clientTel": {
+        "label": "هاتف العميل",
+        "placeholder": "0550000333",
+        "description": "الرجاء إدخال رقم هاتف العميل لمعالجة الطلب."
+      }
+    },
+    "orderStatus": {
+      "header": "حالة الطلب",
+      "label": "حالة الطلب",
+      "description": "حدد حالة الطلب من الخيارات أدناه."
+    },
+    "orderNote": {
+      "header": "ملاحظة الطلب",
+      "label": "ملاحظة الطلب",
+      "placeholder": "أضف أي ملاحظات تتعلق بالطلب",
+      "description": "تضمين أي معلومات إضافية أو تعليمات خاصة للطلب."
+    },
+    "shippingInfo": {
+      "header": "معلومات الشحن",
+      "city": {
+        "label": "المدينة",
+        "placeholder": "أدخل اسم المدينة",
+        "description": "يرجى توفير اسم المدينة التي سيتم تسليم الطلب إليها."
+      },
+      "municipality": {
+        "label": "البلدية",
+        "placeholder": "أدخل اسم البلدية",
+        "description": "أدخل معلومات محددة حول البلدية أو المنطقة إذا كان ذلك مناسبًا."
+      },
+      "shipping": {
+        "label": "تكلفة الشحن",
+        "placeholder": "أدخل تكلفة الشحن",
+        "description": "يرجى تحديد تكلفة الشحن المرتبطة بالطلب."
+      }
+    },
+    "productSelect": {
+      "header": "حدد منتجًا",
+      "selectProduct": {
+        "search": "البحث عن منتج بالاسم",
+        "button": "حدد منتجًا",
+        "productNotSelected": "الرجاء تحديد منتج"
+      }
+    },
+    "submitButton": {
+      "button": "إنشاء المنتج",
+      "toast": {
+        "success": {
+          "title": "تم الإنشاء بنجاح",
+          "description": "تم إنشاء المنتج بنجاح!"
+        },
+        "error": {
+          "title": "حدث خطأ ما 🚫", 
+          "description": "حاول مرة أخرى في وقت لاحق. للمساعدة، اتصل بفريق الدعم"
+        }
+      }
+    }
   }
 }

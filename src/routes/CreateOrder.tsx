@@ -72,8 +72,8 @@ function CreateOrder() {
       toast({
         variant: "default",
         duration: 2000,
-        title: `success created 👌`, // Translate the title
-        description: "the product has succufully cretaed bruuh!", // Translate the description
+        title: `${t('createOrder.submitButton.toast.success.title')} 👌`, // Translate the title
+        description: t('createOrder.submitButton.toast.success.description'), // Translate the description
         // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
       });
 
@@ -86,8 +86,9 @@ function CreateOrder() {
       toast({
         variant: "destructive",
         duration: 2000,
-        title: `something went wrong 🚫`, // Translate the title
-        description: "try again later nigga", // Translate the description
+        title: `${t('createOrder.submitButton.toast.error.title')} 🚫`, // Translate the title
+        description: t('createOrder.submitButton.toast.error.description'), // Translate the description
+
         // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
       });
 
@@ -103,9 +104,9 @@ function CreateOrder() {
           <form onSubmit={form.handleSubmit(onSubmit)} className="lg:grid lg:grid-cols-5 lg:gap-x-12 xl:gap-x-16">
 
             <div className="lg:col-span-3" >
-              <button onClick={() => toast({
+              {/* <button onClick={() => toast({
                 title: JSON.stringify(formSchema.parse(form))
-              })} >yooooo</button>
+              })} >yooooo</button> */}
               <SectionHeader classes="text-2xl mb-4">{t('createOrder.orderInfo.header')}</SectionHeader>
               <OrderInfo form={form} />
 
@@ -138,10 +139,10 @@ function CreateOrder() {
               {
                 isLoading
                   ?
-                  <><Loader2 className="me-2 h-4 w-4 animate-spin" />Create Order👌</>
+                  <><Loader2 className="me-2 h-4 w-4 animate-spin" />{t('createOrder.submitButton.button')} 👌</>
                   :
                   <>
-                    create Order 👌
+                  {t('createOrder.submitButton.button')} 👌
                   </>
               }
             </Button>
