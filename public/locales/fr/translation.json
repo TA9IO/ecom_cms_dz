@@ -299,6 +299,53 @@
     "submitButton": "Créer un produit"
   },
 
+  "orders": {
+    "header": {
+      "product": "produit",
+      "clientDetails": "Détails du client",
+      "status": "statut",
+      "wilaya": "wilaya",
+      "totalPrice": "Prix total",
+      "date": "Date"
+    },
+    "row": {
+      "id": {
+        "copyIDToast": "ID de commande copié ! Prêt à être utilisé 📋✨"
+      },
+      "product": {
+        "name": "nom",
+        "price": "prix"
+      },
+      "clientDetails": {},
+      "status": {
+        "search": "Changer le statut",
+        "enum": {
+          "ORDER_PLACED": "Commande passée",
+          "CONFIRMED": "Confirmée",
+          "CANCELED": "Annulée",
+          "SHIPPED": "Expédiée",
+          "PENDING": "En attente",
+          "RETURNED": "Retournée",
+          "DELIVERED": "Livré",
+          "SUSPECTED_SPAM": "Spam"
+        }
+      },
+      "actions": {
+        "label": "actions",
+        "edit": "Modifier",
+        "delete": {
+          "button": "Supprimer",
+          "title": "Êtes-vous vraiment sûr(e) ?",
+          "content": "Êtes-vous sûr(e) de vouloir supprimer cette commande ? Cela la retirera également des commandes associées. Ce préréglage ne sera plus accessible par vous ou d'autres personnes avec lesquelles vous l'avez partagé.",
+          "cancel": "Annuler",
+          "confirm": "Confirmer",
+          "deleteOrderSuccess": "La commande '{{id}}' a été supprimée avec succès",
+          "deleteOrderError": "Échec de la suppression de la commande. Veuillez réessayer ultérieurement ou contacter le support pour assistance. {{error}}"
+        }
+      }
+    }
+  },
+
   "createOrder": {
     "orderInfo": {
       "header": "Informations sur le client",
