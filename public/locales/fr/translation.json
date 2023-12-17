@@ -74,6 +74,17 @@
       "submitButtonLabel": "Créer un Magasin 🚀"
     }
   },
+
+  "analytics": {
+    "states": {
+      "header": "Les 30 derniers jours"
+    },
+    "chart": {
+      "title": "Aperçu",
+      "description": "Aperçu des commandes retournées et livrées pour chaque mois"
+    },
+    "recentSales": {}
+  },
   "selectStore": {
     "search": "recherche"
   },
@@ -318,17 +329,7 @@
       },
       "clientDetails": {},
       "status": {
-        "search": "Changer le statut",
-        "enum": {
-          "ORDER_PLACED": "Commande passée",
-          "CONFIRMED": "Confirmée",
-          "CANCELED": "Annulée",
-          "SHIPPED": "Expédiée",
-          "PENDING": "En attente",
-          "RETURNED": "Retournée",
-          "DELIVERED": "Livré",
-          "SUSPECTED_SPAM": "Spam"
-        }
+        "search": "Changer le statut"
       },
       "actions": {
         "label": "actions",
@@ -343,6 +344,16 @@
           "deleteOrderError": "Échec de la suppression de la commande. Veuillez réessayer ultérieurement ou contacter le support pour assistance. {{error}}"
         }
       }
+    },
+    "enum": {
+      "ORDER_PLACED": "nouvelle commande",
+      "CONFIRMED": "Confirmée",
+      "CANCELED": "Annulée",
+      "SHIPPED": "Expédiée",
+      "PENDING": "En attente",
+      "RETURNED": "Retournée",
+      "DELIVERED": "Livré",
+      "SUSPECTED_SPAM": "Suspecté de spam"
     }
   },
 

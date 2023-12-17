@@ -78,6 +78,16 @@
   "selectStore": {
     "search": "search"
   },
+  "analytics": {
+    "states": {
+      "header": "last 30 days"
+    },
+    "chart": {
+      "title": "Overview",
+      "description": "Overview of returned and delivered orders for each month"
+    },
+    "recentSales": {}
+  },
   "categories": {
     "createCategory": {
       "title": "Create Category",
@@ -322,17 +332,7 @@
       },
       "clientDetails": {},
       "status": {
-        "search": "Change Status",
-        "enum": {
-          "ORDER_PLACED": "Order Placed",
-          "CONFIRMED": "Confirmed",
-          "CANCELED": "Canceled",
-          "SHIPPED": "Shipped",
-          "PENDING": "Pending",
-          "RETURNED": "Returned",
-          "DELIVERED": "Delivered",
-          "SUSPECTED_SPAM": "Spam"
-        }
+        "search": "Change Status"
       },
 
       "actions": {
@@ -348,6 +348,16 @@
           "deleteOrderError": "Failed to delete the Order. Please try again later or contact support for assistance. {{error}}"
         }
       }
+    },
+    "enum": {
+      "ORDER_PLACED": "new order",
+      "CONFIRMED": "Confirmed",
+      "CANCELED": "Canceled",
+      "SHIPPED": "Shipped",
+      "PENDING": "Pending",
+      "RETURNED": "Returned",
+      "DELIVERED": "Delivered",
+      "SUSPECTED_SPAM": "Spam"
     }
   },
 
@@ -411,7 +421,7 @@
         },
         "error": {
           "title": "Something went wrong 🚫",
-          "description": "Please try again later. If you need assistance, contact our support team." 
+          "description": "Please try again later. If you need assistance, contact our support team."
         }
       }
     }

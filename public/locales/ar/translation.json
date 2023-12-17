@@ -77,6 +77,16 @@
   "selectStore": {
     "search": "بحث"
   },
+  "analytics": {
+    "states": {
+      "header": "أخر 30 يومًـا"
+    },
+    "chart": {
+      "title": "نظرة عامة",
+      "description": "نظرة عامة على الطلبات المرجعة والمسلمة لكل شهر"
+  },
+    "recentSales": {}
+  },
   "categories": {
     "createCategory": {
       "title": "إنشاء فئة",
@@ -318,17 +328,7 @@
       },
       "clientDetails": {},
       "status": {
-        "search": "تغيير الحالة",
-        "enum": {
-          "ORDER_PLACED": "تم الطلب",
-          "CONFIRMED": "تم التأكيد",
-          "CANCELED": "تم الإلغاء",
-          "SHIPPED": "تم الشحن",
-          "PENDING": "قيد الانتظار",
-          "RETURNED": "تم الإرجاع",
-          "DELIVERED": "تم التوصيل",
-          "SUSPECTED_SPAM": "رسائل غير مرغوبة"
-        }
+        "search": "تغيير الحالة"
       },
       "actions": {
         "label": "الإجراءات",
@@ -343,6 +343,16 @@
           "deleteOrderError": "فشل في حذف الطلب. يرجى المحاولة مرة أخرى لاحقًا أو الاتصال بالدعم للمساعدة. {{error}}"
         }
       }
+    },
+    "enum": {
+      "ORDER_PLACED": "طلب جديد",
+      "CONFIRMED": "تم التأكيد",
+      "CANCELED": "تم الإلغاء",
+      "SHIPPED": "تم الشحن",
+      "PENDING": "قيد الانتظار",
+      "RETURNED": "تم الإرجاع",
+      "DELIVERED": "تم التوصيل",
+      "SUSPECTED_SPAM": "مشتبه به كسبام"
     }
   },
 
