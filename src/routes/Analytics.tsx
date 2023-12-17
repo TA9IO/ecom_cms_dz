@@ -10,10 +10,14 @@ import {
 } from "@/components/ui/card"
 import { useAppSelector } from "@/app/hooks";
 import { useGetOrdersCountQuery, useGetOrdersQuery } from "@/app/features/orders/ordersApiSlice";
+import { useTranslation } from "react-i18next";
+import { ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
 
 
 function Analytics() {
 
+    const { t } = useTranslation()
     const store = useAppSelector(state => state.store.selectedStore.id)
 
     const { isLoading: ordersLoading, data: orders, } = useGetOrdersQuery(`${store}?page=${1}&status=ORDER_PLACED`)
@@ -24,9 +28,9 @@ function Analytics() {
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
                 <Card className="col-span-4">
                     <CardHeader>
-                        <CardTitle>Overview</CardTitle>
+                        <CardTitle>{t('analytics.chart.title')}</CardTitle>
                         <CardDescription>
-                            You made 265 sales this month.
+                            {t('analytics.chart.description')}
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="pl-2">
@@ -35,7 +39,12 @@ function Analytics() {
                 </Card>
                 <Card className="lg:col-span-3 col-span-4 ">
                     <CardHeader>
-                        <CardTitle>Recent Sales</CardTitle>
+                        <CardTitle >
+                        <Link to={'orders'} className="flex items-center gap-2 hover:underline">
+                            {t('analytics.recentSales.title')}
+                            <ExternalLink />
+                        </Link>
+                        </CardTitle>
 
                     </CardHeader>
                     <CardContent>

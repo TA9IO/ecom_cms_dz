@@ -91,7 +91,7 @@ export default function Overview({ isLoading, data }) {
           fontSize={12}
           tickLine={false}
           axisLine={false}
-          tickFormatter={(value) => `${value} sell`}
+          tickFormatter={(value) => `${value} 🛒`}
         />
         <Bar dataKey="delivered" fill="#22c55e" radius={[9, 9, 0, 0]} />
         <Bar dataKey="returned" fill="#e11d48" radius={[9, 9, 0, 0]} />

@@ -84,8 +84,10 @@
     "chart": {
       "title": "نظرة عامة",
       "description": "نظرة عامة على الطلبات المرجعة والمسلمة لكل شهر"
-  },
-    "recentSales": {}
+    },
+    "recentSales": {
+      "title": "أخر المبيعات"
+    }
   },
   "categories": {
     "createCategory": {

@@ -83,7 +83,10 @@
       "title": "Aperçu",
       "description": "Aperçu des commandes retournées et livrées pour chaque mois"
     },
-    "recentSales": {}
+    "recentSales": {
+      "title": "Ventes récentes"
+  }
+  
   },
   "selectStore": {
     "search": "recherche"

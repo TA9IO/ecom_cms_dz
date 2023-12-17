@@ -2,7 +2,6 @@ import { OrderStatus, useGetOrdersSummaryQuery } from "@/app/features/orders/ord
 import { useAppSelector } from "@/app/hooks"
 import { CheckCircle, Package2, Undo2Icon } from "lucide-react"
 import { useTranslation } from "react-i18next"
-import { statuses } from "../orders/colums"
 
 function StatsCard() {
 
@@ -28,7 +27,7 @@ function StatsCard() {
     const mapData = [
         {
             status: OrderStatus.ORDER_PLACED,
-            label: t('analytics.states.ORDER_PLACED'),
+            label: t('orders.enum.ORDER_PLACED'),
             icon: <Package2 />,
             get count() {
                 const count = data.find((item) => item.status === this.status)?.count
@@ -37,7 +36,8 @@ function StatsCard() {
         },
         {
             status: OrderStatus.DELIVERED,
-            label: t('analytics.states.DELIVERED'),
+            label: t('orders.enum.DELIVERED'),
+
             icon: <CheckCircle />,
             get count() {
                 const count = data.find((item) => item.status === this.status)?.count
@@ -46,7 +46,8 @@ function StatsCard() {
         },
         {
             status: OrderStatus.RETURNED,
-            label: t('analytics.states.RETURNED'),
+            label: t('orders.enum.RETURNED'),
+
             icon: <Undo2Icon />,
             get count() {
                 const count = data.find((item) => item.status === this.status)?.count
@@ -56,15 +57,15 @@ function StatsCard() {
     ]
     return (
         <div className="mb-6">
-            <h3 className="text-lg leading-6 font-medium">Last 30 days</h3>
+            <h3 className="text-lg leading-6 font-medium">{t('analytics.states.header')}</h3>
             <dl className="py-2 mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
                 {
                     mapData.map((item) => {
-                        const { count, icon, status } = item
+                        const { count, icon, status,label } = item
                         return (
                             <div key={status} className="cursor-pointer px-4 py-5 shadow-[0_3px_10px_rgb(0,0,0,0.2)] dark:border-gray-400 dark:border rounded-lg overflow-hidden sm:p-6">
-                                <dt className="text-lg font-medium truncate ">
-                                    {status}
+                                <dt className="text-lg font-medium truncate uppercase">
+                                    {label}
                                 </dt>
                                 <dd className="flex items-center gap-2 mt-1 text-3xl font-semibold">
                                     {`${item.status == 'ORDER_PLACED' ? '+ ' : ''}${count}`}

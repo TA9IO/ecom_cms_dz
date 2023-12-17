@@ -86,7 +86,10 @@
       "title": "Overview",
       "description": "Overview of returned and delivered orders for each month"
     },
-    "recentSales": {}
+    "recentSales": {
+      "title": "Recent Sales"
+
+    }
   },
   "categories": {
     "createCategory": {
