@@ -64,7 +64,7 @@ function ActionsRow({ id }) {
                 <AlertDialogContent>
                     <AlertDialogHeader>
                         <AlertDialogTitle>{t("orders.row.actions.delete.title")}</AlertDialogTitle>
-                        <AlertDialogDescription>
+                        <AlertDialogDescription className="leading-6">
                             {t("orders.row.actions.delete.content")}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
