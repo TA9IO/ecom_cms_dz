@@ -1,10 +1,13 @@
-import { useGetOrdersSummaryQuery } from "@/app/features/orders/ordersApiSlice"
+import { OrderStatus, useGetOrdersSummaryQuery } from "@/app/features/orders/ordersApiSlice"
 import { useAppSelector } from "@/app/hooks"
 import { CheckCircle, Package2, Undo2Icon } from "lucide-react"
+import { useTranslation } from "react-i18next"
+import { statuses } from "../orders/colums"
 
 function StatsCard() {
-    const store = useAppSelector(state => state.store.selectedStore.id)
 
+    const { t } = useTranslation()
+    const store = useAppSelector(state => state.store.selectedStore.id)
     const { isLoading, data } = useGetOrdersSummaryQuery(store)
 
 
@@ -24,7 +27,8 @@ function StatsCard() {
 
     const mapData = [
         {
-            status: "ORDER_PLACED",
+            status: OrderStatus.ORDER_PLACED,
+            label: t('analytics.states.ORDER_PLACED'),
             icon: <Package2 />,
             get count() {
                 const count = data.find((item) => item.status === this.status)?.count
@@ -32,7 +36,8 @@ function StatsCard() {
             }
         },
         {
-            status: "DELIVERED",
+            status: OrderStatus.DELIVERED,
+            label: t('analytics.states.DELIVERED'),
             icon: <CheckCircle />,
             get count() {
                 const count = data.find((item) => item.status === this.status)?.count
@@ -40,7 +45,8 @@ function StatsCard() {
             }
         },
         {
-            status: "RETURNED",
+            status: OrderStatus.RETURNED,
+            label: t('analytics.states.RETURNED'),
             icon: <Undo2Icon />,
             get count() {
                 const count = data.find((item) => item.status === this.status)?.count

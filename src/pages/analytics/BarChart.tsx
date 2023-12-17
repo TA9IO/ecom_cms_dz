@@ -70,7 +70,7 @@ export default function Overview({ isLoading, data }) {
   console.log(data)
   return (
     <ResponsiveContainer width="100%" height={350}>
-      <BarChart data={data}>
+      <BarChart style={{direction: 'ltr'}} data={data}>
         <CartesianGrid strokeDasharray="4 4" opacity={`${theme === "light" ? "0.5" : "0.2"}`} />
 
         <XAxis

@@ -32,7 +32,7 @@ export default function RecentSales({ isLoading, data }) {
               <Avatar className="h-9 w-9">
                 <AvatarImage src={imageUrl} alt="Avatar" />
               </Avatar>
-              <div className="ml-4 space-y-1">
+              <div className="ms-4 space-y-1">
                 <p className="text-sm font-medium leading-none">{clientName}</p>
                 <p className="flex gap-1 items-center text-sm text-muted-foreground">
                   <Phone size={15} />
@@ -42,7 +42,7 @@ export default function RecentSales({ isLoading, data }) {
 
                 </p>
               </div>
-              <div className="ml-auto font-medium">{price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} DZD</div>
+              <div className="ms-auto font-medium">{price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} DZD</div>
             </div>
           {i !== data.data.length - 1 ? <Separator/> : null }
           </>
