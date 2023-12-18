@@ -36,7 +36,7 @@ function CreateStore() {
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
-            name: `random store ${Math.floor(Math.random() * 5)}`, // Default store name
+            name: `random store ${Math.floor(Math.random() * 1000)}`, // Default store name
             description: 'random store Description', // Default store description
             logo: new File([], ""), // Default store logo
         },
