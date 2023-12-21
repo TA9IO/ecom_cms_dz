@@ -118,7 +118,7 @@ function CreateProduct() {
     return (
 
         <div className="">
-            <h1 className="flex justify-center text-4xl uppercase"> Create Product </h1>
+            <h1 className="flex justify-center text-4xl uppercase">{t('createProduct.pageTitle')} 🛒</h1>
             <div className="max-w-2xl mx-auto pt-16 pb-12 lg:max-w-7xl ">
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="lg:grid lg:grid-cols-5 lg:gap-x-12 xl:gap-x-16">
@@ -136,7 +136,7 @@ function CreateProduct() {
 
                             <FormPrice form={form} />
                             <Separator className="my-8" />
-                            <SectionHeader classes="text-2xl mb-4">{t('createProduct.formSections.categoties')}</SectionHeader>
+                            <SectionHeader classes="text-2xl mb-4">{t('createProduct.formSections.categories')}</SectionHeader>
 
                             <FormCategories form={form} />
 

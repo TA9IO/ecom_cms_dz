@@ -56,6 +56,17 @@
       "actionText": "OK"
     }
   },
+  "navigation": {
+    "analytics": "Analytique",
+    "home": "Accueil",
+    "categories": "Catégories",
+    "products": "Produits",
+    "inventory": "Inventaire",
+    "createProduct": "Créer un produit",
+    "brands": "Marques",
+    "orders": "Commandes",
+    "create order": "Créer une commande"
+  },
   "createStore": {
     "welcomeTitle": "Bienvenue dans Votre Magasin",
     "welcomeDescription": "Commencez votre parcours en ligne en configurant votre magasin en toute simplicité. Remplissez les détails ci-dessous pour commencer",
@@ -85,8 +96,7 @@
     },
     "recentSales": {
       "title": "Ventes récentes"
-  }
-  
+    }
   },
   "selectStore": {
     "search": "recherche"

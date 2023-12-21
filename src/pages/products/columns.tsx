@@ -66,7 +66,7 @@ export const columns: ColumnDef<Product>[] = [
                     onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
                 >
                     <PriceHeader />
-                    <ArrowUpDown className="ml-2 h-4 w-4" />
+                    <ArrowUpDown className="ms-2 h-4 w-4" />
                 </Button>
             )
         },
@@ -79,15 +79,15 @@ export const columns: ColumnDef<Product>[] = [
             </div>
         }
     },
-    {
-        accessorKey: "orders",
-        header: () => (
-            <OrdersHeader />
-        ),
-        cell: ({ row }) => (
-            <div className="capitalize">{row.getValue("stock")}</div>
-        ),
-    },
+    // {
+    //     accessorKey: "orders",
+    //     header: () => (
+    //         <OrdersHeader />
+    //     ),
+    //     cell: ({ row }) => (
+    //         <div className="capitalize">{row.getValue("stock")}</div>
+    //     ),
+    // },
     {
         accessorKey: "stock",
         header: () => (
@@ -132,7 +132,7 @@ export const columns: ColumnDef<Product>[] = [
         }
     },
     {
-        id: "actions",
+        id: "edit",
         header: () => (
             <EditHeader />
         ),

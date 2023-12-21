@@ -84,8 +84,8 @@ export function OrdersDataTable<TData, TValue>({
                 )}
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                        <Button variant="outline" className="ml-auto">
-                            Columns <ChevronDown className="ml-2 h-4 w-4" />
+                        <Button variant="outline" className="ms-auto">
+                            Columns <ChevronDown className="ms-2 h-4 w-4" />
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">

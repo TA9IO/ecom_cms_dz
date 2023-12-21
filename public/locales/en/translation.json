@@ -57,6 +57,17 @@
       "actionText": "OK"
     }
   },
+  "navigation": {
+    "analytics": "Analytics",
+    "home": "Home",
+    "categories": "Categories",
+    "products": "Products",
+    "inventory": "Inventory",
+    "createProduct": "Create Product",
+    "brands": "Brands",
+    "orders": "Orders",
+    "create order": "Create Order"
+  },
   "createStore": {
     "welcomeTitle": "Welcome to Your Store",
     "welcomeDescription": "Start your online journey by setting up your store with ease. Fill out the details below to get started",
@@ -88,7 +99,6 @@
     },
     "recentSales": {
       "title": "Recent Sales"
-
     }
   },
   "categories": {
@@ -243,7 +253,7 @@
       "images": "product images",
       "productInformation": "Product Information",
       "price": "Pricing Details",
-      "categoties": "Categoties",
+      "categories": "Categoties",
       "stock": "Stock details",
       "storage": "Storage details"
     },
@@ -277,11 +287,11 @@
       },
       "profit": {
         "label": "Profit",
-        "placeholder": "Automatically calculated",
+        "placeholder": "Autpomatically calculated",
         "description": "The calculated profit based on the price and purchase price."
       }
     },
-    "categoties": {
+    "categories": {
       "trigger": "Select Product categories",
       "description": "Select categories for your product",
       "search": "search categoties",

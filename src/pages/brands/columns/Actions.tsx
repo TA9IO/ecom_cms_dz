@@ -162,7 +162,7 @@ export function DeleteActionsCell({ id }) {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{t("brands.row.actions.delete.title")}</AlertDialogTitle>
-          <AlertDialogDescription>
+          <AlertDialogDescription className="leading-6">
             {t("brands.row.actions.delete.description")}
           </AlertDialogDescription>
         </AlertDialogHeader>

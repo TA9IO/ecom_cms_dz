@@ -2,49 +2,49 @@ import { AreaChartIcon, FolderPlus, Instagram, LayoutGrid, Package2, PlusSquare,
 
 export const NAVIGATION_DATA = [
     {
-        href: "analytics",
+        href: "analytics", 
         icon: AreaChartIcon,
-        title: "Analytics"
+        label: "analytics"
     },
     {
         href: "/create-store",
         icon: Store,
-        title: "Home"
+        label: "home"
     },
     {
         href: "categories",
         icon: LayoutGrid,
-        title: "Categories"
+        label: "categories"
     },
 
     {
         href: "Products",
         icon: Shirt ,
-        title: "products"
+        label: "products"
     },
     {
         href: "inventory",
         icon: Package2 ,
-        title: "Inventory"
+        label: "inventory"
     },
     {
         href: "createProduct",
         icon: FolderPlus ,
-        title: "create product"
+        label: "createProduct"
     },
     {
         href: "Brands",
         icon: Instagram ,
-        title: "Brands"
+        label: "brands"
     },
     {
         href: "orders",
         icon: ShoppingCartIcon ,
-        title: "orders"
+        label: "orders"
     },
     {
         href: "createOrder",
         icon: PlusSquare ,
-        title: "create order"
+        label: "create order"
     },
 ]

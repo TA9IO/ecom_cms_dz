@@ -81,7 +81,7 @@ function ActionsRow({ id, categories, name }) {
                                         <div className="mt-4 flex justify-start items-center gap-2 flex-wrap">
                                             {
                                                 categories.map((category) => {
-                                                    return <Button variant="default" >{category.name}</Button>
+                                                    return <Button key={category.id} variant="default" >{category.name}</Button>
                                                 })
                                             }
                                         </div>
@@ -110,7 +110,10 @@ function ActionsRow({ id, categories, name }) {
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogCancel className="rtl:me-2" >Cancel</AlertDialogCancel>
+                        <AlertDialogCancel className="rtl:me-2" >
+                        {t("categories.row.actions.delete.cancel")}
+
+                        </AlertDialogCancel>
                         <Button
                             variant="destructive"
                             disabled={isLoading}

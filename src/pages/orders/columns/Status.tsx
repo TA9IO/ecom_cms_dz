@@ -81,13 +81,13 @@ export function StatusCell({ original, statuses, id }) {
                                 >
                                     {/* {selectedStatus ? (
                             <>
-                                <selectedStatus.icon className="mr-2 h-4 w-4 shrink-0" />
+                                <selectedStatus.icon className="me-2 h-4 w-4 shrink-0" />
                                 {selectedStatus.label}
                             </>
                         ) : ( */}
                                     <span className="flex justify-start items-center ">
                                         <original.icon
-                                            className="mr-2 h-4 w-4"
+                                            className="me-2 h-4 w-4"
                                         />
                                         <span className="text-sm whitespace-nowrap" >{original.label}</span>
                                     </span>
@@ -117,7 +117,7 @@ export function StatusCell({ original, statuses, id }) {
                                                 >
                                                     <status.icon
                                                         className={cn(
-                                                            "mr-2 h-4 w-4",
+                                                            "me-2 h-4 w-4",
                                                             status.status === original?.status
                                                                 ? "opacity-100"
                                                                 : "opacity-40"

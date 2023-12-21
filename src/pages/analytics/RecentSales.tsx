@@ -23,36 +23,38 @@ export default function RecentSales({ isLoading, data }) {
     <div className="space-y-4">
 
       {
-        data.data.map((order: Order, i) => {
-          const { clientName, clientNumber, product } = order
-          const { imageUrl, price } = product
-          return (
-            <>
-              <div className="flex items-center cursor-pointer">
-                <Avatar className="h-9 w-9">
-                  <AvatarImage src={imageUrl} alt="Avatar" />
-                </Avatar>
-                <div className="ms-4 space-y-1">
-                  <p className="text-sm font-medium leading-none">{clientName}</p>
-                  <p className="flex gap-1 items-center text-sm text-muted-foreground">
-                    <Phone size={15} />
-                    <div>
-                      {clientNumber}
-                    </div>
+        data.data.length === 0 ? <div className="w-full flex justify-center items-center" >no orders :/</div> : (
+          data.data.map((order: Order, i) => {
+            const { clientName, clientNumber, product } = order
+            const { imageUrl, price } = product
+            return (
+              <>
+                <div className="flex items-center cursor-pointer">
+                  <Avatar className="h-9 w-9">
+                    <AvatarImage src={imageUrl} alt="Avatar" />
+                  </Avatar>
+                  <div className="ms-4 space-y-1">
+                    <p className="text-sm font-medium leading-none">{clientName}</p>
+                    <p className="flex gap-1 items-center text-sm text-muted-foreground">
+                      <Phone size={15} />
+                      <div>
+                        {clientNumber}
+                      </div>
 
-                  </p>
+                    </p>
+                  </div>
+                  <div className="ms-auto font-medium">
+                    {new Intl.NumberFormat('en-DZ', {
+                      style: 'currency',
+                      currency: 'DZD'
+                    }).format(price)}
+                  </div>
                 </div>
-                <div className="ms-auto font-medium">
-                  {new Intl.NumberFormat('en-DZ', {
-                    style: 'currency',
-                    currency: 'DZD'
-                  }).format(price)}
-                </div>
-              </div>
-              {i !== data.data.length - 1 ? <Separator /> : null}
-            </>
-          )
-        })
+                {i !== data.data.length - 1 ? <Separator /> : null}
+              </>
+            )
+          })
+        )
       }
     </div>
   )

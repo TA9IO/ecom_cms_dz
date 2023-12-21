@@ -56,6 +56,17 @@
       "actionText": "موافق"
     }
   },
+  "navigation": {
+    "analytics": "تحليلات",
+    "home": "الرئيسية",
+    "categories": "التصنيفات",
+    "products": "المنتجات",
+    "inventory": "المخزون",
+    "createProduct": "إنشاء منتج",
+    "brands": "العلامات التجارية",
+    "orders": "الطلبات",
+    "create order": "إنشاء طلب"
+  },
   "createStore": {
     "welcomeTitle": "مرحبًا بك في متجرك",
     "welcomeDescription": "ابدأ رحلتك عبر الإنترنت من خلال إعداد متجرك بسهولة. قم بملء التفاصيل أدناه للبدء",

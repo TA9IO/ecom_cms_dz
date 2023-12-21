@@ -20,6 +20,8 @@ import {
 } from "@/components/ui/table"
 import { useTranslation } from "react-i18next"
 import { useState } from "react"
+import { Link, useLocation } from "react-router-dom"
+import { PlusCircleIcon } from "lucide-react"
 
 
 
@@ -63,9 +65,16 @@ export function ProductsDataTable<TData, TValue>({
   const { t } = useTranslation()
 
   const { isFetching } = networkState
+  const location = useLocation()
   return (
     <div className="w-full">
-
+      <Button asChild className="mb-4" variant="outline">
+        <Link to={"/create-product"} >
+          {t("products.createButton")}
+          {/* {JSON.stringify(location.pathname.split('/').at(-1))} */}
+          <PlusCircleIcon size={25} className="ps-2" />
+        </Link>
+      </Button>
       <div className="rounded-md border">
         <Table>
           <TableHeader>

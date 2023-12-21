@@ -52,7 +52,7 @@ export function ComboboxDemo() {
           {selectedStore
             ? stores.find((s: Store) => s.id == selectedStore.id)?.name
             : "Select store..."}
-          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+          <ChevronsUpDown className="ms-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">
@@ -78,7 +78,7 @@ export function ComboboxDemo() {
               >
                 <Check
                   className={cn(
-                    "mr-2 h-4 w-4",
+                    "me-2 h-4 w-4",
                     store.id === selectedStore.id ? "opacity-100" : "opacity-0"
                   )}
                 />

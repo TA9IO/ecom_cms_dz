@@ -41,15 +41,15 @@ function FormCategories({ form, }) {
                                                     "justify-between",
                                                 )}
                                             >
-                                                {t("createProduct.categoties.trigger")}
-                                                <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                                                {t("createProduct.categories.trigger")}
+                                                <ChevronsUpDown className="ms-2 h-4 w-4 shrink-0 opacity-50" />
                                             </Button>
                                         </FormControl>
                                     </PopoverTrigger>
                                     <PopoverContent className="w-[200px] p-0">
                                         <Command>
-                                            <CommandInput className="capitalize" placeholder={t("createProduct.categoties.search")} />
-                                            <CommandEmpty>{t("createProduct.categoties.notFound")}</CommandEmpty>
+                                            <CommandInput className="capitalize" placeholder={t("createProduct.categories.search")} />
+                                            <CommandEmpty>{t("createProduct.categories.notFound")}</CommandEmpty>
                                             <CommandGroup>
                                                 {categoreis.data.map((category) => (
                                                     <CommandItem
@@ -116,7 +116,7 @@ function FormCategories({ form, }) {
                                     })}
                                 </div>
                                 <FormDescription>
-                                    {t("createProduct.categoties.description")}
+                                    {t("createProduct.categories.description")}
                                 </FormDescription>
                                 <FormMessage />
                             </FormItem>

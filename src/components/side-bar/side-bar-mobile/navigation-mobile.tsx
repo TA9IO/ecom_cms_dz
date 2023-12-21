@@ -1,7 +1,10 @@
 import { NavLink } from 'react-router-dom'
 import { NAVIGATION_DATA } from './navigation-data'
+import { useTranslation } from 'react-i18next'
 
 function NavigationMobile() {
+    const {t} = useTranslation()
+
     return (
 
         <div className="mt-5 flex-1 h-0 overflow-y-auto">
@@ -9,7 +12,7 @@ function NavigationMobile() {
 
                 {
                     NAVIGATION_DATA.map((item) => {
-                        const { href, title, icon: Icon } = item
+                        const { href, label, icon: Icon } = item
 
                         return (
                             <NavLink
@@ -18,10 +21,10 @@ function NavigationMobile() {
                             >
                                 <Icon
 
-                                    className="text-gray-500 mr-4 flex-shrink-0 h-6 w-6"
+                                    className="text-gray-500 me-4 flex-shrink-0 h-6 w-6"
                                 />
 
-                                {title}
+                                {t(`navigation.${label}`)}
                             </NavLink>
                         )
                     })
