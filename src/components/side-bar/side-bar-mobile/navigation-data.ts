@@ -2,15 +2,20 @@ import { AreaChartIcon, FolderPlus, Instagram, LayoutGrid, Package2, PlusSquare,
 
 export const NAVIGATION_DATA = [
     {
+        href: "/",
+        icon: Store,
+        label: "home"
+    },
+    {
         href: "analytics", 
         icon: AreaChartIcon,
         label: "analytics"
     },
-    {
-        href: "/create-store",
-        icon: Store,
-        label: "home"
-    },
+    // {
+    //     href: "/create-store",
+    //     icon: Store,
+    //     label: "home"
+    // },
     {
         href: "categories",
         icon: LayoutGrid,

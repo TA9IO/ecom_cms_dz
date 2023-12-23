@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 
 
 function Navigation() {
-    const {t} = useTranslation()
+    const { t } = useTranslation()
 
     return (
         <div className="flex flex-1 flex-col overflow-y-auto">
@@ -15,12 +15,15 @@ function Navigation() {
                 {
                     NAVIGATION_DATA.map((item) => {
                         const { href, label, icon: Icon } = item
-                    
+
                         return (
                             <NavLink
                                 to={href}
                                 key={label}
-                                className={`hover:bg-orange-50 dark:hover:bg-slate-900  bg-background text-foreground group flex items-center px-2 py-2 text-base font-medium rounded-md`}
+                                className={({ isActive }) =>
+                                `hover:bg-orange-50 dark:hover:bg-slate-900  bg-background text-foreground group flex items-center px-2 py-2 text-base font-medium rounded-md ${isActive ? " border-s-4 border-zinc-500 bg-orange-50 dark:bg-slate-900 " : ""} `
+                                    
+                                }
                             >
                                 <Icon className="text-gray-500 me-4 flex-shrink-0 h-6 w-6" />
                                 {t(`navigation.${label}`)}
@@ -28,6 +31,7 @@ function Navigation() {
                         )
                     })
                 }
+                
 
             </nav>
         </div>

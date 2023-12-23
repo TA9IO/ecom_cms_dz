@@ -3,7 +3,7 @@ import { NAVIGATION_DATA } from './navigation-data'
 import { useTranslation } from 'react-i18next'
 
 function NavigationMobile() {
-    const {t} = useTranslation()
+    const { t } = useTranslation()
 
     return (
 
@@ -17,7 +17,10 @@ function NavigationMobile() {
                         return (
                             <NavLink
                                 to={href}
-                                className="hover:bg-orange-50 dark:hover:bg-slate-900  bg-background text-foreground group flex items-center px-2 py-2 text-base font-medium rounded-md"
+                                className={({ isActive }) =>
+                                    `hover:bg-orange-50 dark:hover:bg-slate-900  bg-background text-foreground group flex items-center px-2 py-2 text-base font-medium rounded-md ${isActive ? "text-red-500" : ""}`
+                                }
+                            
                             >
                                 <Icon
 
