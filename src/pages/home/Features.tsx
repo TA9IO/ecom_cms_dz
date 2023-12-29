@@ -31,7 +31,10 @@ function Features() {
                         </span>{' '}
                     </h2>
                     <p className="mt-6 text-lg tracking-tight ">
-                        Let your e-commerce reach its full potential without worrying about little details.
+                        Allow your online store to flourish without without worrying about little details
+
+
+
                     </p>
                 </div>
 
@@ -47,13 +50,11 @@ function Features() {
                                     </div>
                                     <div className="mt-6">
                                         <h2 className="text-3xl font-extrabold tracking-tight ">
-                                            Stay on top of customer support
+                                            Monitor the most crucial data 📈
+
                                         </h2>
                                         <p className="mt-4 text-lg ">
-                                            Semper curabitur ullamcorper posuere nunc sed. Ornare iaculis
-                                            bibendum malesuada faucibus lacinia porttitor. Pulvinar laoreet
-                                            sagittis viverra duis. In venenatis sem arcu pretium pharetra
-                                            at. Lectus viverra dui tellus ornare pharetra.
+                                            Easily monitor and control your STORE's performance with our simple analytics tool. To make well-informed decisions, pay careful attention to monthly sales and other critical elements.
                                         </p>
                                     </div>
                                 </div>
@@ -62,8 +63,8 @@ function Features() {
                             <div className="mt-12 sm:mt-16 lg:mt-0">
                                 <div className="pl-4 -mr-48 sm:pl-6 md:-mr-16 lg:px-0 lg:m-0 lg:relative lg:h-full">
                                     <img
-                                        className="w-full rounded-xl shadow-xl ring-1 ring-black ring-opacity-5 lg:absolute lg:left-0 lg:h-full lg:w-auto lg:max-w-none"
-                                        src="https://tailwindui.com/img/component-images/inbox-app-screenshot-1.jpg"
+                                        className=" w-full rounded-xl shadow-xl ring-1 ring-black ring-opacity-5 lg:absolute lg:left-0 lg:h-full lg:w-auto lg:max-w-none"
+                                        src="https://imgdb.net/storage/uploads/704e2bbab0dbfa8fc72367db1a50c617208fa137eb656b7919a8c3c1ad91bb5e.png"
                                         alt="Inbox user interface"
                                     />
                                 </div>
@@ -78,13 +79,10 @@ function Features() {
                                     </div>
                                     <div className="mt-6">
                                         <h2 className="text-3xl font-extrabold tracking-tight ">
-                                            Better understand your customers
+                                            Orders & products management 📦
                                         </h2>
                                         <p className="mt-4 text-lg ">
-                                            Semper curabitur ullamcorper posuere nunc sed. Ornare iaculis
-                                            bibendum malesuada faucibus lacinia porttitor. Pulvinar laoreet
-                                            sagittis viverra duis. In venenatis sem arcu pretium pharetra
-                                            at. Lectus viverra dui tellus ornare pharetra.
+                                            Effortlessly take charge of your business operations with our streamlined Orders & Products Management feature. From seamless order processing to organized product cataloging, empower your e-commerce venture with efficient tools that simplify every aspect of your inventory and sales management
                                         </p>
 
                                     </div>
@@ -111,13 +109,13 @@ function Features() {
                                     </div>
                                     <div className="mt-6">
                                         <h2 className="text-3xl font-extrabold tracking-tight ">
-                                            Stay on top of customer support
+                                            blazingly fast  website ⚡
                                         </h2>
                                         <p className="mt-4 text-lg ">
-                                            Semper curabitur ullamcorper posuere nunc sed. Ornare iaculis
-                                            bibendum malesuada faucibus lacinia porttitor. Pulvinar laoreet
-                                            sagittis viverra duis. In venenatis sem arcu pretium pharetra
-                                            at. Lectus viverra dui tellus ornare pharetra.
+                                        Boost your online store really quickly ⏱️ without requiring any technical knowledge. Our platform makes sure that your online store loads quickly and smoothly, giving customers a flawless browsing experience. We've taken care of the complicated technical elements, so forget about them. Say goodbye to slow loading times and hello to an incredibly quick online store that keeps your consumers interested and satisfied.
+
+
+
                                         </p>
                                     </div>
                                 </div>

@@ -94,6 +94,12 @@ body {
   }
 }
 
+.two:hover span {
+  width: 50%;
+}
+
+
+
 @layer base {
   * {
     @apply border-border;

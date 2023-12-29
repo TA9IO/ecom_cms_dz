@@ -1,32 +1,32 @@
 import { Button } from '@/components/ui/button'
+import { Link } from 'react-router-dom'
 
 function Hero() {
     return (
-        <header className="pb-16 pt-20 text-center mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 lg:pt-16">
+        <header className="h-screen  pb-16 pt-28 text-center mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 lg:pt-16">
 
             <h1 className="mx-auto max-w-4xl font-display text-5xl font-medium tracking-tight sm:text-7xl">
-                Accounting{' '}
+                E-commerce{' '}
                 <span className="relative whitespace-nowrap font-bold bg-gradient-to-r from-fuchsia-700 via-blue-500 to-green-400 text-transparent bg-clip-text animate-gradient">
 
                     made simple
                 </span>{' '}
-                for small businesses.
+                for small businesses
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg tracking-tight ">
-                Most bookkeeping software is accurate, but hard to use. We make the
-                opposite trade-off, and hope you don’t get audited.
+                Easy E-commerce: We put simplicity above complexity so you don't have to worry about your platform and instead focus on making sales
+
             </p>
             <div className="mt-10 flex justify-center gap-x-6">
-                <Button>Get 6 months free</Button>
+                <Button>start for FREE 🚀</Button>
                 <Button
                     variant="outline"
+                    asChild
                 >
-                    {/* <Youtube
-            className=" me-2  flex-none fill-red-600 "
-            
-          /> */}
-                    <span className="me-2" >🔴</span>
-                    <span className="me-3">Watch video</span>
+                    <Link to='https://www.youtube.com/watch?v=dQw4w9WgXcQ' target='_blank'>
+                        <span className="me-2" >🔴</span>
+                        <span className="me-3">Watch video</span>
+                    </Link>
                 </Button>
             </div>
 

@@ -1,26 +1,49 @@
-import { useTranslation } from "react-i18next"
 
+import LanguageToggle from "@/components/language-toggle"
+import { ModeToggle } from "@/components/mode-toggle"
 import CTA from "@/pages/home/CTA"
 import Features from "@/pages/home/Features"
+import Footer from "@/pages/home/Footer"
 import Hero from "@/pages/home/Hero"
 import Navbar from "@/pages/home/Navbar"
-import Footer from "@/pages/home/Footer"
 
 
 
 function Home() {
-  const { t } = useTranslation()
 
 
   return (
 
-    <>
+    <div className="relative overflow-hidden" >
+      <svg
+        viewBox="0 0 1024 1024"
+        className="absolute left-1/2 top-[50vh] -z-10 h-[64rem] w-[64rem] -translate-x-1/2 [mask-image:radial-gradient(closest-side,white,transparent)]"
+        aria-hidden="true"
+      >
+        <circle
+          cx={512}
+          cy={512}
+          r={512}
+          fill="url(#827591b1-ce8c-4110-b064-7cb85a0b1217)"
+          fillOpacity="0.5"
+        />
+        <defs>
+          <radialGradient id="827591b1-ce8c-4110-b064-7cb85a0b1217">
+            <stop stopColor="#7775D6" />
+            <stop offset={1} stopColor="#E935C1" />
+          </radialGradient>
+        </defs>
+      </svg>
+      <div className="fixed bottom-0 left-0 z-50" >
+        <ModeToggle />
+        <LanguageToggle className={""} />
+      </div>
       <Navbar />
       <Hero />
       <Features />
-      <CTA/>
-      <Footer/>
-    </>
+      <CTA />
+      <Footer />
+    </div>
   )
 }
 

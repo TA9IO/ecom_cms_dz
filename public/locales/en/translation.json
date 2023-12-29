@@ -7,6 +7,17 @@
     "dark": "dark",
     "system": "system"
   },
+
+  "home": {
+    "nav": {
+      "home": "home",
+      "features": "features",
+      "try": "try it now",
+      "contact": "contact",
+      "button": "get started"
+    }
+  },
+
   "profile": {
     "profile": "profile",
     "updates": "updates",
