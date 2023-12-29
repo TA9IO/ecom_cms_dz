@@ -90,7 +90,7 @@ function SelectStore() {
                       role="listbox"
                     >
 
-                      {stores.map((store: Store) => {
+                      {stores?.map((store: Store) => {
                         const { name, description, id } = store;
                         return (
                           /* Active: "bg-gray-100 text-gray-900" */
