@@ -15,6 +15,54 @@
       "try": "try it now",
       "contact": "contact",
       "button": "get started"
+    },
+    "hero": {
+      "slogan": {
+        "p1": "Your Store, ",
+        "p2": "Your Success",
+        "p3": "Elevate Your E-commerce "
+      },
+      "description": "Easy E-commerce: We put simplicity above complexity so you don't have to worry about your platform and instead focus on making sales",
+      "buttons": {
+        "action": "start for FREE",
+        "video": "watch video"
+      }
+    },
+    "features": {
+      "slogan": {
+        "p1": "All You Need for Successful",
+        "p2": "E-commerce"
+      },
+      "description": "Allow your online store to flourish without without worrying about little details",
+      "feature": {
+        "analytics": {
+          "header": "Monitor the most crucial data",
+          "description": "Easily monitor and control your STORE's performance with our simple analytics tool. To make well-informed decisions, pay careful attention to monthly sales and other critical elements."
+        },
+        "orders": {
+          "header": "Orders & products management",
+          "description": "Effortlessly take charge of your business operations with our streamlined Orders & Products Management feature. From seamless order processing to organized product cataloging, empower your e-commerce venture with efficient tools that simplify every aspect of your inventory and sales management."
+        },
+        "speed": {
+          "header": "blazingly fast website",
+          "description": "Boost your online store really quickly ⏱️ without requiring any technical knowledge. Our platform makes sure that your online store loads quickly and smoothly, giving customers a flawless browsing experience. We've taken care of the complicated technical elements, so forget about them. Say goodbye to slow loading times and hello to an incredibly quick online store that keeps your consumers interested and satisfied."
+        }
+      }
+    },
+    "CTA": {
+      "header": "Ready to take the next step ?",
+      "description": "Made to Sell: Start your free STORE right now, we have all the tools you need.",
+      "actions": {
+        "start": "get started",
+        "learn": "learn more"
+      }
+    },
+    "footer": {
+      "about": "about us",
+      "contact" :"contact us",
+      "privacy": "privacy policy",
+      "terms": "terms of service",
+      "rights": "All rights reserved"
     }
   },
 

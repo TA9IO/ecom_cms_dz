@@ -71,7 +71,7 @@ function Login() {
             const userData = await login({ ...values }).unwrap()
             console.log(userData)
             dispatch(setCredentials(userData))
-            navigate('/select-store', {replace: true, state: {justAuthenticated: true} });
+            navigate('/select-store', { replace: true, state: { justAuthenticated: true } });
         } catch (error) {
             console.log(error)
 
@@ -89,11 +89,12 @@ function Login() {
     return (
         <>
             <div className="fixed" >
-            <NavLink to='/'>home</NavLink>
-            
+                <NavLink to='/'>home</NavLink>
+
                 <LanguageToggle className={''} />
 
             </div>
+            <div className="max-w-[1600px] w-full z-0 rounded-full h-[366px] bg-gradient-to-b from-transparent from-0% via-90% to-100% via-indigo-700 to-transparent absolute bg-opacity-30 left-1/2 -translate-x-1/2 top-[-300px] blur-[100px]"></div>
             <div className="min-h-full flex flex-col justify-center py-12 sm:px-6 lg:px-8">
                 <div className="sm:mx-auto sm:w-full sm:max-w-md">
                     <img

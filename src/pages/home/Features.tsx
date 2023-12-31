@@ -1,9 +1,13 @@
+import { useTranslation } from "react-i18next"
 
 function Features() {
+
+    const { t } = useTranslation()
+
     return (
         <section
             id="features"
-            aria-label="Features for running your books"
+            aria-label="All You Need for Successful E-commerce"
             className="relative overflow-hidden  pb-28 pt-20 sm:py-32"
         >
             {/* <img
@@ -16,7 +20,7 @@ function Features() {
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
                 <div className="max-w-2xl md:mx-auto md:text-center xl:max-w-none">
                     <h2 className="font-display text-3xl tracking-tight  sm:text-4xl md:text-5xl">
-                        All You Need for Successful {' '}
+                        {t('home.features.slogan.p1')} {' '}
                         <span className="relative whitespace-nowrap text-yellow-400">
                             <svg
                                 aria-hidden="true"
@@ -27,11 +31,11 @@ function Features() {
                                 <path d="M203.371.916c-26.013-2.078-76.686 1.963-124.73 9.946L67.3 12.749C35.421 18.062 18.2 21.766 6.004 25.934 1.244 27.561.828 27.778.874 28.61c.07 1.214.828 1.121 9.595-1.176 9.072-2.377 17.15-3.92 39.246-7.496C123.565 7.986 157.869 4.492 195.942 5.046c7.461.108 19.25 1.696 19.17 2.582-.107 1.183-7.874 4.31-25.75 10.366-21.992 7.45-35.43 12.534-36.701 13.884-2.173 2.308-.202 4.407 4.442 4.734 2.654.187 3.263.157 15.593-.78 35.401-2.686 57.944-3.488 88.365-3.143 46.327.526 75.721 2.23 130.788 7.584 19.787 1.924 20.814 1.98 24.557 1.332l.066-.011c1.201-.203 1.53-1.825.399-2.335-2.911-1.31-4.893-1.604-22.048-3.261-57.509-5.556-87.871-7.36-132.059-7.842-23.239-.254-33.617-.116-50.627.674-11.629.54-42.371 2.494-46.696 2.967-2.359.259 8.133-3.625 26.504-9.81 23.239-7.825 27.934-10.149 28.304-14.005.417-4.348-3.529-6-16.878-7.066Z" />
                             </svg>
                             <span className="relative whitespace-nowrap font-bold bg-gradient-to-r from-teal-500 via-yellow-400 to-orange-600 text-transparent bg-clip-text animate-gradient">
-                                E-commerce</span>
+                                {t('home.features.slogan.p2')}</span>
                         </span>{' '}
                     </h2>
                     <p className="mt-6 text-lg tracking-tight ">
-                        Allow your online store to flourish without without worrying about little details
+                        {t('home.features.description')}
 
 
 
@@ -50,20 +54,20 @@ function Features() {
                                     </div>
                                     <div className="mt-6">
                                         <h2 className="text-3xl font-extrabold tracking-tight ">
-                                            Monitor the most crucial data 📈
+                                            {t('home.features.feature.analytics.header')} 📈
 
                                         </h2>
                                         <p className="mt-4 text-lg ">
-                                            Easily monitor and control your STORE's performance with our simple analytics tool. To make well-informed decisions, pay careful attention to monthly sales and other critical elements.
+                                        {t('home.features.feature.analytics.description')}
                                         </p>
                                     </div>
                                 </div>
 
                             </div>
                             <div className="mt-12 sm:mt-16 lg:mt-0">
-                                <div className="pl-4 -mr-48 sm:pl-6 md:-mr-16 lg:px-0 lg:m-0 lg:relative lg:h-full">
+                                <div className="ps-4 -me-48 sm:ps-6 md:-me-16 lg:px-0 lg:m-0 lg:relative lg:h-full">
                                     <img
-                                        className=" w-full rounded-xl shadow-xl ring-1 ring-black ring-opacity-5 lg:absolute lg:left-0 lg:h-full lg:w-auto lg:max-w-none"
+                                        className=" w-full rounded-xl shadow-xl ring-1 ring-black ring-opacity-5 lg:absolute lg:left-0 rtl:lg:right-0 lg:h-full lg:w-auto lg:max-w-none"
                                         src="https://imgdb.net/storage/uploads/704e2bbab0dbfa8fc72367db1a50c617208fa137eb656b7919a8c3c1ad91bb5e.png"
                                         alt="Inbox user interface"
                                     />
@@ -73,25 +77,25 @@ function Features() {
                     </div>
                     <div className="mt-24">
                         <div className="lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:grid-flow-col-dense lg:gap-24">
-                            <div className="px-4 max-w-xl mx-auto sm:px-6 lg:py-32 lg:max-w-none lg:mx-0 lg:px-0 lg:col-start-2">
+                            <div className="px-4 max-w-xl mx-auto sm:px-6 lg:py-32 lg:max-w-none lg:mx-0 lg:px-0">
                                 <div>
                                     <div>
                                     </div>
                                     <div className="mt-6">
                                         <h2 className="text-3xl font-extrabold tracking-tight ">
-                                            Orders & products management 📦
+                                            {t('home.features.feature.orders.header')} 📦
                                         </h2>
                                         <p className="mt-4 text-lg ">
-                                            Effortlessly take charge of your business operations with our streamlined Orders & Products Management feature. From seamless order processing to organized product cataloging, empower your e-commerce venture with efficient tools that simplify every aspect of your inventory and sales management
+                                            {t('home.features.feature.orders.description')}
                                         </p>
 
                                     </div>
                                 </div>
                             </div>
                             <div className="mt-12 sm:mt-16 lg:mt-0 lg:col-start-1">
-                                <div className="pr-4 -ml-48 sm:pr-6 md:-ml-16 lg:px-0 lg:m-0 lg:relative lg:h-full">
+                                <div className="pe-4 -ms-48 sm:pe-6 md:-ms-16 lg:px-0 lg:m-0 lg:relative lg:h-full">
                                     <img
-                                        className="w-full rounded-xl shadow-xl ring-1 ring-black ring-opacity-5 lg:absolute lg:right-0 lg:h-full lg:w-auto lg:max-w-none"
+                                        className="w-full rounded-xl shadow-xl ring-1 ring-black ring-opacity-5 lg:absolute ltr:lg:right-0 rtl:lg:left-0 lg:h-full lg:w-auto lg:max-w-none"
                                         src="https://tailwindui.com/img/component-images/inbox-app-screenshot-2.jpg"
                                         alt="Customer profile user interface"
                                     />
@@ -109,10 +113,10 @@ function Features() {
                                     </div>
                                     <div className="mt-6">
                                         <h2 className="text-3xl font-extrabold tracking-tight ">
-                                            blazingly fast  website ⚡
+                                            {t('home.features.feature.speed.header')} ⚡
                                         </h2>
                                         <p className="mt-4 text-lg ">
-                                        Boost your online store really quickly ⏱️ without requiring any technical knowledge. Our platform makes sure that your online store loads quickly and smoothly, giving customers a flawless browsing experience. We've taken care of the complicated technical elements, so forget about them. Say goodbye to slow loading times and hello to an incredibly quick online store that keeps your consumers interested and satisfied.
+                                            {t('home.features.feature.speed.description')}
 
 
 
@@ -122,9 +126,9 @@ function Features() {
 
                             </div>
                             <div className="mt-12 sm:mt-16 lg:mt-0">
-                                <div className="pl-4 -mr-48 sm:pl-6 md:-mr-16 lg:px-0 lg:m-0 lg:relative lg:h-full">
+                                <div className="ps-4 -me-48 sm:ps-6 md:-me-16 lg:px-0 lg:m-0 lg:relative lg:h-full">
                                     <img
-                                        className="w-full rounded-xl shadow-xl ring-1 ring-black ring-opacity-5 lg:absolute lg:left-0 lg:h-full lg:w-auto lg:max-w-none"
+                                        className="w-full rounded-xl shadow-xl ring-1 ring-black ring-opacity-5 lg:absolute lg:left-0 rtl:lg:right-0 lg:h-full lg:w-auto lg:max-w-none"
                                         src="https://tailwindui.com/img/component-images/inbox-app-screenshot-1.jpg"
                                         alt="Inbox user interface"
                                     />

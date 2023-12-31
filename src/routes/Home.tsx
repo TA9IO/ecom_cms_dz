@@ -1,6 +1,7 @@
 
 import LanguageToggle from "@/components/language-toggle"
 import { ModeToggle } from "@/components/mode-toggle"
+import { useTheme } from "@/components/theme-provider"
 import CTA from "@/pages/home/CTA"
 import Features from "@/pages/home/Features"
 import Footer from "@/pages/home/Footer"
@@ -11,10 +12,14 @@ import Navbar from "@/pages/home/Navbar"
 
 function Home() {
 
-
+  const { theme } = useTheme()
   return (
 
     <div className="relative overflow-hidden" >
+      {
+        theme === "dark" && <div className="-z-50 max-w-[1600px] w-full rounded-full h-[366px] bg-gradient-to-b from-transparent from-0% via-90% to-100% via-indigo-700 to-transparent absolute bg-opacity-30 left-1/2 -translate-x-1/2 top-[-300px] blur-[100px]"></div>
+      }
+
       <svg
         viewBox="0 0 1024 1024"
         className="absolute left-1/2 top-[50vh] -z-10 h-[64rem] w-[64rem] -translate-x-1/2 [mask-image:radial-gradient(closest-side,white,transparent)]"
