@@ -7,6 +7,63 @@
     "dark": "sombre",
     "system": "système"
   },
+  "home": {
+    "nav": {
+      "home": "accueil",
+      "features": "fonctionnalités",
+      "try": "essayez maintenant",
+      "contact": "contact",
+      "button": "commencer"
+    },
+    "hero": {
+      "slogan": {
+        "p1": "Votre magasin, ",
+        "p2": "Votre succès",
+        "p3": "Élevez votre E-commerce"
+      },
+      "description": "E-commerce facile : nous privilégions la simplicité à la complexité pour que vous n'ayez pas à vous soucier de votre plateforme et puissiez vous concentrer sur les ventes",
+      "buttons": {
+        "action": "commencer gratuitement",
+        "video": "regarder la vidéo"
+      }
+    },
+    "features": {
+      "slogan": {
+        "p1": "Tout ce dont vous avez besoin pour un",
+        "p2": "E-commerce réussi"
+      },
+      "description": "Permettez à votre boutique en ligne de prospérer sans vous soucier des détails",
+      "feature": {
+        "analytics": {
+          "header": "Surveillez les données les plus cruciales",
+          "description": "Contrôlez facilement et maîtrisez les performances de votre MAGASIN avec notre outil d'analyse simple. Pour prendre des décisions éclairées, soyez attentif aux ventes mensuelles et à d'autres éléments essentiels."
+        },
+        "orders": {
+          "header": "Gestion des commandes et des produits",
+          "description": "Prenez facilement en charge les opérations de votre entreprise avec notre fonctionnalité rationalisée de gestion des commandes et des produits. Du traitement des commandes sans faille à la catégorisation organisée des produits, donnez de l'efficacité à votre entreprise de commerce électronique avec des outils efficaces qui simplifient chaque aspect de la gestion de votre inventaire et de vos ventes."
+        },
+        "speed": {
+          "header": "Site web ultra-rapide",
+          "description": "Boostez votre boutique en ligne très rapidement ⏱️ sans nécessiter de connaissances techniques. Notre plateforme veille à ce que votre boutique en ligne se charge rapidement et en douceur, offrant aux clients une expérience de navigation impeccable. Nous avons pris soin des éléments techniques compliqués, alors oubliez-les. Dites adieu aux temps de chargement lents et bonjour à une boutique en ligne incroyablement rapide qui maintient l'intérêt et la satisfaction de vos consommateurs."
+        }
+      }
+    },
+    "CTA": {
+      "header": "Prêt à passer à l'étape suivante ?",
+      "description": "Créé pour vendre : commencez votre MAGASIN gratuit dès maintenant, nous avons tous les outils dont vous avez besoin.",
+      "actions": {
+        "start": "commencer",
+        "learn": "en savoir plus"
+      }
+    },
+    "footer": {
+      "about": "à propos de nous",
+      "contact": "contactez-nous",
+      "privacy": "politique de confidentialité",
+      "terms": "conditions d'utilisation",
+      "rights": "Tous droits réservés"
+    }
+  },
   
   "profile": {
     "profile": "profil",
