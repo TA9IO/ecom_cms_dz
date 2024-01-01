@@ -73,10 +73,16 @@
     "logout": "Logout"
   },
   "login": {
-    "title": "Sign in to your account",
+    "loginHeader": "Sign in to your account",
     "login": "Login",
     "loginLoading": "Please wait",
-
+    
+    "registerHeader": "Sell with Us Today!",
+    "register": "register",
+    "registerLoading": "Please wait",
+    
+    "already":"already have an account !",
+    
     "forgotPassword": "Forgot your password?",
     "formField": {
       "email": {

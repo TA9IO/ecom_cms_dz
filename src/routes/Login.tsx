@@ -19,6 +19,7 @@ import { useLoginMutation } from "@/app/features/auth/authApiSlice";
 import { setCredentials } from "@/app/features/auth/authSlice";
 import { useDispatch } from "react-redux";
 
+import { ModeToggle } from "@/components/mode-toggle";
 import { useToast } from "@/components/ui/use-toast";
 import { Loader2 } from "lucide-react";
 
@@ -85,25 +86,29 @@ function Login() {
 
         }
     }
-
+    
     return (
         <>
             <div className="fixed" >
                 <NavLink to='/'>home</NavLink>
-
+                <ModeToggle/>
                 <LanguageToggle className={''} />
 
             </div>
-            <div className="max-w-[1600px] w-full z-0 rounded-full h-[366px] bg-gradient-to-b from-transparent from-0% via-90% to-100% via-indigo-700 to-transparent absolute bg-opacity-30 left-1/2 -translate-x-1/2 top-[-300px] blur-[100px]"></div>
+            
+            <div className={` -z-50 max-w-[1600px] w-full rounded-full h-[366px] bg-gradient-to-b from-transparent from-0% via-90% to-100% via-transparent dark:via-indigo-700 to-transparent absolute bg-opacity-30 left-1/2 -translate-x-1/2 top-[-300px] blur-[100px]`}>
+            </div>
             <div className="min-h-full flex flex-col justify-center py-12 sm:px-6 lg:px-8">
                 <div className="sm:mx-auto sm:w-full sm:max-w-md">
+                <Link to="/" >
                     <img
-                        className="mx-auto h-12 w-auto"
-                        src="https://pngimg.com/d/pinterest_PNG26.png"
+                        className="mx-auto h-12 w-auto  "
+                        src='https://www.freepnglogos.com/uploads/comcast-png-logo/red-xfinity-png-logo-9.png'
                         alt="Logo"
-                    />
+                        />
+                        </Link>
                     <h2 className="mt-6 text-center text-3xl font-extrabold">
-                        {t("login.title")}
+                        {t("login.loginHeader")}
                     </h2>
 
                 </div>
@@ -138,7 +143,7 @@ function Login() {
 
                                 <div className="text-sm opacity-90 dirr">
                                     <Link
-                                        to="/auth/forgetpassword"
+                                        to="/auth/register"
                                         className="font-medium hover:"
                                     >
 

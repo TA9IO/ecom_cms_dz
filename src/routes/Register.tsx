@@ -94,7 +94,7 @@ function Register() {
           duration: 2000,
           title: `${t("login.existingEmailToast.title")}`, // Translate the title
           description: t("login.existingEmailToast.description"), // Translate the description
-          action:<ToastAction altText="Try again">{t("login.existingEmailToast.actionText")}</ToastAction>
+          action: <ToastAction altText="Try again">{t("login.existingEmailToast.actionText")}</ToastAction>
 
           , // Translate the action text
         });
@@ -116,19 +116,24 @@ function Register() {
   }
   return (
     <>
+    <div className={` -z-50 max-w-[1600px] w-full rounded-full h-[366px] bg-gradient-to-b from-transparent from-0% via-90% to-100% via-transparent dark:via-indigo-700 to-transparent absolute bg-opacity-30 left-1/2 -translate-x-1/2 top-[-300px] blur-[100px]`}>
+            </div>
       <div className="fixed" >
         <LanguageToggle className={''} />
 
       </div>
       <div className="min-h-full flex flex-col justify-center py-12 sm:px-6 lg:px-8">
         <div className="sm:mx-auto sm:w-full sm:max-w-md">
-          <img
-            className="mx-auto h-12 w-auto"
-            src="https://pngimg.com/d/pinterest_PNG26.png"
-            alt="Logo"
-          />
+          <Link to="/" >
+
+            <img
+              className="mx-auto h-12 w-auto"
+              src='https://www.freepnglogos.com/uploads/comcast-png-logo/red-xfinity-png-logo-9.png'
+              alt="Logo"
+            />
+          </Link>
           <h2 className="mt-6 text-center text-3xl font-extrabold">
-            {t("login.title")}
+            {t("login.registerHeader")}
           </h2>
 
         </div>
@@ -161,13 +166,13 @@ function Register() {
                 })}
 
 
-                <div className="text-sm opacity-90 dirr">
+                <div className="text-sm opacity-90">
                   <Link
-                    to="/auth/forgetpassword"
+                    to="/auth/login"
                     className="font-medium hover:"
                   >
 
-                    {t("login.forgotPassword")}
+                    {t("login.already")}
                   </Link>
                 </div>
 
@@ -181,10 +186,10 @@ function Register() {
                       isLoading ? (
                         <>
                           <Loader2 className="me-2 h-4 w-4 animate-spin" />
-                          {t("login.loginLoading")}
+                          {t("login.registerLoading")}
                         </>
                       )
-                        : t("login.login")
+                        : t("login.register")
 
                     }
 

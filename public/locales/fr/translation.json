@@ -72,9 +72,15 @@
     "logout": "Déconnexion"
   },
   "login": {
-    "title": "Connectez-vous à votre compte.",
+    "loginHeader": "Connectez-vous à votre compte",
     "login": "Connexion",
     "loginLoading": "Veuillez patienter",
+
+    "registerHeader": "Vendez avec nous aujourd'hui!",
+    "register": "S'inscrire",
+    "registerLoading": "Veuillez patienter",
+
+    "already": "Vous avez déjà un compte !",
     "forgotPassword": "Mot de passe oublié ?",
     "formField": {
       "email": {

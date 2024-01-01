@@ -72,10 +72,17 @@
     "logout": "تسجيل الخروج"
   },
   "login": {
-    "title": "قم بتسجيل الدخول إلى حسابك",
-    "login": "تسجيل الدخول ",
+    "loginHeader": "تسجيل الدخول إلى حسابك",
+    "login": "تسجيل الدخول",
     "loginLoading": "يرجى الانتظار",
+
+    "registerHeader": "ابدأ البيع معنا اليوم!",
+    "register": "تسجيل",
+    "registerLoading": "يرجى الانتظار",
+
+    "already": "لديك حساب بالفعل!",
     "forgotPassword": "هل نسيت كلمة المرور؟",
+
     "formField": {
       "email": {
         "label": "البريد الإلكتروني",
