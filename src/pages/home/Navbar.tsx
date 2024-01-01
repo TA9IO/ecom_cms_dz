@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, NavLink } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
 
 
@@ -11,16 +11,20 @@ function Navbar() {
 
     const NavData = [
         {
-            label: t('home.nav.home')
+            label: t('home.nav.home'),
+            href: "#home"
         },
         {
-            label: t('home.nav.features')
+            label: t('home.nav.features'),
+            href: "#features"
         },
         {
-            label: t('home.nav.try')
+            label: t('home.nav.try'),
+            href: "#cta"
         },
         {
-            label: t('home.nav.contact')
+            label: t('home.nav.contact'),
+            href: "#footer"
         },
 
 
@@ -40,8 +44,10 @@ function Navbar() {
                     />
                 </Link>
                 <div className="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
-                    <Button className='relative py-2 px-4 text-black text-base font-bold uppercase rounded-[50px] overflow-hidden bg-white transition-all duration-400 ease-in-out shadow-md hover:scale-105 hover:text-white hover:shadow-lg active:scale-90 before:absolute before:top-0 before:-left-full before:w-full before:h-full before:bg-gradient-to-r before:from-blue-600 before:to-blue-300 before:transition-all before:duration-500 before:ease-in-out before:z-[-1] before:rounded-[50px] hover:before:left-0 ' type="button" >
+                    <Button asChild className='relative py-2 px-4 text-black text-base font-bold uppercase rounded-[50px] overflow-hidden bg-white transition-all duration-400 ease-in-out shadow-md hover:scale-105 hover:text-white hover:shadow-lg active:scale-90 before:absolute before:top-0 before:-left-full before:w-full before:h-full before:bg-gradient-to-r before:from-blue-600 before:to-blue-300 before:transition-all before:duration-500 before:ease-in-out before:z-[-1] before:rounded-[50px] hover:before:left-0 ' type="button" >
+                        <Link to={'/auth/register'} >
                         {t("home.nav.button")} 🤑
+                        </Link>
                     </Button>
                     <button onClick={() => setIsHamburgerOpen(!isHamburgerOpen)} data-collapse-toggle="navbar-cta" type="button" className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="navbar-cta" aria-expanded="false">
                         <span className="sr-only">Open main menu</span>
@@ -55,16 +61,16 @@ function Navbar() {
 
                         {
                             NavData.map((item) => {
-                                const { label } = item
+                                const { label, href } = item
                                 return (
                                     <li>
-                                        <NavLink to="#" className="two relative block py-2 px-3 md:p-0 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  dark:text-white dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
+                                        <a href={href} className="two relative block py-2 px-3 md:p-0 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  dark:text-white dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
                                             <span>
                                                 {label}
                                             </span>
                                             <span className="absolute -bottom-1 left-1/2 w-0 transition-all h-1 bg-blue-400"></span>
                                             <span className="absolute -bottom-1 right-1/2 w-0 transition-all h-1 bg-blue-400"></span>
-                                        </NavLink>
+                                        </a>
                                     </li>
                                 )
                             })
