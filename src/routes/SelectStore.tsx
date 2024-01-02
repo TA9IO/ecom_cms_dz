@@ -94,7 +94,7 @@ function SelectStore() {
                         const { name, description, id } = store;
                         return (
                           /* Active: "bg-gray-100 text-gray-900" */
-                          <Link to={`/dashboard/${id.toString()}`} className="mb-2 w-[50%]  group cursor-pointer flex flex-wrap select-none items-center rounded-md p-2 hover:bg-gray-100 hover:text-gray-900 hover:shadow-[0_3px_10px_rgb(0,0,0,0.2)]">
+                          <Link to={`/dashboard/${id.toString()}/analytics`} className="mb-2 w-[50%]  group cursor-pointer flex flex-wrap select-none items-center rounded-md p-2 hover:bg-gray-100 hover:text-gray-900 hover:shadow-[0_3px_10px_rgb(0,0,0,0.2)]">
                             <img
                               src="https://i.redd.it/meula3lmfce81.jpg"
                               alt=""
