@@ -11,37 +11,6 @@ export const NAVIGATION_DATA = [
         icon: AreaChartIcon,
         label: "analytics"
     },
-    // {
-    //     href: "/create-store",
-    //     icon: Store,
-    //     label: "home"
-    // },
-    {
-        href: "categories",
-        icon: LayoutGrid,
-        label: "categories"
-    },
-
-    {
-        href: "Products",
-        icon: Shirt ,
-        label: "products"
-    },
-    {
-        href: "inventory",
-        icon: Package2 ,
-        label: "inventory"
-    },
-    {
-        href: "createProduct",
-        icon: FolderPlus ,
-        label: "createProduct"
-    },
-    {
-        href: "Brands",
-        icon: Instagram ,
-        label: "brands"
-    },
     {
         href: "orders",
         icon: ShoppingCartIcon ,
@@ -52,4 +21,32 @@ export const NAVIGATION_DATA = [
         icon: PlusSquare ,
         label: "create order"
     },
+    {
+        href: "Products",
+        icon: Shirt ,
+        label: "products"
+    },
+    {
+        href: "createProduct",
+        icon: FolderPlus ,
+        label: "createProduct"
+    },
+    {
+        href: "categories",
+        icon: LayoutGrid,
+        label: "categories"
+    },
+
+    {
+        href: "Brands",
+        icon: Instagram ,
+        label: "brands"
+    },
+    {
+        href: "inventory",
+        icon: Package2 ,
+        label: "inventory"
+    },
+    
+
 ]
