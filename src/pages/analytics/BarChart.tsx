@@ -1,53 +1,15 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useTheme } from "@/components/theme-provider"
 
-// const data = [
-//   {
-//     name: "Jan",
-//     delivered: Math.floor(Math.random() * 5000) + 1000,
-//     returned: Math.floor(Math.random() * 5000) + 1000,
-//   },
-//   {
-//     name: "feb",
-//     delivered: Math.floor(Math.random() * 5000) + 1000,
-//     returned: Math.floor(Math.random() * 5000) + 1000,
-//   },
-//   {
-//     name: "mar",
-//     delivered: Math.floor(Math.random() * 5000) + 1000,
-//     returned: Math.floor(Math.random() * 5000) + 1000,
-//   },
-//   {
-//     name: "apr",
-//     delivered: Math.floor(Math.random() * 5000) + 1000,
-//     returned: Math.floor(Math.random() * 5000) + 1000,
-//   },
-//   {
-//     name: "may",
-//     delivered: Math.floor(Math.random() * 5000) + 1000,
-//     returned: Math.floor(Math.random() * 5000) + 1000,
-//   },
-//   {
-//     name: "jun",
-//     delivered: Math.floor(Math.random() * 5000) + 1000,
-//     returned: Math.floor(Math.random() * 5000) + 1000,
-//   },
-//   {
-//     name: "jul",
-//     delivered: Math.floor(Math.random() * 5000) + 1000,
-//     returned: Math.floor(Math.random() * 5000) + 1000,
-//   },
-// ]
-
 
 
 const CustomTooltip = ({ active, payload, label }) => {
-  if (active) {
+  if (active && payload && payload.length) {
     return (
       <div className="min-w-[10rem] bg-white dark:bg-gray-800 text-gray-800 dark:text-white p-4 border border-gray-300 dark:border-gray-700 rounded-md">
         <p className="text-sm">{`Month: ${label}`}</p>
-        <p className="text-sm">{`Delivered: ${payload[0].value}`}</p>
-        <p className="text-sm">{`Returned: ${payload[1].value}`}</p>
+        <p className="text-sm">{`Delivered: ${payload[0]?.value}`}</p>
+        <p className="text-sm">{`Returned: ${payload[1]?.value}`}</p>
       </div>
     );
   }
@@ -76,7 +38,7 @@ export default function Overview({ isLoading, data }) {
         <XAxis
           dataKey="month"
           stroke="#888888"
-          tickFormatter={value => `${value}`}
+          // tickFormatter={value => `${value}`}
           fontSize={12}
           tickLine={false}
           axisLine={false}
