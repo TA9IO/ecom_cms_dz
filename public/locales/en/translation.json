@@ -14,7 +14,7 @@
       "features": "features",
       "try": "try it now",
       "contact": "contact",
-      "button": "get started"
+      "button": "Login"
     },
     "hero": {
       "slogan": {
@@ -153,6 +153,13 @@
   },
   "selectStore": {
     "search": "search"
+  },
+  "store404Page": {
+    "title": "Error - Invalid Store ID 🤔",
+    "description": "Sorry, the ID provided for the store is invalid or does not exist.",
+    "errorText": "If you believe this is an error, please contact support for assistance.",
+    "backToHomepage": "Back to Homepage",
+    "contactSupport": "Contact Support"
   },
   "analytics": {
     "states": {

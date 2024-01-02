@@ -13,7 +13,7 @@
       "features": "fonctionnalités",
       "try": "essayez maintenant",
       "contact": "contact",
-      "button": "commencer"
+      "button": "Connexion"
     },
     "hero": {
       "slogan": {
@@ -148,6 +148,14 @@
 
       "submitButtonLabel": "Créer un Magasin 🚀"
     }
+  },
+
+  "store404Page": {
+    "title": "Erreur - Identifiant de magasin invalide 🤔",
+    "description": "Désolé, l'identifiant fourni pour le magasin est invalide ou n'existe pas.",
+    "errorText": "Si vous pensez qu'il s'agit d'une erreur, veuillez contacter le support pour obtenir de l'aide.",
+    "backToHomepage": "Retour à la page d'accueil",
+    "contactSupport": "Contacter le support"
   },
 
   "analytics": {
