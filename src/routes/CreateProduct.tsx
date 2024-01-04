@@ -5,6 +5,7 @@ import { Form } from "@/components/ui/form";
 import SectionHeader from "@/components/ui/section-header";
 import { Separator } from "@/components/ui/separator";
 import { toast } from "@/components/ui/use-toast";
+import FormBrand from "@/pages/CreateProduct/FormBrand";
 import FormCategories from "@/pages/CreateProduct/FormCategories";
 import FormImage from "@/pages/CreateProduct/FormImage";
 import FormPrice from "@/pages/CreateProduct/FormPrice";
@@ -44,9 +45,9 @@ function CreateProduct() {
             refine((f) => f.name, { message: "please provide a logo" })  // Store Logo validation
             .refine((f) => f.size <= 5000000, { message: "logo must be less than 5MO" })  // Store Logo validation
             .refine((f) => f.type.startsWith('image/'), { message: "logo must be an image" }),  // Store Logo validation
-
         isActive: z.boolean().default(true).optional(),
         categories: z.array(z.object({ id: z.string().uuid(), name: z.string() })), // Assuming Category is represented by UUID
+        brand: z.union([z.coerce.number().positive(), z.literal('')]),
     });
 
     const form = useForm<z.infer<typeof formSchema>>({
@@ -73,6 +74,7 @@ function CreateProduct() {
             imageUrl: new File([], ""),
             isActive: true, // Set the default value for isActive
             categories: [], // Set the default value for categories
+            brand: "",
         },
     });
     
@@ -149,6 +151,11 @@ function CreateProduct() {
                             <Separator className="my-12" />
                             <SectionHeader classes="text-2xl mb-4">{t('createProduct.formSections.storage')}</SectionHeader>
                             <FromStorageDetails form={form} />
+                            <Separator className="my-8" />
+                            
+                            <SectionHeader classes="text-2xl mb-4">{t('createProduct.formSections.categories')}</SectionHeader>
+
+                            <FormBrand form={form} />
                         </div>
 
                         <Button
