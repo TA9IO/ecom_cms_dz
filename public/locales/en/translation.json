@@ -152,7 +152,13 @@
     }
   },
   "selectStore": {
-    "search": "search"
+    "search": "search",
+    "noStore": {
+      "title": "No stores found",
+      "description": "You currently have no stores. Create a store now!",
+      "button": "Create Store"
+    }
+    
   },
   "store404Page": {
     "title": "Error - Invalid Store ID 🤔",

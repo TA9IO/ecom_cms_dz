@@ -1,4 +1,4 @@
-import { AreaChartIcon, FolderPlus, Instagram, LayoutGrid, Package2, PlusSquare, Shirt, ShoppingCartIcon, Store } from 'lucide-react'
+import { AreaChartIcon, CopyPlusIcon, FolderPlus, Instagram, LayoutGrid, Package2, PlusSquare, Shirt, ShoppingCartIcon, Store } from 'lucide-react'
 
 export const NAVIGATION_DATA = [
     {
@@ -46,6 +46,11 @@ export const NAVIGATION_DATA = [
         href: "inventory",
         icon: Package2 ,
         label: "inventory"
+    },
+    {
+        href: "/create-store",
+        icon: CopyPlusIcon ,
+        label: "create store"
     },
     
 

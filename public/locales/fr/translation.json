@@ -64,7 +64,7 @@
       "rights": "Tous droits réservés"
     }
   },
-  
+
   "profile": {
     "profile": "profil",
     "updates": "mises à jour",
@@ -171,7 +171,12 @@
     }
   },
   "selectStore": {
-    "search": "recherche"
+    "search": "recherche",
+    "noStore": {
+      "title": "Aucun magasin trouvé",
+      "description": "Vous n'avez actuellement aucun magasin. Créez un magasin maintenant !",
+      "button": "Créer un magasin"
+    }
   },
   "categories": {
     "createCategory": {
