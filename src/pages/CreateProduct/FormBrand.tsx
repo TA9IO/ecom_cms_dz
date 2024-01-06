@@ -79,6 +79,23 @@ function FormBrand({ form, }) {
                                                         {brand.name}
                                                     </CommandItem>
                                                 ))}
+                                                <CommandItem className="flex justify-between items-center gap-1 rtl:flex-row-reverse ">
+                                                    <Button type="button" className="p-0 " variant="link" >
+                                                        <ArrowLeft onClick={() => {
+                                                            if (page > 1) {
+                                                                setPage(prev => prev - 1)
+                                                            }
+                                                        }} className="cursor-pointer" />
+                                                    </Button>
+                                                    {page}
+                                                    -
+                                                    {brands.pageCount}
+                                                    <ArrowRight onClick={() => {
+                                                        if (brands.pageCount !== page) {
+                                                            setPage(prev => prev + 1)
+                                                        }
+                                                    }} className="cursor-pointer" />
+                                                </CommandItem>
                                             </CommandGroup>
                                         </Command>
                                     </PopoverContent>
