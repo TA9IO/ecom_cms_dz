@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/dist/query/react";
-import { RootState } from "@/app/store";   
+import { RootState } from "@/app/store";
 // import { logOut, setCredentials } from "../features/auth/authSlice";
 
 const baseQuery = fetchBaseQuery({
@@ -38,7 +38,7 @@ const baseQuery = fetchBaseQuery({
 
 export const apiSlice = createApi({
     baseQuery: baseQuery,
-    tagTypes: ["store", "categories", "products", "orders", "brands"],
+    tagTypes: ["store", "categories", "products", "orders", "brands", "user"],
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     endpoints: _builder => ({})
 })

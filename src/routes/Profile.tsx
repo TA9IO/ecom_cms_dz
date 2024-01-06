@@ -13,11 +13,12 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/use-toast";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 
-function Profile({ showProfileDialoge, setShowProfileDialoge }) {
+function Profile({ showProfileDialoge, setShowProfileDialoge, editUser, isLoading }) {
 
   const { t } = useTranslation();
 
@@ -41,14 +42,14 @@ function Profile({ showProfileDialoge, setShowProfileDialoge }) {
     {
       fieldName: "username",
       type: "text",
-      label: t("login.formField.username.label"),
-      plcaholder: t("login.formField.username.placeHolder"),
+      label: t("userNav.editProfile.username.label"),
+      plcaholder: t("userNav.editProfile.username.placeHolder"),
     },
     {
       fieldName: "email",
       type: "email",
-      label: t("login.formField.email.label"),
-      plcaholder: t("login.formField.email.placeHolder"),
+      label: t("userNav.editProfile.email.label"),
+      plcaholder: t("userNav.editProfile.email.placeHolder"),
     },
 
   ]
@@ -58,14 +59,34 @@ function Profile({ showProfileDialoge, setShowProfileDialoge }) {
 
     if (user.email === values.email && user.username === values.username) {
       toast({
-        title: "nothig has chaged nigga -_-"
+        variant: 'destructive',
+        title: t("userNav.editProfile.editError.title"),
+        description: t("userNav.editProfile.editError.description"),
       })
       setShowProfileDialoge(false)
       return
     }
+    try {
+      //@
+      await editUser({ id: user.id, ...values }).unwrap()
+      setShowProfileDialoge(false)
+      toast({
+        variant: "default",
+        duration: 2000,
+        title: `${t("brands.row.actions.edit.editBrandSuccess")} ✅`, // Translate the title
+        // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
+      });
+    } catch (error) {
 
+      toast({
+        variant: "destructive",
+        duration: 2000,
+        title: `${t("brands.row.actions.edit.editBrandError")} ⚠️`, // Translate the title
 
-    console.log(values)
+        // action: <ToastAction altText="Try again">{t("login.failedLoginToast.actionText")}</ToastAction>, // Translate the action text
+      });
+
+    }
 
   }
 
@@ -73,9 +94,11 @@ function Profile({ showProfileDialoge, setShowProfileDialoge }) {
     <Dialog open={showProfileDialoge} onOpenChange={setShowProfileDialoge}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Edit profile</DialogTitle>
+          <DialogTitle>
+            {t("userNav.editProfile.title")}
+          </DialogTitle>
           <DialogDescription>
-            Make changes to your profile here. Click save when you're done.
+            {t("userNav.editProfile.description")}
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -92,8 +115,8 @@ function Profile({ showProfileDialoge, setShowProfileDialoge }) {
                       control={form.control}
                       name={fieldName}
                       render={({ field }) => (
-                        <FormItem className="grid grid-cols-4 items-center gap-4" >
-                          <FormLabel className="capitalize text-right">{label}</FormLabel>
+                        <FormItem className="flex items-center" >
+                          <FormLabel className="capitalize w-[25%]">{label}</FormLabel>
                           <FormControl>
                             <Input placeholder={plcaholder} {...field} type={type} className="col-span-3" />
                           </FormControl>
@@ -108,7 +131,21 @@ function Profile({ showProfileDialoge, setShowProfileDialoge }) {
               }
             </div>
             <DialogFooter>
-              <Button type="submit">Save changes</Button>
+
+              <Button
+                type="submit"
+                disabled={isLoading}
+              >
+                {
+                  isLoading ? (
+                    <>
+                      <Loader2 className="me-2 h-4 w-4 animate-spin" />
+                      {t("userNav.editProfile.createButton")}
+                    </>
+                  )
+                    : t("brands.row.actions.edit.save")
+                }
+              </Button>
             </DialogFooter>
           </form>
         </Form>

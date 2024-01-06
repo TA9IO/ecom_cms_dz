@@ -65,10 +65,26 @@
     }
   },
 
-  "profile": {
-    "profile": "profil",
-    "updates": "mises à jour",
-    "suggestions": "propositions",
+  "userNav": {
+    "editProfile": {
+      "title": "Modifier le profil",
+      "description": "Effectuez des modifications sur votre profil ici. Cliquez sur Enregistrer lorsque vous avez terminé.",
+      "email": {
+        "label": "E-mail",
+        "placeHolder": "Entrez votre adresse e-mail"
+      },
+      "username": {
+        "label": "Nom d'utilisateur",
+        "placeHolder": "Entrez votre nom d'utilisateur"
+      },
+      "editError": {
+        "title": "Aucune modification effectuée ⚠️",
+        "description": "Aucune modification n'a été apportée à votre profil. Veuillez effectuer des changements avant d'enregistrer."
+      },
+      "createButton": "Enregistrer les modifications"
+    },
+    "updates": "Mises à jour",
+    "suggestions": "Suggestions",
     "logout": "Déconnexion"
   },
   "login": {
@@ -149,7 +165,14 @@
       "submitButtonLabel": "Créer un Magasin 🚀"
     }
   },
-
+  "selectStore": {
+    "search": "recherche",
+    "noStore": {
+      "title": "Aucun magasin trouvé",
+      "description": "Vous n'avez actuellement aucun magasin. Créez un magasin maintenant !",
+      "button": "Créer un magasin"
+    }
+  },
   "store404Page": {
     "title": "Erreur - Identifiant de magasin invalide 🤔",
     "description": "Désolé, l'identifiant fourni pour le magasin est invalide ou n'existe pas.",
@@ -157,7 +180,6 @@
     "backToHomepage": "Retour à la page d'accueil",
     "contactSupport": "Contacter le support"
   },
-
   "analytics": {
     "states": {
       "header": "Les 30 derniers jours"
@@ -168,14 +190,6 @@
     },
     "recentSales": {
       "title": "Ventes récentes"
-    }
-  },
-  "selectStore": {
-    "search": "recherche",
-    "noStore": {
-      "title": "Aucun magasin trouvé",
-      "description": "Vous n'avez actuellement aucun magasin. Créez un magasin maintenant !",
-      "button": "Créer un magasin"
     }
   },
   "categories": {

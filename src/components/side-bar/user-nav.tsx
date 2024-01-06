@@ -18,6 +18,7 @@ import Profile from "@/routes/Profile";
 import { useTranslation } from "react-i18next";
 
 import { useState } from "react";
+import { useUpdateUserMutation } from "@/app/features/user/userApiSlice";
 
 export function UserNav() {
     const dispatch = useAppDispatch()
@@ -46,10 +47,15 @@ export function UserNav() {
 
     // ]
     const [showProfileDialoge, setShowProfileDialoge] = useState(false)
-
+    const [editUser, { isLoading }] = useUpdateUserMutation()
     return (
         <>
-            <Profile showProfileDialoge={showProfileDialoge} setShowProfileDialoge={setShowProfileDialoge} />
+            <Profile
+                showProfileDialoge={Number(showProfileDialoge) + Number(isLoading) == 2 || isLoading || showProfileDialoge}
+                setShowProfileDialoge={setShowProfileDialoge}
+                editUser={editUser}
+                isLoading={isLoading}
+            />
             <DropdownMenu modal={false}>
                 <DropdownMenuTrigger asChild>
                     <Button variant="ghost" className="ms-7 relative h-10 w-10 rounded-full">
@@ -78,8 +84,8 @@ export function UserNav() {
                         </DropdownMenuItem>
                     </DropdownMenuGroup>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={() => signOut()} >
-                        {t('profile.logout')}
+                    <DropdownMenuItem className="text-red-500" onClick={() => signOut()} >
+                        {t('userNav.logout')}
                     </DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
