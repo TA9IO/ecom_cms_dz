@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 function Hero() {
     const { t } = useTranslation()
     return (
-        <header id='home' className="h-screen  pb-16 pt-28 text-center mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 lg:pt-16">
+        <header id='home' className="h-screen pt-28 text-center mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 lg:pt-16">
 
             <h1 className="sm:leading-[5rem] mx-auto max-w-4xl font-display text-5xl font-medium tracking-tight sm:text-7xl">
                 {t('home.hero.slogan.p1')}{' '}

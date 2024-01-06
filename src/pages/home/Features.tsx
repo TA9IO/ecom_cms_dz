@@ -8,7 +8,7 @@ function Features() {
         <section
             id="features"
             aria-label="All You Need for Successful E-commerce"
-            className="relative overflow-hidden  pb-28 pt-20 sm:py-32"
+            className="relative overflow-hidden  pb-28 pt-20 sm:py-8"
         >
             {/* <img
     className="absolute left-1/2 top-1/2 max-w-none translate-x-[-44%] translate-y-[-42%]"
