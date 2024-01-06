@@ -47,11 +47,7 @@ export const NAVIGATION_DATA = [
         icon: Package2 ,
         label: "inventory"
     },
-    {
-        href: "/create-store",
-        icon: CopyPlusIcon ,
-        label: "create store"
-    },
+
     
 
 ]

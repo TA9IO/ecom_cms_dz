@@ -1,4 +1,4 @@
-import { logOut } from "@/app/features/auth/authSlice";
+import { logOut, selectCurrentUser } from "@/app/features/auth/authSlice";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
 import {
@@ -12,54 +12,77 @@ import {
     DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
 
-import { useTranslation } from "react-i18next";
-import { useAppDispatch } from "@/app/hooks";
 import { apiSlice } from "@/app/api/apiSlice";
+import { useAppDispatch, useAppSelector } from "@/app/hooks";
+import Profile from "@/routes/Profile";
+import { useTranslation } from "react-i18next";
+
+import { useState } from "react";
 
 export function UserNav() {
     const dispatch = useAppDispatch()
     const { t } = useTranslation()
+    const user = useAppSelector(state => selectCurrentUser(state))
+
     const signOut = () => {
         dispatch(logOut())
         dispatch(apiSlice.util.resetApiState());
     }
-    
+
+    // const navData = [
+    //     {
+    //         label: t('profile.profile'),
+    //         href: "/profile"
+    //     },
+    //     {
+    //         label: t('profile.updates'),
+    //         href: "/updates"
+    //     },
+    //     {
+    //         label: t('profile.suggestions'),
+    //         href: "/suggestions"
+    //     },
+
+
+    // ]
+    const [showProfileDialoge, setShowProfileDialoge] = useState(false)
+
     return (
-        <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="ms-7 relative h-10 w-10 rounded-full">
-                    <Avatar className="h-9 w-9 ">
-                        <AvatarImage src="https://i.redd.it/meula3lmfce81.jpg" alt="@shadcn" />
-                        <AvatarFallback>SC</AvatarFallback>
-                    </Avatar>
-                </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-56" align="end" forceMount>
-                <DropdownMenuLabel className="font-normal">
-                    <div className="flex flex-col space-y-1">
-                        <p className="text-sm font-medium leading-none">Guts</p>
-                        <p className="text-xs leading-none text-muted-foreground">
-                            Guts100@gmail.com
-                        </p>
-                    </div>
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuGroup>
-                    <DropdownMenuItem className="capitalize" >
-                        {t('profile.profile')}
+        <>
+            <Profile showProfileDialoge={showProfileDialoge} setShowProfileDialoge={setShowProfileDialoge} />
+            <DropdownMenu modal={false}>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="ms-7 relative h-10 w-10 rounded-full">
+                        <Avatar className="h-9 w-9 ">
+                            <AvatarImage src="https://i.reddd.it/meula3lmfce81.jpg" alt="@shadcn" />
+                            <AvatarFallback>{user.username.split(' ').map(word => word.charAt(0)).join('').slice(0, 2).toUpperCase()}</AvatarFallback>
+                        </Avatar>
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56" align="end" forceMount>
+
+                    <DropdownMenuLabel className="font-normal">
+                        <div className="flex flex-col space-y-1">
+                            <p className="text-sm font-medium leading-none">
+                                {user.username}
+                            </p>
+                            <p className="text-xs leading-none text-muted-foreground">
+                                {user.email}
+                            </p>
+                        </div>
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuGroup>
+                        <DropdownMenuItem onClick={() => setShowProfileDialoge(true)}>
+                            profile
+                        </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={() => signOut()} >
+                        {t('profile.logout')}
                     </DropdownMenuItem>
-                    <DropdownMenuItem className="capitalize">
-                        {t('profile.updates')}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="capitalize">
-                        {t('profile.suggestions')}
-                    </DropdownMenuItem>
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => signOut()} >
-                {t('profile.logout')}
-                </DropdownMenuItem>
-            </DropdownMenuContent>
-        </DropdownMenu>
+                </DropdownMenuContent>
+            </DropdownMenu>
+        </>
     )
 }

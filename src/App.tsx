@@ -25,6 +25,7 @@ const ProtectedRoute = lazy(() => import("./utils/ProtectedRoute.ts.tsx"));
 
 import { useAppDispatch, useAppSelector } from '@/app/hooks.ts';
 import Loader from "./components/loader.tsx";
+import Profile from "./routes/Profile.tsx";
 
 
 
@@ -44,6 +45,15 @@ export default function App() {
         </Suspense>
       ),
     },
+    {
+      path: '/profile',
+      element: (
+        <Suspense fallback={<Loader />}>
+          <Profile />
+        </Suspense>
+      ),
+    },
+  
     {
       path: '/create-store',
 
@@ -145,6 +155,7 @@ export default function App() {
                   </Suspense>
                 ),
               },
+              
             ],
           }
         ]
