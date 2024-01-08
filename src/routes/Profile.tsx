@@ -68,8 +68,20 @@ function Profile({ showProfileDialoge, setShowProfileDialoge, editUser, isLoadin
     }
     try {
       //@
-      await editUser({ id: user.id, ...values }).unwrap()
-      setShowProfileDialoge(false)
+      const editedUser = await editUser({ id: user.id, ...values }).unwrap()
+      const userData = JSON.parse(localStorage.getItem('user'));
+
+      // Step 2: Modify the required fields (assuming you have new username and email values)
+      console.log(editedUser)
+      console.log(userData)
+
+      // Step 3: Update local storage with the modified data
+      localStorage.setItem('user', JSON.stringify(editedUser));
+
+      // setShowProfileDialoge(false)
+
+
+
       toast({
         variant: "default",
         duration: 2000,
@@ -101,22 +113,22 @@ function Profile({ showProfileDialoge, setShowProfileDialoge, editUser, isLoadin
             {t("userNav.editProfile.description")}
           </DialogDescription>
         </DialogHeader>
-        <Form {...form}>
-          <form className="w-full" onSubmit={form.handleSubmit(onSubmit)}>
-            <div className="grid gap-4 py-4" >
+        <div className="grid gap-4 py-4" >
+          <Form {...form}>
+            <form className="w-full" onSubmit={form.handleSubmit(onSubmit)}>
               {
-                initialValues.map((item) => {
+                initialValues.map((item ,i) => {
                   const { fieldName, label, plcaholder, type } = item
 
                   return (
-
+                    <>
                     <FormField
                       key={fieldName}
                       control={form.control}
                       name={fieldName}
                       render={({ field }) => (
-                        <FormItem className="flex items-center" >
-                          <FormLabel className="capitalize w-[25%]">{label}</FormLabel>
+                        <FormItem className="mb-6" >
+                          <FormLabel className="capitalize">{label}</FormLabel>
                           <FormControl>
                             <Input placeholder={plcaholder} {...field} type={type} className="col-span-3" />
                           </FormControl>
@@ -126,30 +138,31 @@ function Profile({ showProfileDialoge, setShowProfileDialoge, editUser, isLoadin
                         </FormItem>
                       )}
                     />
+                      </>
                   )
                 })
               }
-            </div>
-            <DialogFooter>
+              <DialogFooter>
 
-              <Button
-                type="submit"
-                disabled={isLoading}
-              >
-                {
-                  isLoading ? (
-                    <>
-                      <Loader2 className="me-2 h-4 w-4 animate-spin" />
-                      {t("userNav.editProfile.createButton")}
-                    </>
-                  )
-                    : t("brands.row.actions.edit.save")
-                }
-              </Button>
-            </DialogFooter>
-          </form>
-        </Form>
+                <Button
+                  type="submit"
+                  disabled={isLoading}
+                >
+                  {
+                    isLoading ? (
+                      <>
+                        <Loader2 className="me-2 h-4 w-4 animate-spin" />
+                        {t("userNav.editProfile.createButton")}
+                      </>
+                    )
+                      : t("brands.row.actions.edit.save")
+                  }
+                </Button>
+              </DialogFooter>
+            </form>
+          </Form>
 
+        </div>
 
       </DialogContent>
     </Dialog>

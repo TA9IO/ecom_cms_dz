@@ -4,6 +4,14 @@ import { apiSlice } from "@/app/api/apiSlice";
 
 export const authApiSlice = apiSlice.injectEndpoints({
     endpoints: builder => ({
+
+        getCurrentUser: builder.query({
+            query: () => `/users`,
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            providesTags: (_) => ["user"],
+            
+        }),
+
         updateUser: builder.mutation({
             query: ({ id, ...credentials }) => ({
                 url: `/users/${id}`,
@@ -18,5 +26,6 @@ export const authApiSlice = apiSlice.injectEndpoints({
 })
 
 export const {
-    useUpdateUserMutation
+    useUpdateUserMutation,
+    useGetCurrentUserQuery
 } = authApiSlice
