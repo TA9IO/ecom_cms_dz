@@ -47,7 +47,7 @@ function CreateProduct() {
             .refine((f) => f.type.startsWith('image/'), { message: "logo must be an image" }),  // Store Logo validation
         isActive: z.boolean().default(true).optional(),
         categories: z.array(z.object({ id: z.string().uuid(), name: z.string() })), // Assuming Category is represented by UUID
-        brand: z.union([z.coerce.number().positive(), z.literal('')]),
+        brand: z.union([z.coerce.number().positive().nullish(), z.literal('')]),
     });
 
     const form = useForm<z.infer<typeof formSchema>>({
@@ -74,7 +74,7 @@ function CreateProduct() {
             imageUrl: new File([], ""),
             isActive: true, // Set the default value for isActive
             categories: [], // Set the default value for categories
-            brand: "",
+            brand: null,
         },
     });
     
