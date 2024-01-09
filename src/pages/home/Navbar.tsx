@@ -1,3 +1,4 @@
+import { useAppSelector } from '@/app/hooks'
 import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -31,6 +32,7 @@ function Navbar() {
     ]
 
     const [isHamburgerOpen, setIsHamburgerOpen] = useState(false)
+    const access_token = useAppSelector(state => state.auth.access_token)
 
     return (
         <nav className="">
@@ -46,7 +48,11 @@ function Navbar() {
                 <div className="flex gap-4 md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
                     <Button asChild className='relative py-2 px-4 text-black text-base font-bold uppercase rounded-[50px] overflow-hidden bg-white transition-all duration-400 ease-in-out shadow-md hover:scale-105 hover:text-white hover:shadow-lg active:scale-90 before:absolute before:top-0 before:-left-full before:w-full before:h-full before:bg-gradient-to-r before:from-blue-600 before:to-blue-300 before:transition-all before:duration-500 before:ease-in-out before:z-[-1] before:rounded-[50px] hover:before:left-0 ' type="button" >
                         <Link to={'/auth/login'} >
-                        {t("home.nav.button")} 🔒 
+
+                            {
+                                !access_token ? `${t("home.nav.button")} 🔒` : `${t("home.nav.authButton")} 📈 `
+                            }
+
                         </Link>
                     </Button>
                     <button onClick={() => setIsHamburgerOpen(!isHamburgerOpen)} data-collapse-toggle="navbar-cta" type="button" className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="navbar-cta" aria-expanded="false">

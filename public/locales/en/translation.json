@@ -13,7 +13,8 @@
       "features": "features",
       "try": "try it now",
       "contact": "contact",
-      "button": "Login"
+      "button": "Login",
+      "authButton": "dashboard"
     },
     "hero": {
       "slogan": {

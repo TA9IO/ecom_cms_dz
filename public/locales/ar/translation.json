@@ -14,7 +14,9 @@
       "features": "الميزات",
       "try": "جرب الآن",
       "contact": "اتصل بنا",
-      "button": "تسجيل الدخول"
+      "button": "تسجيل الدخول",
+      "authButton" : "لوحة التحكم"
+      
     },
     "hero": {
       "slogan": {

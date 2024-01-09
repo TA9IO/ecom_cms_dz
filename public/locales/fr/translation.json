@@ -13,7 +13,8 @@
       "features": "fonctionnalités",
       "try": "essayez maintenant",
       "contact": "contact",
-      "button": "Connexion"
+      "button": "Connexion", 
+      "authButton" : "tableau de bord"
     },
     "hero": {
       "slogan": {

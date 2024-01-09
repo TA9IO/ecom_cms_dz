@@ -68,7 +68,7 @@ function Features() {
                                 <div className="ps-4 -me-48 sm:ps-6 md:-me-16 lg:px-0 lg:m-0 lg:relative lg:h-full">
                                     <img
                                         className=" w-full rounded-xl shadow-xl ring-1 ring-black ring-opacity-5 lg:absolute lg:left-0 rtl:lg:right-0 lg:h-full lg:w-auto lg:max-w-none"
-                                        src="https://imgdb.net/storage/uploads/704e2bbab0dbfa8fc72367db1a50c617208fa137eb656b7919a8c3c1ad91bb5e.png"
+                                        src="https://imgdb.net/storage/uploads/85c33ffb0b865f81f2e7b4953f150c7d0b731f4cd3aa7305f126d94e7bb32494.png"
                                         alt="Inbox user interface"
                                     />
                                 </div>
@@ -96,7 +96,7 @@ function Features() {
                                 <div className="pe-4 -ms-48 sm:pe-6 md:-ms-16 lg:px-0 lg:m-0 lg:relative lg:h-full">
                                     <img
                                         className="w-full rounded-xl shadow-xl ring-1 ring-black ring-opacity-5 lg:absolute ltr:lg:right-0 rtl:lg:left-0 lg:h-full lg:w-auto lg:max-w-none"
-                                        src="https://tailwindui.com/img/component-images/inbox-app-screenshot-2.jpg"
+                                        src="https://imgdb.net/storage/uploads/7b5e4f1f1e31c0043ec03f76d655cdd6717e37d59498cdf8cfef4339cb240800.png"
                                         alt="Customer profile user interface"
                                     />
                                 </div>
@@ -114,7 +114,7 @@ function Features() {
                                     <div className="mt-6">
                                         <h2 className="text-3xl font-extrabold tracking-tight ">
                                             {t('home.features.feature.speed.header')} ⚡
-                                        </h2>
+                                            </h2>
                                         <p className="mt-4 text-lg ">
                                             {t('home.features.feature.speed.description')}
 
@@ -129,7 +129,7 @@ function Features() {
                                 <div className="ps-4 -me-48 sm:ps-6 md:-me-16 lg:px-0 lg:m-0 lg:relative lg:h-full">
                                     <img
                                         className="w-full rounded-xl shadow-xl ring-1 ring-black ring-opacity-5 lg:absolute lg:left-0 rtl:lg:right-0 lg:h-full lg:w-auto lg:max-w-none"
-                                        src="https://tailwindui.com/img/component-images/inbox-app-screenshot-1.jpg"
+                                        src="https://imgdb.net/storage/uploads/f32465a11baa39160a628a696e3e165ac41a4c284bde92bf2bbd4f3f260d83fd.png"
                                         alt="Inbox user interface"
                                     />
                                 </div>

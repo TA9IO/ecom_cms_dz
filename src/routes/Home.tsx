@@ -1,7 +1,6 @@
 
 import LanguageToggle from "@/components/language-toggle"
 import { ModeToggle } from "@/components/mode-toggle"
-import { UserNav } from "@/components/side-bar/user-nav"
 import { useTheme } from "@/components/theme-provider"
 import CTA from "@/pages/home/CTA"
 import Features from "@/pages/home/Features"
@@ -13,7 +12,10 @@ import Navbar from "@/pages/home/Navbar"
 
 function Home() {
 
+
+
   const { theme } = useTheme()
+  
   return (
 
     <div className="relative overflow-hidden" >
