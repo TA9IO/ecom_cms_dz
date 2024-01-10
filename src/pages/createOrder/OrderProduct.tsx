@@ -82,7 +82,7 @@ function OrderProduct({ form }) {
                                     <div className="w-4 h-4 rounded-full dark:bg-white bg-black opacity-70 animate-ping [animation-delay:.1s]"></div>
                                     <div className="w-4 h-4 rounded-full dark:bg-white bg-black opacity-70 animate-ping [animation-delay:.2s]"></div>
                                 </div>
-                                : (<ScrollArea className="h-72  pe-4">
+                                : (<ScrollArea className="h-72  ltr:pe-4 rtl:ps-4">
                                     {products.data.map((product) => {
 
                                         const { imageUrl, name, stock, infiniteStorage, price, id } = product
