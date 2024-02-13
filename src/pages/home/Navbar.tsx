@@ -70,7 +70,7 @@ function Navbar() {
                                 const { label, href } = item
                                 return (
                                     <li>
-                                        <a href={href} className="two relative block py-2 px-3 md:p-0 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  dark:text-white dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
+                                        <a href={href} className="uppercase two relative block py-2 px-3 md:p-0 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  dark:text-white dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">
                                             <span>
                                                 {label}
                                             </span>
